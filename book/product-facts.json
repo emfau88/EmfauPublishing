@@ -31,7 +31,7 @@
     "min": 338,
     "max": 465
   },
-  "cover_sha256": "32f6dfb8e59019e16d6ee1f0d7deea9d90cc45e71aee9fcd642d6d09a2d9399a",
+  "cover_sha256": "8aef4c36e3874ed1ba7dbaec1e97cf545780815cd3e4d2ba3af88c1dbe1efb7c",
   "preview_asset_paths": [
     "local-artifacts/book/preview/title-page.webp",
     "local-artifacts/book/preview/introduction-p3.webp",
@@ -65,7 +65,7 @@
   "restoration_approval": "Eigentümer 05.12.2026: Restaurierungsqualität r2.2 vorläufig freigegeben (nach externer Stichprobe). Endgültige Druckfreigabe erst nach Lulu-Validator und physischem Probedruck.",
   "cover": {
     "file": "cover-print-ready.pdf",
-    "bytes": 1197105,
+    "bytes": 12564422,
     "document_size_in": [
       16.375,
       11.75
@@ -77,9 +77,12 @@
       10.5
     ],
     "template_source": "api.lulu.com/cover/api/v1/template/?binding_type=CW&mode=full&interior_height=10&interior_width=7&num_pages=160&pages_per_inch=444&target=print&theme=lulu2",
-    "template_checked": "2026-12-05, Maße aus dem Inhaltsstrom des Template-PDFs gelesen (Template-PDF wird bei jedem Abruf neu erzeugt, SHA ändert sich)",
-    "motif": "Plate II Fig. 12 aus dem restaurierten Scan, nur umgefärbt, 331 dpi",
+    "motif": "Plate IX Fig. 40 aus Innenteil-PDF S. 94 (eingebettetes Bild, Ausschnitt 0,1957–1132,3111), nur umgefärbt, nativ 336 ppi, in 300-ppi-Hintergrund eingerechnet",
     "ink_note": "Goldton druckt als Ocker (CMYK), nicht metallisch",
-    "status": "Entwurf druckfertig nach Template; Abgleich mit dem Projekt-Template nach Upload und Probedruck ausstehend"
+    "status": "Final für den Probedruck; nach Upload Lulu-Validator und Projekt-Template abgleichen",
+    "design": "Cover-Kit r1 des Eigentümers (Titelhierarchie, Textur, Vektorornamente, gegliederte Rückseite), integriert in tools/cover.py",
+    "back_copy_claims": "nur belegte Aussagen: Seite-für-Seite-Faksimile des Wellcome-Exemplars, 15 Tafeln, gereinigt ohne Neuzeichnen; Limitierung = limitation_statement. 'A classic of Western esotericism' und 'landmark' sind Werbeaussagen (Einschätzung, keine Tatsachenbehauptung).",
+    "barcode": "keins (keine ISBN); Lulu-Barcodefeld würde Quellen-/Verlagszeile überdecken, falls später eine ISBN kommt -> Rückseite anpassen",
+    "template_checked": "2026-12-05, Maße aus dem Inhaltsstrom des Template-PDFs (SHA wechselt pro Abruf)"
   }
 }

@@ -1,6 +1,6 @@
 # HANDOFF — Agent 03 (Restaurierung & Druckproduktion)
 
-**Status: PARTIAL.** Innenteil r2.2 (= bestätigte Basis r2 + Limitierungsklarstellung r2.1 + Review-Korrekturen der Tafelränder r2.2), SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, lokaler Preflight PASS. Cover nach Lulu-Template 160 S. gebaut (`cover-print-ready.pdf`, sha `32f6dfb8…399a`). Keine Produktionsfreigabe: Lulu-Validator und Probedruck fehlen.
+**Status: PARTIAL.** Innenteil r2.2 (= bestätigte Basis r2 + Limitierungsklarstellung r2.1 + Review-Korrekturen der Tafelränder r2.2), SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, lokaler Preflight PASS. Finales Cover (Gestaltung Cover-Kit r1, Technik Lulu-Template 160 S.) `cover-print-ready.pdf`, sha `8aef4c36…fb7c`. Keine Produktionsfreigabe: Lulu-Validator und Probedruck fehlen.
 
 ## Eingaben
 Wellcome-IIIF-Vollauflösung b24884431 (166 Canvases) als Master; alte Druckfassung (109,5 MB) nur zum Audit; Lulu-Spezifikation `commerce/print-spec.json` r1.
@@ -48,8 +48,8 @@ Nachweis Vollständigkeit/Reihenfolge/DPI/Beschnitt/Bund/Lulu: `print-verificati
 
 ## Nächste konkrete Arbeit
 Cover: gebaut mit
-`EMFAU_PROJECT_ROOT=<work> python tools/cover.py --config config/key-of-solomon-1889.toml --template-size 16.375 11.75 --spine-in 0.625 --wrap-in 0.625 --out local-artifacts/book/cover-print-ready.pdf`
-Maße aus dem Lulu-Template (160 S., 7x10 Casewrap, 444 ppi): Gesamt 16,375 × 11,75 in, Wrap 0,625, Deckel 7,25 × 10,5, Rücken 0,625. Das Werkzeug bricht ab, wenn Gesamtmaß und Einzelmaße nicht zusammenpassen. Korrigiert: Deckelfläche ist 7,25 × 10,5 (nicht Endformat 7 × 10). Goldrahmen vorn liegt 0,65 in innen (Template-Sicherheitslinie 0,625), Texte ≥ 0,85 in. Ändert sich die Seitenzahl, Template neu holen. Die alte Layoutprobe `cover-layout-proof.pdf` ist überholt.
+`python tools/cover.py --config config/key-of-solomon-1889.toml --interior <interior-print-ready.pdf> --template-size 16.375 11.75 --spine-in 0.625 --wrap-in 0.625 --out cover-print-ready.pdf --guides cover-check-template-lines.pdf --previews <ordner>`
+Gestaltung aus dem Cover-Kit r1 (build_cover.py) übernommen und in dieses eine Werkzeug integriert; das Kit-Skript ist damit abgelöst, kein zweiter Generator. Maße aus dem Lulu-Template: Gesamt 16,375 × 11,75 in, Wrap 0,625, Deckel 7,25 × 10,5, Rücken 0,625. Das Werkzeug prüft Innenteil-SHA, Gesamtmaß gegen Einzelmaße, alle Elemente gegen 0,75 in Sicherheitsabstand und die Rückenschrift gegen 0,125 in. Behoben gegenüber dem Kit: Zeichenabstand der Titel lief in den Fließtext weiter (Rückseitentext ragte aus dem Rahmen); Papierton des Motivs zeichnete sich als Rechteck ab (Tonwert-Schnitt bei 5 %). Barcodefeld bleibt frei von Pflicht, da keine ISBN; es würde die Quellen-/Verlagszeile überdecken. Ändert sich die Seitenzahl, Template neu holen. Die alte Layoutprobe `cover-layout-proof.pdf` ist überholt.
 Achtung Gestaltung: Der Gold-Ton auf Schwarz druckt bei Lulu als Ocker im CMYK-Druck, nicht metallisch. Große Schwarzflächen auf mattem Casewrap zeigen Abrieb und Fingerabdrücke. Beides im Probedruck bewerten.
 Danach: Probedruck-Mängel einarbeiten.
 
