@@ -60,3 +60,17 @@ Vorher/nachher-Einzelseiten in 300 dpi: `review-r2.2/S004…S153-{vorher-r2.1,na
 | Physischer Probedruck | ausstehend | offen |
 
 Nicht bewiesen und erst mit dem Probedruck prüfbar: wie die Graustufen auf 60# Creme wirken und ob die feinsten Tafellinien beim Standard-SW-Druck erhalten bleiben.
+
+
+## 4a. Tafelkanten gegen zweites Exemplar (I-008, 05.12.2026)
+
+Vergleichsquelle S-07: de Laurence 1914, ein fotomechanischer Nachdruck der Mathers-Tafeln von einem anderen Exemplar, Scan der BYU (ca. 150 ppi). Das ist kein 1889-Redway-Exemplar; ein freies zweites Digitalisat der Erstausgabe mit Tafeln war nicht auffindbar. Verglichen wurde Seite an Seite bei gleicher Höhe (1440 px), dazu Ausschnitte am kritischen Rand und das Druck-PDF.
+
+| Tafel | kritische Kante | S-07 | Ergebnis |
+|---|---|---|---|
+| I | linker Kreis | nicht enthalten | nicht gegengeprüft |
+| X | linke Außenringe Fig. 42/44 | vollständig, gleicher Inhalt | kein Verlust |
+| XIV | oben, links, rechte hebräische Zeilen (Fig. 71, 73, 76, 85, 93) | Zeilenanfänge (rechts) und Figuren identisch | kein Verlust |
+| XV | rechte Tabellenspalte „Powers of the Letters“ | identisch; im Druck-PDF S. 153 Außenlinie doppelt geschlossen | kein Verlust |
+
+Folge: kein Eingriff, nichts übernommen. Grenze: Die Auflösung von S-07 reicht für Vollständigkeit, nicht für Feinheiten der Strichführung.

@@ -57,7 +57,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True, type=Path)
     ap.add_argument("--template", type=Path, help="Lulu-Cover-Template (PDF), verbindlich")
+    ap.add_argument("--template-size", type=float, nargs=2, metavar=("W_IN", "H_IN"),
+                    help="Gesamtmaß laut Lulu-Template (Zoll), wenn das Template-PDF nicht lokal vorliegt")
     ap.add_argument("--spine-in", type=float, help="Rückenbreite laut Template (Zoll)")
+    ap.add_argument("--wrap-in", type=float, help="Umschlag (Wrap) laut Template (Zoll)")
     ap.add_argument("--proof-layout", action="store_true",
                     help="ohne Template: Layoutprobe mit angenommener Rückenbreite, NICHT DRUCKEN")
     ap.add_argument("--out", required=True, type=Path)
@@ -72,13 +75,22 @@ def main():
     root = Path(os.environ.get("EMFAU_PROJECT_ROOT", root))
     facts = json.loads((Path(__file__).resolve().parents[2] / "product-facts.json").read_text())
 
-    trim_w, trim_h = cfg["print"]["trim_w_in"], cfg["print"]["trim_h_in"]
-    if a.template:
-        t = fitz.open(a.template)[0]
-        W, H = t.rect.width / 72, t.rect.height / 72
-        if a.spine_in is None:
-            raise SystemExit("--spine-in aus dem Template ablesen und angeben (nicht schätzen).")
+    # Casewrap: Deckelfläche je Seite ist größer als das Buchblock-Endformat (Lulu 7x10: 7,25 x 10,5 in)
+    trim_w = cv.get("panel_w_in", cfg["print"]["trim_w_in"])
+    trim_h = cv.get("panel_h_in", cfg["print"]["trim_h_in"])
+    if a.template or a.template_size:
+        if a.template:
+            t = fitz.open(a.template)[0]
+            W, H = t.rect.width / 72, t.rect.height / 72
+        else:
+            W, H = a.template_size
+        if a.spine_in is None or a.wrap_in is None:
+            raise SystemExit("--spine-in und --wrap-in aus dem Template ablesen und angeben (nicht schätzen).")
         spine = a.spine_in
+        exp_w, exp_h = 2 * (trim_w + a.wrap_in) + spine, trim_h + 2 * a.wrap_in
+        if abs(exp_w - W) > 0.005 or abs(exp_h - H) > 0.005:
+            raise SystemExit(f"Template {W:.3f}x{H:.3f} in widerspricht Panel {trim_w}x{trim_h} + Wrap {a.wrap_in}"
+                             f" + Rücken {spine} (= {exp_w:.3f}x{exp_h:.3f})")
         watermark = None
     elif a.proof_layout:
         spine = a.spine_in or 0.5
@@ -109,11 +121,14 @@ def main():
     pg.insert_font(fontname=serif_i[0], fontfile=serif_i[1])
 
     # Rahmen auf der Vorderseite (innerhalb Sicherheitszone)
-    fr = fitz.Rect(front.x0 + safe * 0.55, front.y0 + safe * 0.55, front.x1 - safe * 0.55, front.y1 - safe * 0.55)
+    # Rahmen nicht nahe an der Kante: Lulu-Elemente können bis 0,125 in wandern, Randnähe zeigt jeden Versatz
+    fo = cfg["cover"].get("frame_in", 0.65) * P
+    fr = fitz.Rect(front.x0 + fo, front.y0 + fo, front.x1 - fo, front.y1 - fo)
     pg.draw_rect(fr, color=col, width=1.2)
     pg.draw_rect(fitz.Rect(fr.x0 + 5, fr.y0 + 5, fr.x1 - 5, fr.y1 - 5), color=col, width=0.5)
 
-    inner = fitz.Rect(front.x0 + safe, front.y0 + safe, front.x1 - safe, front.y1 - safe)
+    ti = max(safe, fo + 0.2 * P)  # Text innerhalb Rahmen und Sicherheitszone
+    inner = fitz.Rect(front.x0 + ti, front.y0 + ti, front.x1 - ti, front.y1 - ti)
     y = inner.y0 + 0.2 * P
     y = text_center(pg, inner.x0, inner.x1, y, "THE", 18, serif, col)
     y = text_center(pg, inner.x0 - 24, inner.x1 + 24, y - 4, "KEY OF SOLOMON", 36, serif, col)
