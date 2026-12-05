@@ -1,6 +1,6 @@
 # Deine Schritte im Lulu-Konto — kompakt
 
-Stand 05.12.2026 · Innenteil **r2.2**: `interior-print-ready.pdf`, 160 Seiten, SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, 105.798.436 Bytes. Cover: `cover-print-ready.pdf`, 1.197.105 Bytes, SHA-256 **noch in Klärung** (Agent 03 meldete b9136742…4877c5, die Ablage-Datei hat 32f6dfb8…d9399a). Vor dem Upload den finalen Hash aus `book/product-facts.json` nehmen (Ablage `/mnt/project-files/emfau/book/` bzw. lokal `local-artifacts\book\agent03-cloud-r2\`). Nur diese beiden Dateien hochladen. Zugangs-, Steuer- und Zahlungsdaten gibst nur du ein.
+Stand 05.12.2026 · Innenteil **r2.2**: `interior-print-ready.pdf`, 160 Seiten, SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, 105.798.436 Bytes. Cover: `cover-print-ready.pdf`, SHA-256 `32f6dfb8e59019e16d6ee1f0d7deea9d90cc45e71aee9fcd642d6d09a2d9399a`, 1.197.105 Bytes (Ablage `/mnt/project-files/emfau/book/` bzw. lokal `local-artifacts\book\agent03-cloud-r2\`). Nur diese beiden Dateien hochladen. Zugangs-, Steuer- und Zahlungsdaten gibst nur du ein.
 
 ## A. Vorbereiten (5 Min., kostenlos)
 
