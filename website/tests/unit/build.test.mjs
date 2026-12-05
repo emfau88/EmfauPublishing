@@ -117,7 +117,7 @@ test('edition images: public only with an approval (owner entry or Agent 03 flag
   assert.ok(html.includes('/assets/edition/plate-02.webp') && html.includes('Internal preview'));
   pub = build({ out: join(tmp, 'pub2'), env, approvalsPath: join(tmp, 'owner.json') });
   html = readFileSync(join(pub.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
-  assert.ok(html.includes('/assets/edition/plate-02.webp') && html.includes('/assets/edition/compare-page-114.webp'), 'owner-approved images appear publicly');
+  assert.ok(html.includes('/assets/edition/plate-02.webp') && html.includes('/assets/edition/compare-page-114-edition.webp') && existsSync(join(pub.outDir, 'assets/edition/compare-page-114-scan.webp')), 'owner-approved images appear publicly');
   assert.ok(html.includes('Wellcome Collection, London (b24884431), Public Domain Mark'), 'source and rights note shown');
   assert.ok(!html.includes('Internal preview'));
   writeFileSync(join(tmp, 'book/product-facts.json'), facts(true));

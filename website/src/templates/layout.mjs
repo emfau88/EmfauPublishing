@@ -4,13 +4,13 @@ export const esc = (s) => String(s ?? '')
 
 export const NAV = [
   { href: '/books/', label: 'Catalogue' },
-  { href: '/edition-standards/', label: 'Edition standards' },
+  { href: '/edition-standards/', label: 'Our standards' },
   { href: '/about/', label: 'About' },
-  { href: '/ordering/', label: 'Ordering & shipping' },
-  { href: '/contact/', label: 'Contact' },
+  { href: '/ordering/', label: 'Ordering' },
 ];
+const FOOTER_NAV = [...NAV, { href: '/contact/', label: 'Contact' }];
 
-export function layout(ctx, { path, title, description, body, ogImage, ogImageAlt, jsonLd, noindex = false, bare = false }) {
+export function layout(ctx, { path, title, description, body, ogImage, ogImageAlt, jsonLd, noindex = false, bare = false, after = '', preloadImage = null }) {
   const { config, mode } = ctx;
   const brand = config.brand;
   const fullTitle = path === '/' ? `${brand.name} — ${brand.tagline}` : `${title} — ${brand.name}`;
@@ -19,7 +19,8 @@ export function layout(ctx, { path, title, description, body, ogImage, ogImageAl
   const ogUrl = base ? `<meta property="og:url" content="${esc(base + path)}">` : '';
   const ogImg = ogImage ? (base ? base + ogImage : ogImage) : null;
   const robots = (noindex || !config.site.launchReady) ? '<meta name="robots" content="noindex, nofollow">' : '';
-  const nav = NAV.map((n) => `<li><a href="${n.href}"${path.startsWith(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('');
+  const cta = ctx.navCta && !path.startsWith(ctx.navCta.href) ? `<li><a class="nav-cta" href="${esc(ctx.navCta.href)}">${esc(ctx.navCta.label)}</a></li>` : '';
+  const nav = NAV.map((n) => `<li><a href="${n.href}"${path.startsWith(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('') + cta;
   const notice = !config.site.launchReady
     ? `<div class="notice" role="note"><strong>${esc(config.site.previewNotice)}</strong>${mode === 'preview' ? ' · Local preview build, includes internal pages.' : ''}</div>`
     : '';
@@ -37,9 +38,10 @@ export function layout(ctx, { path, title, description, body, ogImage, ogImageAl
 <meta name="description" content="${esc(description)}">
 ${robots}
 ${canonical}
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="/assets/brand/${esc(brand.concept)}/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+${preloadImage ? `<link rel="preload" as="image" href="${esc(preloadImage.href)}"${preloadImage.srcset ? ` imagesrcset="${esc(preloadImage.srcset)}" imagesizes="${esc(preloadImage.sizes)}"` : ''} fetchpriority="high">` : ''}
 <link rel="stylesheet" href="/styles/main.css">
 <meta property="og:type" content="${path.startsWith('/books/') && path !== '/books/' ? 'book' : 'website'}">
 <meta property="og:site_name" content="${esc(brand.name)}">
@@ -51,16 +53,16 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${ctx.analytics?.head || ''}
 <script src="/js/site.js" defer></script>
 </head>
-<body data-analytics="${ctx.analytics?.enabled ? 'on' : 'off'}">
+<body${after ? ' class="has-buybar"' : ''} data-analytics="${ctx.analytics?.enabled ? 'on' : 'off'}">
 <a class="skip" href="#main">Skip to content</a>
 ${notice}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
-      <img src="/assets/brand/${esc(brand.concept)}/signet.svg" alt="" width="34" height="34">
+      <img src="/assets/brand/${esc(brand.concept)}/signet.svg" alt="" width="35" height="35">
       <span><span class="brand-name">${esc(brand.shortName)}</span><span class="brand-sub">${esc(brand.sub || '')}</span></span>
     </a>
-    ${bare ? '' : `<nav class="nav" aria-label="Main">
+    ${bare ? '<p class="header-aside">Printed and delivered by Lulu</p>' : `<nav class="nav" aria-label="Main">
       <details open><summary>Menu</summary><ul>${nav}</ul></details>
     </nav>`}
   </div>
@@ -68,8 +70,10 @@ ${notice}
 <main id="main">
 ${body}
 </main>
+${after}
 <footer class="site-footer">
   <div class="wrap">
+    <p class="footer-claim">${esc(brand.tagline)}</p>
     <div class="footer-grid">
       <div>
         <span class="label">${esc(brand.name)}</span>
@@ -78,7 +82,7 @@ ${body}
       </div>
       <div>
         <span class="label">The press</span>
-        <ul>${NAV.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul>
+        <ul>${FOOTER_NAV.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul>
       </div>
       <div>
         <span class="label">Legal</span>
@@ -89,7 +93,7 @@ ${body}
         </ul>
       </div>
     </div>
-    <p class="colophon">© ${year} ${esc(brand.operator)}, ${esc(brand.country)}. ${esc(brand.name)} is a publishing name of ${esc(brand.operator)}. Set in EB Garamond and IBM Plex Mono. Historical texts and source scans are in the public domain; their sources are named on each book page.</p>
+    <p class="colophon">© ${year} ${esc(brand.operator)}, ${esc(brand.country)}. ${esc(brand.name)} is a publishing name of ${esc(brand.operator)}. Set in EB Garamond. Historical texts and source scans are in the public domain; their sources are named on each book page.</p>
   </div>
 </footer>
 </body>

@@ -1,5 +1,16 @@
 # HANDOFF — Agent 01 (Brand & Website)
 
+## V2 — Design- und Conversion-Durchgang (05.12.2026, Claude Fable 5.2, Standard-Thinking)
+
+- Startseite, Produktseite, Landingpage, Katalog, Kopf und Fuß neu gestaltet. Gründe in `design-system.md`, Messwerte in `test-report.md`, Bilder in `screenshots/`.
+- Veraltete Aussagen entfernt: Katalog („One title is in preparation“), Bestellseite („No title can be ordered yet“), Steuer-Platzhalter durch die belegte Lulu-Aussage mit Vorbehalt ersetzt, „reduced slightly“ bei den Tafeln durch „about four-fifths of the scale of the text pages“.
+- Kaufbutton bleibt gesperrt. Es fehlen `checkout_enabled: true` in `commerce/sales-config.json` (Agent 02) und die Eigentümerfreigabe in `release/approvals.json`. Solange das so ist, kann die Seite nichts verkaufen.
+- Neue Bilddateien in `src/assets/edition/` sind Zuschnitte und Verkleinerungen der freigegebenen Bilder (`tools/make_edition_derivatives.py`), dazu Fig. 40 aus Tafel IX, aus der Druckdatei gerendert.
+- Beobachtung für Agent 03, nicht behoben: In der Druckdatei zeigen Tafel II und IX am rechten Rand einen grauen Scanstreifen (PDF-Seite 94 bei 300 ppi geprüft). Das wird so gedruckt und ist am Probeexemplar zu prüfen.
+- Markenrecherche WIPO/USPTO und EMFAU GmbH Rostock: `brand-decision.md`, Nachtrag.
+
+---
+
 - **Datum / Revision:** 05.12.2026 · r2 (r1 unten unverändert dokumentiert)
 - **Status:** NEEDS OWNER DECISION (Website lokal fertig und getestet; Name, Domain, Rechtstexte, Altseite brauchen Eigentümerentscheidungen)
 - **Arbeitsbereich:** `website/`, `local-artifacts/website/` · Branch `claude/project-thread-8vj1ll`

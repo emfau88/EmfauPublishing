@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // End-to-end checks with the pre-installed Playwright Chromium + axe-core.
-// Builds the preview site, serves it, and checks every route at 360/390/768/1440 px:
+// Builds the preview site, serves it, and checks every route at 360/390/768/1024/1440 px:
 //  - HTTP 200, no console errors, no failed requests to other hosts
 //  - no horizontal scrolling
 //  - axe-core: no serious/critical violations (WCAG 2.1 A/AA rules)
@@ -29,7 +29,7 @@ const routes = res.pages;
 const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), res.outDir, String(PORT)], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 600));
 
-const VIEWPORTS = [360, 390, 768, 1440];
+const VIEWPORTS = [360, 390, 768, 1024, 1440];
 const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts', '/go/key-of-solomon-1889/': 'landing' };
 const results = [];
 let failures = 0;
@@ -67,7 +67,7 @@ try {
       // Scroll through the page so lazy images load, then assert every image decoded.
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
       await page.waitForLoadState('networkidle');
-      const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')));
+      const broken = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') !== null && (!i.complete || i.naturalWidth === 0)).map((i) => i.getAttribute('src')));
       if (broken.length) fail(`${width} ${route} images not loaded: ${broken.join(', ')}`);
       r.imagesNotLoaded = broken;
       if (SHOT_ROUTES[route] && (width === 390 || width === 1440)) {
@@ -91,6 +91,76 @@ try {
     }
     const events = await page.evaluate(() => window.__siteEvents.map((e) => e.name));
     if (!events.includes('book_detail_view')) fail(`${width} book_detail_view event not recorded`);
+
+    // Gallery: a thumbnail switches the stage to that page.
+    await page.goto(BASE + '/books/key-of-solomon-1889/', { waitUntil: 'networkidle' });
+    await page.click('[data-gallery-thumb="2"]');
+    await page.waitForFunction(() => { const i = document.querySelector('[data-gallery-item="page"] img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).catch(() => fail(`${width} gallery page image did not load`));
+    const gal = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-gallery-item]')].filter((x) => !x.hidden).map((x) => x.dataset.galleryItem), current: document.querySelector('[data-gallery-thumb][aria-current="true"]')?.dataset.galleryThumb, path: location.pathname }));
+    if (gal.shown.join() !== 'page' || gal.current !== '2' || gal.path !== '/books/key-of-solomon-1889/') fail(`${width} gallery switch ${JSON.stringify(gal)}`);
+
+    // Order bar: hidden while the buy box is in view, shown once it is scrolled away. Price is on it.
+    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/']) {
+      await page.goto(BASE + route, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.getElementById('buy').scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(350);
+      const offAtBox = await page.evaluate(() => !document.querySelector('[data-buybar]').classList.contains('is-on'));
+      await page.evaluate(() => window.scrollTo(0, document.getElementById('buy').getBoundingClientRect().bottom + window.scrollY + 400));
+      await page.waitForTimeout(350);
+      const bar = await page.evaluate(() => { const b = document.querySelector('[data-buybar]'); const r = b.getBoundingClientRect(); return { on: b.classList.contains('is-on'), inView: r.bottom <= innerHeight + 1 && r.top < innerHeight, text: b.textContent }; });
+      if (!offAtBox || !bar.on || !bar.inView || !/\$39\.95/.test(bar.text)) fail(`${width} ${route} order bar (hidden at buy box: ${offAtBox}, ${JSON.stringify(bar)})`);
+    }
+
+    // The order bar must not cover content: small enough, never over a buy box, page end and focused elements stay clear of it.
+    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/']) {
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
+      await page.goto(BASE + route, { waitUntil: 'networkidle' });
+      const vh = width < 600 ? 844 : 900;
+      // 1. Walk the page in steps: whenever the bar is on, no buy box may be visible under or above it.
+      const walk = await page.evaluate(async (vh) => {
+        const bar = document.querySelector('[data-buybar]'); const out = { maxBar: 0, overlapBuy: 0, steps: 0, onSteps: 0 };
+        for (let y = 0; y <= document.body.scrollHeight; y += 300) {
+          window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 320)); out.steps++;
+          if (!bar.classList.contains('is-on')) continue;
+          out.onSteps++;
+          const br = bar.getBoundingClientRect(); out.maxBar = Math.max(out.maxBar, br.height);
+          for (const b of document.querySelectorAll('.buy .btn')) { const r = b.getBoundingClientRect(); if (r.bottom > br.top && r.top < vh) out.overlapBuy++; }
+        }
+        return out;
+      }, vh);
+      if (walk.maxBar > vh * 0.12) fail(`${width} ${route} order bar too tall (${Math.round(walk.maxBar)}px of ${vh})`);
+      if (walk.overlapBuy) fail(`${width} ${route} order bar covers an order button (${walk.overlapBuy} positions)`);
+      if (!walk.onSteps) fail(`${width} ${route} order bar never shown`);
+      // 2. At the very end of the page the last line of the footer is above the bar (or the bar is off).
+      const end = await page.evaluate(async () => {
+        window.scrollTo(0, document.body.scrollHeight); await new Promise((r) => setTimeout(r, 350));
+        const bar = document.querySelector('[data-buybar]'); const on = bar.classList.contains('is-on');
+        const last = document.querySelector('.colophon').getBoundingClientRect();
+        return { on, lastBottom: Math.round(last.bottom), barTop: Math.round(bar.getBoundingClientRect().top) };
+      });
+      if (end.on && end.lastBottom > end.barTop + 1) fail(`${width} ${route} footer end hidden behind order bar ${JSON.stringify(end)}`);
+      // 3. Keyboard: no focused element ends up behind the bar.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      let hiddenFocus = 0; let count = 0;
+      for (let i = 0; i < 70; i++) {
+        await page.keyboard.press('Tab'); await page.waitForTimeout(260);
+        const f = await page.evaluate(() => { const el = document.activeElement; const bar = document.querySelector('[data-buybar]'); if (!el || el === document.body) return null; const r = el.getBoundingClientRect(); return { inBar: bar.contains(el), on: bar.classList.contains('is-on'), bottom: r.bottom, top: r.top, barTop: bar.getBoundingClientRect().top, label: (el.textContent || '').trim().slice(0, 30) }; });
+        if (!f) continue; count++;
+        // Regions taller than half the screen cannot fit above the bar; only ordinary controls count.
+        if (f.on && !f.inBar && f.bottom - f.top < vh / 2 && f.bottom > f.barTop + 1 && f.top < f.barTop + 200) { hiddenFocus++; console.log(`    focus behind bar: "${f.label}"`); }
+      }
+      if (hiddenFocus) fail(`${width} ${route} ${hiddenFocus} of ${count} focused elements hidden behind order bar`);
+      if (width === 390) { await page.evaluate(() => window.scrollTo(0, 2600)); await page.waitForTimeout(400); await page.screenshot({ path: join(SHOTS, `orderbar-${route.startsWith('/go') ? 'landing' : 'product'}-390.jpg`), type: 'jpeg', quality: 78 }); }
+    }
+
+    // First screen: the campaign page shows the price without scrolling; home shows its main action.
+    await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
+    await page.goto(BASE + '/go/key-of-solomon-1889/', { waitUntil: 'networkidle' });
+    const priceBottom = await page.evaluate(() => document.querySelector('#buy .buy-price').getBoundingClientRect().bottom);
+    if (priceBottom > (width < 600 ? 844 : 900)) fail(`${width} landing: price below the first screen (${Math.round(priceBottom)}px)`);
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const ctaBottom = await page.evaluate(() => document.querySelector('.hero .btn').getBoundingClientRect().bottom);
+    if (ctaBottom > (width < 600 ? 844 : 900)) fail(`${width} home: main action below the first screen (${Math.round(ctaBottom)}px)`);
 
     // Mobile menu works.
     if (width < 768) {

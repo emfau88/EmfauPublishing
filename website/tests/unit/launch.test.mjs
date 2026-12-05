@@ -131,3 +131,20 @@ test('provisional sales-config: no price in the public build, labelled price onl
   const pre = read(build({ preview: true, out: out(), env }), 'books/key-of-solomon-1889/index.html');
   assert.ok(pre.includes('$39.95') && pre.includes('Provisional price, not confirmed'));
 });
+
+test('V2: no stale "in preparation" wording once the title is on sale; digital cover stays labelled', () => {
+  const r = build({ out: out() });
+  const cat = read(r, 'books/index.html');
+  assert.ok(!/in preparation/i.test(cat), 'catalogue must not say "in preparation" for a title that is on sale');
+  assert.ok(cat.includes('One title, printed to order.'));
+  assert.ok(!read(r, 'ordering/index.html').includes('No title can be ordered yet'));
+  for (const p of ['index.html', 'books/key-of-solomon-1889/index.html', 'go/key-of-solomon-1889/index.html']) {
+    assert.ok(read(r, p).includes('Not a photograph of a printed copy'), `${p}: cover mock-up must be labelled as digital`);
+    assert.ok(!/near original size|limited edition of|bestsell/i.test(read(r, p).replace(/Limited edition of 500 numbered copies \(1889 printing only\)/g, '')), `${p}: forbidden claim`);
+  }
+  assert.ok(!existsSync(join(r.outDir, 'assets/fonts/ibm-plex-mono-latin-400-normal.woff2')), 'unused fonts are not shipped');
+  // Empty photo slots are an internal planning aid: preview build only.
+  assert.ok(!read(r, 'books/key-of-solomon-1889/index.html').includes('Photo slot'));
+  const prev = build({ preview: true, out: out() });
+  assert.ok(read(prev, 'books/key-of-solomon-1889/index.html').includes('Photo slot · hero-closed'));
+});

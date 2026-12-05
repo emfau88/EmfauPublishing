@@ -127,3 +127,27 @@ Entscheidung des Eigentümers: **Emfau Editions** ist die bevorzugte Marke, vorb
 4. Gegebenenfalls Klasse 9 für digitale Ausgaben aufnehmen.
 
 Falls du Markenschutz willst: Eine DE-Anmeldung kostet 290 € für bis zu 3 Klassen (DPMA-Gebühr, vor Anmeldung prüfen). Sinnvoll wären 16, 41 und 35 oder 9.
+
+## Nachtrag WIPO, USPTO und EMFAU GmbH Rostock (05.12.2026, 23:50 MEZ)
+Weiterhin keine rechtliche Freigabe. Abfragen über den Browser auf dem Rechner des Eigentümers, jeweils die amtliche Oberfläche.
+
+| Quelle | Suche | Ergebnis |
+|---|---|---|
+| WIPO Global Brand Database (laut Startseite rund 78 Mio. Einträge aus 90 Quellen, darunter Madrid-System, USPTO, EUIPO, DPMA) | Brand name „contains the word EMFAU“ | **No results found** |
+| dieselbe Datenbank | „contains word that resembles EMFAU“ (unscharf) | 611 ähnlich klingende Zeichen. Oben: EMFAD (DE, Kl. 42, erloschen 2022), EMFAS (IR, Kl. 9/36, erloschen 2011). Die Liste wurde nicht vollständig auf Kl. 16/41 durchgesehen. |
+| USPTO Trademark Search (tmsearch.uspto.gov) | Wordmark „EMFAU“ | **No results found**, Live 0, Dead 0 |
+
+**EMFAU GmbH, Rostock** (North Data, Creditreform, abgerufen 05.12.2026; North Data weist auf mögliche Fehler der automatischen Auswertung hin):
+- Amtsgericht Rostock HRB 12225, eingetragen 25.04.2012, Stammkapital 25.000 €, Geschäftsführer Robert Hensel, An der Jägerbäk 2, 18069 Rostock.
+- Gegenstand: „Textildruckerei, Textilveredelung, Merchandiseproduktion und der Versand sowie die Werbung, klassisch und digital.“
+- Tritt als „EMFAU Textilveredelung“ auf, Instagram-Konto `@emfau.de`. Das spricht dafür, dass emfau.de dieser Firma gehört (nicht belegt, kein Whois-Nachweis).
+- Hält seit 2022 die Wortmarke „cutone“, aber keine Marke EMFAU. Die Firma kennt also das Markenverfahren.
+
+**Was das bedeutet (Einschätzung, nicht rechtssicher):**
+- Die frühere Formulierung „regional begrenzt“ war zu optimistisch. Eine seit 2012 eingetragene GmbH mit Versandgeschäft hat sehr wahrscheinlich bundesweiten Schutz ihres Unternehmenskennzeichens „EMFAU“ (§ 5 MarkenG), auch ohne eingetragene Marke.
+- Ob daraus ein Konflikt wird, hängt an der Branchennähe. Textildruck, Merchandise und Werbung sind nicht Buchverlag. Druckerzeugnisse und Werbung liegen aber näher an Klasse 16/35/40 als die Bremer Immobilienfirma. Das ist das größte bekannte Namensrisiko des Projekts.
+- Es betrifft nicht nur „Emfau Editions“, sondern genauso die bestehende Bezeichnung „Emfau Works“, die schon auf dem gedruckten Cover steht.
+- Eine eigene Markenanmeldung „Emfau“ könnte die GmbH aus ihrem älteren Kennzeichen angreifen (Widerspruch oder Löschung).
+- USA und international: nach diesen beiden Abfragen kein identisches Zeichen.
+
+**Empfohlene Reihenfolge:** (1) Eigentümer klärt, ob eine Verbindung zur EMFAU GmbH besteht. (2) Wenn nicht: vor Domainkauf und Markenanmeldung eine anwaltliche Ersteinschätzung zur Branchennähe einholen. (3) Bis dahin bleibt der Name im Build austauschbar (`site.config.json`).

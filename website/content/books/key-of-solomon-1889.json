@@ -67,7 +67,7 @@
   },
   "whatItIs": [
     "A page-by-page facsimile of the 1889 London edition, including Mathers’ introduction, notes, figures and plates.",
-    "Printed to order as a 7 × 10 in hardcover with a matte black-and-gold case wrap, in premium black and white on cream paper. The plates are reduced slightly so that they sit inside the printer’s safe area; nothing in them is redrawn.",
+    "Printed to order as a 7 × 10 in hardcover with a matte black-and-gold case wrap, in premium black and white on cream paper. The plates are printed at about four-fifths of the scale of the text pages so that they sit inside the printer’s safe area; nothing in them is redrawn.",
     "Built from an identified, publicly documented source copy. Its historical features are kept as found: the original 1889 limitation notice and a former owner’s signature on the title page."
   ],
   "whatItIsNot": [
@@ -206,14 +206,30 @@
     {
       "file": "compare-page-114.webp",
       "kind": "compare",
-      "caption": "Page 114. Left: the library scan as digitised, with yellowed paper and a 20th-century library stamp. Right: this edition, stamp removed and paper cleaned; the printed text is untouched.",
-      "alt": "Page 114 side by side: yellowed library scan with a Wellcome Library stamp on the left, the clean restored page without the stamp on the right."
+      "caption": "Page 114. The library scan shows yellowed paper and a 20th-century library stamp. In this edition the stamp is removed and the paper cleaned; the printed text is untouched.",
+      "alt": "Page 114 side by side: yellowed library scan with a Wellcome Library stamp on the left, the clean restored page without the stamp on the right.",
+      "parts": {
+        "scan": "compare-page-114-scan.webp",
+        "edition": "compare-page-114-edition.webp",
+        "w": 760,
+        "h": 1100,
+        "scanAlt": "Page 114 in the library scan: yellowed paper with a Wellcome Library stamp below the text.",
+        "editionAlt": "Page 114 in this edition: the same text on clean paper, without the stamp."
+      }
     },
     {
       "file": "compare-title-page.webp",
       "kind": "compare",
-      "caption": "Title page. Left: the library’s greyscale digitisation. Right: this edition, background cleaned; the former owner’s signature is kept.",
-      "alt": "Title page side by side: grey library digitisation on the left, the clean restored title page with the former owner’s signature on the right."
+      "caption": "Title page. The library’s greyscale digitisation, and the same page in this edition with the background cleaned. The former owner’s signature is kept.",
+      "alt": "Title page side by side: grey library digitisation on the left, the clean restored title page with the former owner’s signature on the right.",
+      "parts": {
+        "scan": "compare-title-page-scan.webp",
+        "edition": "compare-title-page-edition.webp",
+        "w": 745,
+        "h": 1100,
+        "scanAlt": "Title page in the library scan, on a grey background with a handwritten signature at the top.",
+        "editionAlt": "Title page in this edition: clean background, the handwritten signature still present."
+      }
     },
     {
       "file": "title-page.webp",
@@ -257,5 +273,35 @@
       "checked": "2026-12-05"
     },
     "notes": "A printed hardcover book. No known safety hazards; not intended for young children. Each copy carries the printer’s packing slip with manufacturer details."
-  }
+  },
+  "pitch": "The most influential of the Solomonic grimoires in the form that made it famous: Mathers’ first English edition of 1889, reproduced page by page and bound as a hardcover to keep.",
+  "whyHeadline": "The 1889 book itself, <em>not a retyping.</em>",
+  "whyText": [
+    "Reprints of this text vary widely. Many are paperbacks set from a re-typed text or printed from unprocessed scans, and few say which copy they were made from.",
+    "This edition takes the opposite route: one identified first-edition copy, every page reproduced as it was printed, and every change we made on record."
+  ],
+  "whyAside": "If you only need the text, a free scan or an inexpensive paperback will do. This edition is for readers who want the 1889 book on the shelf.",
+  "reasons": [
+    {
+      "title": "The original pages",
+      "text": "A page-by-page facsimile of the London first edition of 1889: Mathers’ introduction, notes, figures and plates as they were printed. Nothing re-typed, nothing modernised."
+    },
+    {
+      "title": "The plates, reproduced, not redrawn",
+      "text": "{claimPlates} Scan damage is cleaned; no line, letter or seal is redrawn."
+    },
+    {
+      "title": "A source you can check",
+      "text": "Reproduced from the copy held by Wellcome Collection in London. The catalogue record is linked below, and every intervention is listed."
+    },
+    {
+      "title": "A hardcover made to keep",
+      "text": "{format}, {pages} pages, {printing} printing on cream paper, in a matte case wrap. Printed one copy at a time."
+    }
+  ],
+  "motif": {
+    "small": "plate-09-fig-40-480.webp",
+    "note": "Plate IX, Fig. 40, rendered from the print files (crop only). The same figure is the cover motif."
+  },
+  "shortTitle": "The Key of Solomon"
 }
