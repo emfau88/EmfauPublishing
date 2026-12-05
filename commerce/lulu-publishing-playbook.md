@@ -1,5 +1,7 @@
 # Lulu Publishing Playbook (Ist-Prozess, Titel 1)
 
+**Verbindlicher Standard ab Titel 2:** privater Probedruck und dokumentierte Abnahme **vor** der öffentlichen Verkaufsfreigabe (Abschnitt 3).
+
 Stand 05.12.2026. So wurde „The Key of Solomon the King“ tatsächlich veröffentlicht, und so wiederholen wir es für Folgetitel. Gilt für **Lulu Bookstore, ohne ISBN, Public Domain**. Zugangs-, Steuer- und Zahlungsdaten gibt nur der Eigentümer ein; nichts davon gehört ins Repo.
 
 ## 1. Voraussetzungen (Gates)
@@ -13,22 +15,27 @@ Stand 05.12.2026. So wurde „The Key of Solomon the King“ tatsächlich veröf
 | Preis und Erlös | `commerce/sales-config.json`, `cost-model.csv` | Agent 02, Freigabe Eigentümer |
 | Listing-Texte | Keine unbelegten Claims (`product-metadata.md`, Liste verbotener Claims) | Agent 02 / 01 |
 
-## 2. Projekt anlegen und veröffentlichen (Eigentümer, ca. 30 Min.)
+## 2. Projekt anlegen: Reihenfolge des Lulu-Assistenten (Eigentümer, ca. 30 Min.)
 
-1. lulu.com → **Create** → **Print Book** → Ziel **Lulu Bookstore** (nicht Global Distribution: bei Public Domain unzulässig).
-2. **Details:** Titel, Untertitel, Sprache, Kategorie und BISAC (Titel 1: Body, Mind & Spirit / Magick Studies, Occultism, Mysticism). Audience General/Trade. Explicit Content nach Inhalt (Titel 1: No).
-3. **Copyright:** „No Known Copyright (Public Domain)“, **keine ISBN**. Mitwirkende: **jede Person nur einmal**, mit der Hauptrolle. Titel 1 hatte Mathers doppelt (Übersetzer und Herausgeber); das ergab einen doppelten Namen auf der Seite und im URL-Slug.
-4. **Design:** Innenteil hochladen → Format, Bindung, Papier, Druckqualität exakt wie `print-spec.json`. Lulu komprimiert beim Upload und reduziert Bilder auf 300 PPI; das ist normal, aber die gedruckte Datei ist dann nicht bitgleich mit unserer.
-5. Cover hochladen → Vorschau prüfen (Rücken, Umschlag, Gelenk).
-6. **Promotional Info:** Beschreibung aus `product-metadata.md`, nur freigegebene Formulierungen. Kein HTML (Lulu-FAQ).
-7. **Pricing & Payees:** Listenpreise je Währung, Zahlungsempfänger (Titel 1: PayPal 100 %). Lulu zeigt Druck und Erlös je Währung → in `sales-config.json` übernehmen.
-8. **Access:** **General Access** = öffentlich im Bookstore auffindbar, Kauf möglich innerhalb von Minuten (Lulu-FAQ). „Private“ = unsichtbar.
-9. **Publish.** Danach öffentlichen Link über die Lulu-Suche finden, aufrufen und in `sales-config.json` eintragen (Agent 02 verifiziert).
+Die Reihenfolge entspricht dem Lulu-Hilfeartikel „Publishing a Print Book for Global Distribution“ (Abruf 05.12.2026) und dem tatsächlichen Ablauf bei Titel 1. Für den Bookstore ohne ISBN entfallen die Retail-Schritte.
 
-## 3. Exemplar und Qualitätskontrolle
+1. **Start:** Product type Print Book, Goal **Publish Your Book**. Projekttitel, Sprache, optional die Lulu-Bookstore-Kategorie.
+2. **Copyright:** Titel und Untertitel exakt wie auf Cover und Titelseite. Edition optional. Mitwirkende: **jede Person nur einmal**, mit der Hauptrolle. Titel 1 hatte Mathers doppelt (Übersetzer und Herausgeber); das ergab einen doppelten Namen auf der Seite und im URL-Slug. Copyright-Typ „No Known Copyright (Public Domain)“, **keine ISBN** (ohne ISBN nur Lulu Bookstore möglich, was bei Public Domain ohnehin gilt).
+3. **Design:** Innenteil-PDF hochladen. Unter „Book Specifications“ Format, Druckfarbe/Druckqualität, Papier, Bindung und Cover-Finish exakt wie in `print-spec.json`. Danach eigenes Cover hochladen und die Vorschau prüfen (Rücken, Umschlag, Gelenk). Lulu komprimiert beim Upload und reduziert Bilder auf 300 PPI. Das ist normal, aber die gedruckte Datei ist dann nicht bitgleich mit unserer.
+4. **Details:** Beschreibung (mindestens 50 Zeichen, kein HTML) aus `product-metadata.md`, nur freigegebene Formulierungen. Bookstore-Kategorie, 1–3 BISAC-Kategorien (Titel 1: Body, Mind & Spirit / Magick Studies, Occultism, Mysticism), Keywords, Audience (General/Trade), Explicit Content (Titel 1: No).
+5. **Pricing and Payees:** Listenpreise je Währung, Zahlungsempfänger (Titel 1: PayPal 100 %). Lulu zeigt Druckkosten und Erlös je Währung. Diese Werte in `sales-config.json` übernehmen.
+6. **Review:** Alle Abschnitte prüfen und per **Revise** korrigieren. Bookstore-Zugriff wählen: **General** (öffentlich, in Minuten kaufbar), **Select** (nur per Link) oder **Private** (unsichtbar). **Standard ab Titel 2: Private.** Dann veröffentlichen.
 
-- Über die Projektverwaltung zum Herstellungspreis bestellen (Titel 1: funktioniert, bestellt am 05.12.2026, ca. 15 Tage Lieferzeit).
-- Abnahme nach `book/physical-proof-checklist.md`. **Ideal: Proof vor General Access.** Titel 1 wurde bewusst vorher veröffentlicht (Eigentümerentscheidung). Ohne dokumentierte Abnahme: keine Werbung, keine Aussagen zu geprüfter Druckqualität.
+## 3. Privater Probedruck vor Verkaufsfreigabe: verbindlicher Standard ab Titel 2
+
+Eigentümerentscheidung vom 05.12.2026.
+
+1. Nach Schritt 6 mit Zugriff **Private** über die Projektverwaltung ein Exemplar zum Herstellungspreis bestellen. Bei Titel 1 hat das funktioniert, die Lieferzeit liegt bei ca. 15 Tagen.
+2. Abnahme nach `book/physical-proof-checklist.md`. Das Ergebnis mit Datum im Buch-HANDOFF dokumentieren.
+3. Nur bei bestandener Abnahme: **Revise → Review → Zugriff General → Publish**. Erst dann darf die Website verlinken, darf geworben werden, und Agent 02 trägt die URL ein.
+4. Bei Mängeln: neue Datei-Revision (Agent 03), neuer Hash, **neuer Probedruck**. Änderungen an Innenteil oder Cover erfordern laut Lulu einen neuen Proof.
+
+Titel 1 ist die bewusste Ausnahme: zuerst veröffentlicht, Exemplar danach bestellt (Eigentümerentscheidung). Solange die Abnahme fehlt, gilt: keine Werbung und keine Aussagen über geprüfte Druckqualität.
 
 ## 4. Ein veröffentlichtes Projekt ändern
 
@@ -43,7 +50,7 @@ Stand 05.12.2026. So wurde „The Key of Solomon the King“ tatsächlich veröf
 
 Nicht verifiziert: ob Lulu bei reinen Metadaten-Änderungen das Listing kurz offline nimmt oder erneut prüft. Für den Bookstore gibt die FAQ „in a matter of minutes“ an. Wer die Schaltfläche nicht findet: Lulu-Support („Submit a new ticket“), Projekt-ID nennen.
 
-Quellen (Abruf 05.12.2026): [Project Overview Page](https://help.lulu.com/en/support/solutions/articles/64000256834-project-overview-page), [Publishing FAQ](https://help.lulu.com/en/support/solutions/articles/64000255480-publishing-faq), [Sales Tax and VAT](https://help.lulu.com/en/support/solutions/articles/64000255321-sales-tax-and-vat).
+Quellen (Abruf 05.12.2026): [Publishing a Print Book (Wizard-Schritte)](https://help.lulu.com/en/support/solutions/articles/64000255597-publishing-a-print-book-for-global-distribution), [Project Overview Page](https://help.lulu.com/en/support/solutions/articles/64000256834-project-overview-page), [Publishing FAQ](https://help.lulu.com/en/support/solutions/articles/64000255480-publishing-faq), [Sales Tax and VAT](https://help.lulu.com/en/support/solutions/articles/64000255321-sales-tax-and-vat).
 
 ## 5. Nach dem Launch (laufend)
 
