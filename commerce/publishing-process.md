@@ -1,5 +1,7 @@
 # Wiederholbarer Veröffentlichungsprozess für weitere Titel
 
+> Konkreter Lulu-Ablauf Schritt für Schritt (so für Titel 1 durchgeführt, inkl. Änderung veröffentlichter Projekte): `lulu-publishing-playbook.md`.
+
 Stand 05.12.2026 · Ziel: Jeder neue Titel ohne Umbau der Verkaufsinfrastruktur, mit minimalen Fixkosten.
 
 ## Prinzipien
