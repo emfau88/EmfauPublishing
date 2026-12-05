@@ -341,6 +341,9 @@ small{font-size:.85em}
 .buybar .btn--ghost{color:var(--paper);border-color:#8d8473}
 .buybar .btn--ghost:hover{background:var(--paper);color:var(--ink)}
 body.has-buybar{padding-bottom:4.4rem}
+html:has(body.has-buybar){scroll-padding-bottom:5.2rem}
+.buybar:not(.is-on){visibility:hidden}
+.buybar{transition:transform .22s ease,visibility 0s .22s}.buybar.is-on{transition:transform .22s ease,visibility 0s}
 
 /* campaign landing page */
 .landing .p-hero{padding-top:var(--s3)}

@@ -68,3 +68,6 @@ Datum: 05.12.2026 (r2 nachgeführt) · Umgebung: Cloud-Container, Node 22.23.5, 
 
 - Screenshots: `website/screenshots/` (home, catalogue, product, standards, brand-concepts je 390 und 1440 px; Mobilmenü offen 390 px).
 - Vollständiger Bericht je Seite und Breite: `local-artifacts/website/e2e-report.json` (nicht versioniert).
+
+## Nachtrag 06.12.2026: Bestellleiste
+Die Leiste ist auf dem Telefon (390 × 844) 70 px hoch, das sind 8 % der Bildschirmhöhe. Der E2E-Lauf prüft in allen fünf Breiten auf Produktseite und Landingpage: (1) Beim Durchlaufen der Seite in 300-px-Schritten liegt die Leiste nie über einem Bestellknopf; sie blendet sich aus, sobald eine Kaufbox sichtbar ist (vorher blieb sie über der zweiten Kaufbox am Seitenende stehen, behoben). (2) Am Seitenende steht die letzte Fußzeile über der Leiste. (3) Beim Durchgehen mit der Tabulatortaste landet kein Bedienelement hinter der Leiste. Bilder: `screenshots/orderbar-product-390.jpg`, `screenshots/orderbar-landing-390.jpg`. Grenze: Die Leiste verdeckt naturgemäß die untersten 70 px des gerade gescrollten Inhalts; auf echtem iPhone Safari (Home-Balken) noch von Hand prüfen, siehe `manual-test-checklist.md` Nr. 6 bis 8.

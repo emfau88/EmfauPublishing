@@ -4,25 +4,29 @@ Stand 05.12.2026. Es gibt kein Konto, kein Pages-Projekt, keine Domain und kein 
 
 ## Entwicklungsvorschau mit Zugriffsschutz (ohne Domain, 0 €)
 
-Ich habe keinen Zugang zu einem Cloudflare-Konto. Diese Schritte machst du selbst, sie dauern etwa 15 Minuten. Reihenfolge einhalten: Der Schutz steht, bevor Inhalte hochgeladen werden.
+Der Projektname ist bewusst neutral und enthält weder den Markennamen noch den Buchtitel: **`edition-preview-2612`**. Ist er vergeben, hänge andere Ziffern an. Die Adresse lautet dann `https://edition-preview-2612.pages.dev`.
 
-1. Konto anlegen: dash.cloudflare.com, kostenloser Tarif.
-2. **Workers & Pages → Create → Pages → Upload assets** (Direct Upload). Projektname zum Beispiel `emfau-preview`. Noch nichts Echtes hochladen: zuerst eine leere Datei `index.html` hochladen und „Deploy“ wählen. So existiert die Adresse `emfau-preview.pages.dev`, ohne dass Inhalte offen liegen.
-3. Im Projekt **Settings → General → Enable access policy** wählen. Cloudflare richtet dabei Zero Trust ein (kostenloser Tarif bis 50 Nutzer, es fragt einmal nach einem Team-Namen und einer Zahlungsart mit 0 €).
-4. Bei der neuen Richtlinie **Manage** wählen, unter **Access → Applications** das Projekt öffnen, **Configure**. Bei **Public hostname** im Feld Subdomain den Stern (`*`) löschen und speichern. Meldet Cloudflare einen Namenskonflikt, den Anwendungsnamen ändern.
-5. Zurück ins Pages-Projekt, **Settings → General → Enable access policy** ein zweites Mal wählen. Danach gibt es zwei Richtlinien: eine für `emfau-preview.pages.dev`, eine für `*.emfau-preview.pages.dev`.
-6. In beiden Richtlinien unter **Policies** nur deine E-Mail-Adresse zulassen (Include → Emails). Anmeldung per Einmalcode an diese Adresse.
-7. Test im privaten Browserfenster: `https://emfau-preview.pages.dev` muss die Cloudflare-Anmeldung zeigen, nicht die Seite.
-8. Erst jetzt den echten Stand hochladen: im Projekt **Create deployment**, den Ordner aus `website-v2-preview.zip` (Projektdateien, Ordner `emfau/website/v2/`, vorher entpacken) oder ein frisches `dist/` hineinziehen.
-9. Am Telefon dieselbe Adresse öffnen und mit dem Einmalcode anmelden.
+Ich habe keinen Zugang zu einem Cloudflare-Konto, du machst diese Schritte selbst (etwa 15 Minuten). Reihenfolge einhalten: Der Schutz steht, bevor Inhalte hochgeladen werden.
 
-Schritte 3 bis 5 folgen der Cloudflare-Dokumentation „Pages → Known issues → Enable Access on your *.pages.dev domain“ (abgerufen 05.12.2026). Ich konnte sie mangels Konto nicht selbst durchklicken. Weicht die Oberfläche ab, nichts hochladen und Bescheid geben.
+| Schritt | Was du tust | Woran du siehst, dass es stimmt |
+|---|---|---|
+| 1 | Auf dash.cloudflare.com ein Konto anlegen (kostenloser Tarif). | Du siehst das Dashboard. |
+| 2 | **Workers & Pages → Create → Pages → Upload assets.** Projektname `edition-preview-2612`. Die Datei `website/preview-placeholder/index.html` hochladen und **Deploy** wählen. | `https://edition-preview-2612.pages.dev` zeigt nur „Preview“. Noch liegt nichts Echtes offen. |
+| 3 | Im Projekt **Settings → General → Enable access policy.** Cloudflare richtet dabei Zero Trust ein (kostenlos bis 50 Nutzer, fragt nach einem Team-Namen und einer Zahlungsart mit 0 €). Team-Name ebenfalls neutral wählen. | Unter Access erscheint eine Anwendung für `*.edition-preview-2612.pages.dev`. |
+| 4 | Bei dieser Richtlinie **Manage**, dann unter **Access → Applications** das Projekt öffnen und **Configure**. Bei **Public hostname** im Feld Subdomain den Stern (`*`) löschen und speichern. Bei einem Namenskonflikt den Anwendungsnamen ändern. | Die Anwendung gilt jetzt für `edition-preview-2612.pages.dev`. |
+| 5 | Zurück ins Pages-Projekt, **Settings → General → Enable access policy** ein zweites Mal. | Es gibt zwei Anwendungen: eine für die Hauptadresse, eine für `*.…pages.dev`. |
+| 6 | In beiden unter **Policies** nur deine E-Mail-Adresse zulassen (Include → Emails). | Niemand sonst steht in der Liste. |
+| 7 | Privates Browserfenster: `https://edition-preview-2612.pages.dev` öffnen. | Du siehst die Cloudflare-Anmeldung, nicht „Preview“. **Wenn nicht: hier aufhören und Bescheid geben.** |
+| 8 | Im Pages-Projekt **Create deployment**. Das Zip `website-v2-preview.zip` (Projektdateien, `emfau/website/v2/`) entpacken und den Ordnerinhalt hineinziehen, oder im Repo `npm run build` ausführen und den Ordner `website/dist` hineinziehen. | Nach Anmeldung mit Einmalcode erscheint die Startseite. |
+| 9 | Am Telefon dieselbe Adresse öffnen, mit dem Einmalcode anmelden und `manual-test-checklist.md` durchgehen. | Seite läuft auf dem Telefon. |
 
-Zusätzlicher Schutz im Build, unabhängig von Access: `robots.txt` sperrt alles, jede Seite trägt `noindex, nofollow`, `_headers` setzt `X-Robots-Tag: noindex, nofollow`. Das hält Suchmaschinen fern, ist aber kein Zugriffsschutz. Den liefert nur Access.
+Schritte 3 bis 5 folgen der Cloudflare-Dokumentation „Pages → Known issues → Enable Access on your *.pages.dev domain“ (abgerufen 05.12.2026). Ich konnte sie mangels Konto nicht selbst durchklicken.
 
-Hochgeladen wird der öffentliche Build (`dist/`). Er enthält keine internen Seiten, keine PDFs, keine Kalkulation und keine ungenehmigten Bilder (per Test abgesichert). Den Preview-Build (`dist-preview/`) nicht hochladen.
+Was der Build zusätzlich tut, unabhängig von Access: `robots.txt` sperrt alles, jede Seite trägt `noindex, nofollow`, `_headers` setzt `X-Robots-Tag: noindex, nofollow`. Das hält Suchmaschinen fern, ist aber kein Zugriffsschutz. Den liefert nur Access.
 
-Wichtig: Ein per Direct Upload angelegtes Projekt lässt sich später nicht auf Git-Anbindung umstellen. Für den späteren Launch legst du ein zweites Projekt an (Abschnitt „Schritte nach deiner Freigabe“).
+Hochgeladen wird der öffentliche Build (`dist/`). Er enthält keine internen Seiten, keine PDFs, keine Kalkulation und keine ungenehmigten Bilder (per Test abgesichert). Den Preview-Build (`dist-preview/`) nicht hochladen. Der Markenname steht im Seiteninhalt, nicht in der Adresse. Er kommt aus `site.config.json` und lässt sich dort jederzeit tauschen, danach neu bauen und hochladen.
+
+Ein per Direct Upload angelegtes Projekt lässt sich später nicht auf Git-Anbindung umstellen. Für den späteren Launch legst du ein zweites Projekt an (Abschnitt „Schritte nach deiner Freigabe“). Der Projektname in `wrangler.toml` gilt nur für diesen späteren Launch und wird erst festgelegt, wenn der Markenname entschieden ist.
 
 ## Warum Cloudflare
 - Kommerzielle Nutzung ist erlaubt. GitHub Pages schließt Online-Shops aus.

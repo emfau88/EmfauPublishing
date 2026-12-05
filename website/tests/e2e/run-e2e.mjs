@@ -111,6 +111,48 @@ try {
       if (!offAtBox || !bar.on || !bar.inView || !/\$39\.95/.test(bar.text)) fail(`${width} ${route} order bar (hidden at buy box: ${offAtBox}, ${JSON.stringify(bar)})`);
     }
 
+    // The order bar must not cover content: small enough, never over a buy box, page end and focused elements stay clear of it.
+    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/']) {
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
+      await page.goto(BASE + route, { waitUntil: 'networkidle' });
+      const vh = width < 600 ? 844 : 900;
+      // 1. Walk the page in steps: whenever the bar is on, no buy box may be visible under or above it.
+      const walk = await page.evaluate(async (vh) => {
+        const bar = document.querySelector('[data-buybar]'); const out = { maxBar: 0, overlapBuy: 0, steps: 0, onSteps: 0 };
+        for (let y = 0; y <= document.body.scrollHeight; y += 300) {
+          window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 320)); out.steps++;
+          if (!bar.classList.contains('is-on')) continue;
+          out.onSteps++;
+          const br = bar.getBoundingClientRect(); out.maxBar = Math.max(out.maxBar, br.height);
+          for (const b of document.querySelectorAll('.buy .btn')) { const r = b.getBoundingClientRect(); if (r.bottom > br.top && r.top < vh) out.overlapBuy++; }
+        }
+        return out;
+      }, vh);
+      if (walk.maxBar > vh * 0.12) fail(`${width} ${route} order bar too tall (${Math.round(walk.maxBar)}px of ${vh})`);
+      if (walk.overlapBuy) fail(`${width} ${route} order bar covers an order button (${walk.overlapBuy} positions)`);
+      if (!walk.onSteps) fail(`${width} ${route} order bar never shown`);
+      // 2. At the very end of the page the last line of the footer is above the bar (or the bar is off).
+      const end = await page.evaluate(async () => {
+        window.scrollTo(0, document.body.scrollHeight); await new Promise((r) => setTimeout(r, 350));
+        const bar = document.querySelector('[data-buybar]'); const on = bar.classList.contains('is-on');
+        const last = document.querySelector('.colophon').getBoundingClientRect();
+        return { on, lastBottom: Math.round(last.bottom), barTop: Math.round(bar.getBoundingClientRect().top) };
+      });
+      if (end.on && end.lastBottom > end.barTop + 1) fail(`${width} ${route} footer end hidden behind order bar ${JSON.stringify(end)}`);
+      // 3. Keyboard: no focused element ends up behind the bar.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      let hiddenFocus = 0; let count = 0;
+      for (let i = 0; i < 70; i++) {
+        await page.keyboard.press('Tab'); await page.waitForTimeout(260);
+        const f = await page.evaluate(() => { const el = document.activeElement; const bar = document.querySelector('[data-buybar]'); if (!el || el === document.body) return null; const r = el.getBoundingClientRect(); return { inBar: bar.contains(el), on: bar.classList.contains('is-on'), bottom: r.bottom, top: r.top, barTop: bar.getBoundingClientRect().top, label: (el.textContent || '').trim().slice(0, 30) }; });
+        if (!f) continue; count++;
+        // Regions taller than half the screen cannot fit above the bar; only ordinary controls count.
+        if (f.on && !f.inBar && f.bottom - f.top < vh / 2 && f.bottom > f.barTop + 1 && f.top < f.barTop + 200) { hiddenFocus++; console.log(`    focus behind bar: "${f.label}"`); }
+      }
+      if (hiddenFocus) fail(`${width} ${route} ${hiddenFocus} of ${count} focused elements hidden behind order bar`);
+      if (width === 390) { await page.evaluate(() => window.scrollTo(0, 2600)); await page.waitForTimeout(400); await page.screenshot({ path: join(SHOTS, `orderbar-${route.startsWith('/go') ? 'landing' : 'product'}-390.jpg`), type: 'jpeg', quality: 78 }); }
+    }
+
     // First screen: the campaign page shows the price without scrolling; home shows its main action.
     await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
     await page.goto(BASE + '/go/key-of-solomon-1889/', { waitUntil: 'networkidle' });

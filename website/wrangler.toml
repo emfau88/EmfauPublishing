@@ -1,5 +1,7 @@
 # Cloudflare Pages project config (used by `wrangler pages deploy` and Git-integrated builds).
 # Nothing is deployed from this repository automatically. See cloudflare-setup.md.
+# Name for the later public launch only; decide it together with the brand name.
+# The access-protected development preview uses a neutral project created by Direct Upload (cloudflare-setup.md).
 name = "emfau-editions"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"

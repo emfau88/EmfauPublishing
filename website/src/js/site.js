@@ -77,13 +77,19 @@
     });
   });
 
-  // Order bar: visible while the main buy box is out of view, so price and action are always one tap away.
+  // Order bar: visible only while no buy box is on screen, so price and action are always one tap away
+  // and the bar never sits on top of the box it repeats.
   var bar = document.querySelector('[data-buybar]');
-  var box = document.getElementById('buy');
-  if (bar && box && 'IntersectionObserver' in window) {
+  var boxes = document.querySelectorAll('.buy');
+  if (bar && boxes.length && 'IntersectionObserver' in window) {
     bar.hidden = false;
-    new IntersectionObserver(function (entries) {
-      bar.classList.toggle('is-on', !entries[0].isIntersecting);
-    }, { threshold: 0.15 }).observe(box);
+    var seen = new Map();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      var any = false;
+      seen.forEach(function (v) { if (v) any = true; });
+      bar.classList.toggle('is-on', !any);
+    }, { threshold: 0.15 });
+    boxes.forEach(function (b) { io.observe(b); });
   }
 })();

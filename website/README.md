@@ -14,9 +14,9 @@ npm install                 # nur axe-core für Tests
 npm run preview             # baut dist-preview/ und startet http://localhost:4173/
 ```
 
-Die Vorschau enthält zusätzlich die interne Markenvergleichsseite `http://localhost:4173/internal/brand/` und zeigt vorläufige Preise mit Kennzeichnung.
+Die Vorschau enthält zusätzlich die interne Markenvergleichsseite `http://localhost:4173/internal/brand/` und zeigt auf der Produktseite die geplanten Fotoplätze als beschriftete Rahmen. Der Kaufknopf ist gesperrt, bis die Freigabe vorliegt (siehe unten).
 
-Öffentlicher Build (ohne interne Seiten, ohne unbestätigte Preise):
+Öffentlicher Build (ohne interne Seiten und ohne Fotoplätze, das ist der Stand für eine Vorschau im Netz):
 
 ```bash
 npm run build               # -> dist/
@@ -33,6 +33,10 @@ Windows: dieselben Befehle in PowerShell im Ordner `website`.
 4. Am Telefon `http://192.168.178.20:4173/` öffnen. Fragt die Windows-Firewall, „Privates Netzwerk“ zulassen.
 
 Die Vorschau ist nur in deinem Netz erreichbar. Zugriffsgeschützte Online-Vorschau: `cloudflare-setup.md`, Abschnitt „Entwicklungsvorschau“.
+
+## Manuelle Tests
+
+Was automatisch nicht prüfbar ist (Safari, Firefox, echte Telefone, Screenreader): `manual-test-checklist.md`.
 
 ## V1 gegen V2
 
@@ -84,9 +88,13 @@ npm run test:e2e            # Playwright + axe-core, 11 Routen × 4 Breiten, sch
 | `brand-decision.md` | 10 Namen, Domains, Konflikte, 3 Finalisten |
 | `market-and-positioning.md` | Wettbewerb, Marktfrage, Positionierung |
 | `legacy-audit.md` | Audit der alten Seite |
-| `design-system.md` | Tokens, Typografie, Komponenten, Cover-Richtlinien |
+| `design-system.md` | Designentscheidungen V2, Tokens, Komponenten |
 | `assets-register.md` | Herkunft und Lizenzen |
 | `hosting-options.md` | Hosting/Domain/Deployment |
 | `legal-drafts.md` | Status der Rechtstext-Entwürfe |
 | `analytics-plan.md` | Messkonzept |
-| `test-report.md` | Testergebnisse |
+| `test-report.md` | Testergebnisse, Messwerte V1 gegen V2 |
+| `manual-test-checklist.md` | Ausstehende Tests auf echten Geräten |
+| `cloudflare-setup.md` | Geschützte Entwicklungsvorschau (neutraler Projektname), späterer Launch |
+| `photo-brief.md` | Anleitung für die Fotos des Probeexemplars |
+| `launch-checklist.md` | Schritte bis zur Veröffentlichung |
