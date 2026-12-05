@@ -48,12 +48,12 @@
     "Paper discolouration, foxing, show-through and gutter shadow reduced on all pages; no text retouched",
     "Native scan resolution kept (no upscaling); 3 pages straightened by 0.25-0.7 degrees"
   ],
-  "print_spec_revision": "2026-12-05.r1",
+  "print_spec_revision": "2026-12-05.r4",
   "unresolved": [
-    "Physischer Probedruck: noch nicht geprüft (physical-proof-checklist.md)",
+    "Physischer Probedruck: bestellt 05.12.2026 (Lulu-Projektverwaltung), Prüfung ausstehend (physical-proof-checklist.md)",
     "Plate I linker Kreis nicht gegen zweites Exemplar geprüft (I-008, gering)",
-    "I-010 Tafelgröße 78-83 % des Textmaßstabs: nach Probedruck bewerten",
-    "Öffentlicher Lulu-Produktlink nicht verifiziert (Agent 02)"
+    "Physischer Probedruck: bestellt 05.12.2026 (Lulu-Projektverwaltung), Prüfung ausstehend (physical-proof-checklist.md)",
+    "Lulu-Produktlink: Kandidat in commerce/sales-config.json; nach Mathers-Korrektur (nur Translated by) neu verifizieren (Agent 02)"
   ],
   "preview_sha256": "92598dff546594d57666f911a027145ba22a4f10dc8be809255881515d5b5c2a",
   "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild. r2.1 (Eigentümerentscheidung 05.12.): Signatur und Limitierungsblatt bleiben; Editionshinweis S. 2 stellt klar, dass die Limitierung nur die Ausgabe von 1889 betrifft. Innenteil sonst bildidentisch zu r2. r2.2 (externes Review 05.12.): Restschatten und Papierkanten-Linien auf den Tafeln reduziert (nur Randband, Schnittschutz), Nachweisbericht print-verification-report.md. Text, Seitenfolge, Seitenzahl unverändert.",
@@ -99,7 +99,7 @@
       "global_distribution": false
     },
     "public_product_url": null,
-    "public_product_url_note": "noch nicht ermittelt/getestet (Agent 02)",
+    "public_product_url_note": "Kandidat und Verifikationsstand in commerce/sales-config.json (lulu_product_url); URL kann sich nach Korrektur der Mitwirkenden ändern, stabiler Teil product-je456k7.",
     "lulu_generated_files": [
       "je456k7_DRAFT_print_interior.pdf",
       "je456k7_DRAFT_print_cover.pdf"
@@ -107,5 +107,7 @@
     "lulu_processing_note": "Lulu hat den Innenteil komprimiert und Bilder auf 300 ppi heruntergerechnet (Eigentümerangabe). Unsere Vorlage hatte effektiv höhere Auflösung; gedruckt wird die Lulu-Fassung. Seitenzahl und Geometrie laut Prüfung unverändert. SHA der Lulu-Dateien nicht erfasst (liegen nicht im Projektordner)."
   },
   "production_status": "pausiert ab 05.12.2026 (Eigentümer): keine weiteren Restaurierungs- oder Coveroptimierungen",
-  "final_archive": "/mnt/project-files/emfau/book/final-2026-12-05/ (SHA256SUMS.txt)"
+  "final_archive": "/mnt/project-files/emfau/book/final-2026-12-05/ (SHA256SUMS.txt)",
+  "imprint_planned": "Emfau Editions (bevorzugt, vorbehaltlich Namens- und Markenprüfung; rechtlicher Träger Emfau Works; im gedruckten Buch steht Emfau Works)",
+  "approved_marketing_plate_claim": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition."
 }

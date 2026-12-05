@@ -48,17 +48,20 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
   }
 
   // --- specs: product-facts overrides content defaults only when confirmed
+  // published_lulu_bookstore = print files validated and accepted by Lulu -> same as print_files_ready.
+  const READY = ['interior_ready', 'print_files_ready', 'published_lulu_bookstore'];
+  const CONFIRMED = ['print_files_ready', 'published_lulu_bookstore'];
   const specs = book.specs.map((spec) => ({ ...spec }));
   const pages = specs.find((x) => x.key === 'pages');
-  if (pages && f?.page_count && ['interior_ready', 'print_files_ready'].includes(f.status)) {
+  if (pages && f?.page_count && READY.includes(f.status)) {
     pages.value = String(f.page_count);
     // interior_ready = technical candidate; only print_files_ready (after Lulu validation) counts as confirmed.
-    pages.status = f.status === 'print_files_ready' ? 'confirmed' : 'provisional';
+    pages.status = CONFIRMED.includes(f.status) ? 'confirmed' : 'provisional';
   }
 
   // --- physical specs: book/product-facts.json is the single source once present
-  if (f && ['interior_ready', 'print_files_ready'].includes(f.status)) {
-    const st = f.status === 'print_files_ready' ? 'confirmed' : 'provisional';
+  if (f && READY.includes(f.status)) {
+    const st = CONFIRMED.includes(f.status) ? 'confirmed' : 'provisional';
     const set = (key, value) => { const x = specs.find((y) => y.key === key); if (x && value) { x.value = value; x.status = st; } };
     if (f.trim_width_in && f.trim_height_in) {
       const mm = (v) => Math.round(v * 25.4);
@@ -66,7 +69,7 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
     }
     set('binding', { hardcover_casewrap: 'Hardcover, printed case wrap, matte' }[f.binding]);
     if (typeof f.paper === 'string') set('paper', /cream/i.test(f.paper) ? `Cream, uncoated${/60#/.test(f.paper) ? ' (60#)' : ''}` : null);
-    if (typeof f.ink === 'string' && /^black_and_white/.test(f.ink)) set('printing', 'Black and white');
+    if (typeof f.ink === 'string' && /^(premium_)?black_and_white/.test(f.ink)) set('printing', /^premium_/.test(f.ink) ? 'Premium black and white' : 'Black and white');
   }
 
   // --- restoration claims: only Agent 03's verifiable_interventions are publishable statements
@@ -74,7 +77,7 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
   if (Array.isArray(f?.verifiable_interventions) && f.verifiable_interventions.length) {
     restoration.verifiedClaims = f.verifiable_interventions;
     restoration.claimsSource = `Restoration record ${f.revision || ''}`.trim();
-    if (f.status === 'interior_ready' || f.status === 'print_files_ready') restoration.statusLabel = 'Restoration complete, awaiting printed proof';
+    if (READY.includes(f.status)) restoration.statusLabel = 'Restoration complete, awaiting printed proof';
   }
 
   // --- edition preview images from the restored interior (Agent 03)
