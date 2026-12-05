@@ -1,9 +1,9 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r2.2",
+  "revision": "2026-12-05.r3",
   "status": "provisional",
-  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2.2 (Agent 03, PR #4, Innenteil SHA-256 bdaa496f...b0d43c) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) fehlendem Lulu-Cover-Template/Validator.",
-  "checked_at": "2026-12-05T16:30:00Z",
+  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2.2 (Agent 03, PR #4, Innenteil SHA-256 bdaa496f...b0d43c) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) ausstehendem Lulu-Upload-Validator. r3: Cover-Template 160 S. aus Lulus oeffentlichem Generator beschafft.",
+  "checked_at": "2026-12-05T19:30:00Z",
   "sources": [
     "https://www.lulu.com/pricing (Live-Kalkulator, Abruf 05.12.2026, GraphQL api.lulu.com podPackages/manufacturingCost)",
     "https://help.lulu.com/de/support/solutions/articles/64000255519-einstellungen-zur-pdf-erstellung",
@@ -49,11 +49,12 @@
     "interior_gutter_recommended_rule": "Lulu Book Creation Guide: 151-400 Seiten => Gesamt-Innenrand 1,0 in (Soll). Bei 61-150 Seiten 0,625 in.",
     "measured_from": "Endformat-Schnittkante (nicht von der Beschnittkante)",
     "cover_safe_margin_hardcover_in": 0.75,
-    "cover_wrap_in": 0.75,
+    "cover_wrap_in": 0.625,
     "cover_hinge_from_spine_in": 0.25,
     "spine_text_clearance_in": 0.125,
     "spine_text_min_pages": 81,
-    "note": "Fruehere Fassung hatte 0,85-0,9 in Innenrand: erfuellt die Muss-Regel, liegt aber unter der 1,0-in-Empfehlung. Casewrap-Hardcover oeffnet nicht flach; bei 150+ Seiten Ziel 1,0 in, sofern ohne Verkleinerung des Faksimiles unter ca. 92 % machbar - sonst Eigentuemerentscheidung mit Probedruck."
+    "note": "Fruehere Fassung hatte 0,85-0,9 in Innenrand: erfuellt die Muss-Regel, liegt aber unter der 1,0-in-Empfehlung. Casewrap-Hardcover oeffnet nicht flach; bei 150+ Seiten Ziel 1,0 in, sofern ohne Verkleinerung des Faksimiles unter ca. 92 % machbar - sonst Eigentuemerentscheidung mit Probedruck.",
+    "cover_wrap_note": "Template 160 S. nennt 0,625 in Wrap; Hilfeartikel sagt 0,75 in. Template ist massgeblich."
   },
   "min_or_recommended_dpi": {
     "recommended_ppi": 300,
@@ -90,9 +91,9 @@
     "pdf_version_note": "Lulu nennt keine PDF-Version/kein PDF/X. PDF/X-1a oder PDF/X-4 mit reduzierten Transparenzen ist branchenueblich, aber KEINE Lulu-Vorgabe.",
     "max_file_size": null
   },
-  "cover_template_status": "not_available_until_interior_uploaded",
+  "cover_template_status": "retrieved_from_lulu_public_generator",
   "cover_template_process": "Finalen Innenteil im Lulu-Projekt hochladen -> Schritt 'Design' -> Abschnitt Cover -> 'Download Template'. Erst dieses Template enthaelt die exakte Rueckenbreite. Alternativ liefert der Lulu-Kalkulator ('Custom Cover Template') ein Template fuer eine eingegebene Seitenzahl; verbindlich ist das Projekt-Template.",
-  "cover_template_path": null,
+  "cover_template_path": "local-artifacts/commerce/lulu-cover-template-160p.pdf (nicht versioniert; Eigentuemer laedt ueber source_url)",
   "cover_template_target_path": "local-artifacts/commerce/lulu-cover-template.pdf",
   "retail_distribution_eligible": false,
   "retail_distribution_note": "Lulu meldet fuer diese Konfiguration 'doesn't currently support retail distribution' (Amazon schliesst alle Hardcover aus). Unabhaengig davon ist gemeinfreier Inhalt bei Lulu von Global Distribution ausgeschlossen. Verkauf nur ueber Lulu Bookstore bzw. Lulu Direct.",
@@ -110,9 +111,9 @@
   },
   "unresolved": [
     "Standard B&W vs. Premium B&W: Eigentuemerentscheidung, idealerweise mit zwei Probedrucken (Mehrkosten Premium ca. +1,9 USD/Exemplar bei 160 S.).",
-    "Exaktes Cover-Template inkl. Rueckenbreite (erst nach Innenteil-Upload).",
     "Ob Lulu auch PDFs ohne Beschnitt (7x10) akzeptiert und skaliert - wir fordern Beschnitt, um Skalierung auszuschliessen.",
-    "Physische Wirkung von Graustufen-Scans auf 60# Creme (Banding, Kontrast) - nur per Probedruck klaerbar."
+    "Physische Wirkung von Graustufen-Scans auf 60# Creme (Banding, Kontrast) - nur per Probedruck klaerbar.",
+    "Abgleich Kalkulator-Template mit Projekt-Template nach Upload (sollte identisch sein)"
   ],
   "page_count": 160,
   "page_count_source": "book/product-facts.json r2.2 (PR #4, Commit c3f48f7)",
@@ -129,5 +130,44 @@
       "GBP": 15.83
     },
     "source": "Lulu manufacturingCost API 05.12.2026"
+  },
+  "cover_template": {
+    "source_url": "https://api.lulu.com/cover/api/v1/template/?binding_type=CW&mode=full&interior_height=10&interior_width=7&num_pages=160&pages_per_inch=444&target=print&theme=lulu2",
+    "retrieved_at": "2026-12-05",
+    "retrieval": "Oeffentlicher Template-Generator, den der Lulu-Kalkulator (lulu.com/pricing, Button 'Custom Cover Template') aufruft; ohne Login. pages_per_inch 444 = Lulu-Wert fuer 060UC.",
+    "pdf_sha256": "c2506d7905093a5f8592d362bedab3c5a1bc17fdc7a5e3558ff954f488aa0b79",
+    "pdf_bytes": 89251,
+    "total_document_size_in": [
+      16.375,
+      11.75
+    ],
+    "total_document_size_mm": [
+      415.92,
+      298.45
+    ],
+    "mediabox_pt": [
+      1179,
+      846
+    ],
+    "board_trim_per_side_in": [
+      7.25,
+      10.5
+    ],
+    "board_trim_per_side_mm": [
+      184.15,
+      266.7
+    ],
+    "spine_width_in": 0.625,
+    "spine_width_mm": 15.87,
+    "wrap_area_in": 0.625,
+    "safety_margin_from_wrap_edge_in": 0.625,
+    "barcode_area_optional_in": [
+      3.622,
+      1.26
+    ],
+    "barcode_area_from_spine_edge_in": 0.625,
+    "hinge_note": "Template zeigt kein Gelenk. Lulu-Hilfe: Falz ca. 0,25 in neben dem Ruecken vorn und hinten - dort nichts Wichtiges platzieren.",
+    "layout_left_to_right": "wrap 0,625 | back 7,25 | spine 0,625 | front 7,25 | wrap 0,625 (Breite 16,375); Hoehe: wrap 0,625 | 10,5 | wrap 0,625",
+    "validity": "Gilt fuer exakt 160 Seiten, 7x10, Casewrap, 60# Creme. Bei Lulu-Upload das Projekt-Template zum Abgleich herunterladen; bei Abweichung gilt das Projekt-Template."
   }
 }
