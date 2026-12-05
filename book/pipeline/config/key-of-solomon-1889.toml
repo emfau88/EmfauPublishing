@@ -1,6 +1,7 @@
 # Produktionskonfiguration "The Key of Solomon" (Redway, London 1889)
 # Druckgeometrie folgt commerce/print-spec.json r1 (2026-12-05, status provisional).
-# Pfade: hier für die Cloud-Arbeitskopie. Lokal anpassen oder per Kopie überschreiben.
+# Pfade: relativ zum Projektwurzelordner (dem Ordner mit inputs/, book/, local-artifacts/).
+# Wurzel = [paths].root relativ zu dieser Datei, oder Umgebungsvariable EMFAU_PROJECT_ROOT.
 
 [book]
 product_id = "key-of-solomon-1889"
@@ -8,10 +9,11 @@ bibliographic_title = "The Key of Solomon the King (Clavicula Salomonis), trans.
 source = "Wellcome Collection b24884431 (work xhh2qvud), Public Domain Mark"
 
 [paths]
-original_images = "/home/user/work/inputs/wellcome-iiif-b24884431"
-previous_restored_pdf = "/home/user/work/inputs/found/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
-sequence = "../../sequence.csv"
-work = "/home/user/work/local-artifacts/book"
+root = "../../.."
+original_images = "inputs/wellcome-iiif-b24884431"
+previous_restored_pdf = "inputs/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
+sequence = "book/sequence.csv"
+work = "local-artifacts/book"
 
 [print]
 spec_revision = "2026-12-05.r1"

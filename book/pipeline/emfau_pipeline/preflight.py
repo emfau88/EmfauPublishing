@@ -35,7 +35,7 @@ def preflight(pdf: Path, spec: dict, min_dpi: float = 300.0) -> dict:
         if p.rotation:
             sizes_ok = False
         for f in p.get_fonts():
-            fonts.add((f[3], f[1]))  # Name, Typ
+            fonts.add((f[0], f[3], f[1]))  # xref, Name, Typ
         dpis = []
         for info in p.get_image_info(xrefs=True):
             bb = fitz.Rect(info["bbox"])
@@ -61,8 +61,20 @@ def preflight(pdf: Path, spec: dict, min_dpi: float = 300.0) -> dict:
     check("keine RGB/CMYK-Bilder im SW-Innenteil", not rgb_imgs, f"Seiten: {rgb_imgs[:20]}")
     check("keine Transparenz (SMask)", not transp, f"Seiten: {transp[:20]}")
     check(f"effektive Bildauflösung >= {min_dpi:.0f} dpi", not low_dpi, f"{len(low_dpi)} Seiten darunter: {low_dpi[:15]}")
-    emb_missing = [n for n, t in fonts if t not in ("Type1C", "TrueType", "Type0", "CIDFontType0C", "Type3", "OpenType")]
-    check("Schriften eingebettet (Heuristik)", not emb_missing, f"Fonts: {sorted(fonts)}")
+    # Zuverlässig: Fontprogramm tatsächlich aus der Datei extrahieren. Leerer Inhalt = nicht eingebettet.
+    # Type3-Fonts bestehen aus PDF-Operatoren und gelten als eingebettet.
+    emb_missing, font_rows = [], []
+    for xref, name, ftype in sorted(fonts):
+        if ftype == "Type3":
+            font_rows.append((name, ftype, "type3"))
+            continue
+        _, ext, _, content = doc.extract_font(xref)
+        ok = bool(content) and ext != "n/a"
+        font_rows.append((name, ftype, f"{ext}:{len(content)}B" if ok else "NICHT eingebettet"))
+        if not ok:
+            emb_missing.append(name)
+    check("alle Schriften eingebettet (Fontprogramm extrahiert)", not emb_missing,
+          f"{len(font_rows)} Fonts; fehlend: {emb_missing}")
     pc = doc.page_count
     rules = spec.get("page_count_constraints") or {}
     if rules.get("min"):
@@ -72,7 +84,7 @@ def preflight(pdf: Path, spec: dict, min_dpi: float = 300.0) -> dict:
     if rules.get("multiple_of"):
         check("Seitenzahl Vielfaches", pc % rules["multiple_of"] == 0, f"{pc} % {rules['multiple_of']}")
     res["blank_pages"] = blanks
-    res["fonts"] = sorted(fonts)
+    res["fonts"] = font_rows
     res["result"] = "PASS" if not fails else "FAIL"
     res["note"] = "local preflight only – kein Lulu-Validator, kein Probedruck"
     return res

@@ -125,3 +125,28 @@ def test_layout_gutter_alternates():
     v = lay.place(page, plan, geo, recto=False)["rect_in"]
     assert r[0] >= 0.125 + 1.0 - 1e-6 and v[2] <= 0.125 + 7 - 1.0 + 1e-6
     assert r[2] <= 0.125 + 7 - 0.6 + 1e-6 and v[0] >= 0.125 + 0.6 - 1e-6
+
+
+def _pdf_with_font(tmp_path, embed: bool):
+    import fitz
+    doc = fitz.open()
+    p = doc.new_page(width=7.25 * 72, height=10.25 * 72)
+    if embed:
+        p.insert_font(fontname="dv", fontfile="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf")
+        p.insert_text((100, 100), "Embedded", fontname="dv")
+    else:
+        p.insert_text((100, 100), "Base14", fontname="helv")  # Standard-14, nicht eingebettet
+    doc.new_page(width=7.25 * 72, height=10.25 * 72)
+    out = tmp_path / ("e.pdf" if embed else "n.pdf")
+    doc.save(out)
+    return out
+
+
+@pytest.mark.parametrize("embed", [True, False])
+def test_preflight_font_embedding(tmp_path, embed):
+    from emfau_pipeline.preflight import preflight
+    if embed and not Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf").exists():
+        pytest.skip("DejaVu fehlt")
+    res = preflight(_pdf_with_font(tmp_path, embed), {"trim_w_in": 7, "trim_h_in": 10, "bleed_in": 0.125})
+    chk = [c for c in res["checks"] if c["check"].startswith("alle Schriften")][0]
+    assert chk["result"] == ("PASS" if embed else "FAIL")
