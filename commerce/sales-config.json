@@ -1,8 +1,8 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r3.1",
+  "revision": "2026-12-05.r3.2",
   "status": "live",
-  "checked_at": "2026-12-05T22:30:00Z",
+  "checked_at": "2026-12-05T22:20:00Z",
   "product_facts_revision": "2026-12-05.r2.2-live",
   "channel": "lulu_bookstore",
   "channel_note": "LIVE seit 05.12.2026 im Lulu Bookstore (General Access), Projekt je456k7. Lulu Direct ausgewaehlt, aber kein Shop verbunden. Global Distribution aus (Public Domain unzulaessig).",
@@ -103,12 +103,11 @@
     "checkout_enabled"
   ],
   "unresolved": [
-    "Physischer Proof + QC",
-    "USt-Abzug vor 80/20 (erste Abrechnung pruefen)",
+    "Physische QC des bestellten Exemplars",
+    "USt-Abzug vor 80/20 (erste EU-Abrechnung pruefen)",
     "Echter Checkout-Endpreis (Eigentuemer: Warenkorb bis vor Zahlung)",
-    "Doppelter Mitwirkender im Listing",
-    "Claim 'All fifteen plates' gegen Tafelpruefung I-008",
-    "Verlagsname/Imprint (Agent 01)",
+    "Lulu-URL nach Mathers-Korrektur (nur 'Translated by') neu verifizieren",
+    "Listing-Text: 'All fifteen plates' durch freigegebene Formulierung ersetzen",
     "Steuerliche Einordnung (Steuerberater)"
   ],
   "sources": [
@@ -125,5 +124,8 @@
     "status": "aus Listenpreis + API-Versand, nicht im echten Checkout bestaetigt"
   },
   "lulu_product_url_note": "Verifiziert 05.12.2026 (HTTP 200, Preis, 160 S., Public Domain). Slug enthaelt den Namen doppelt; nach Korrektur der Mitwirkenden kann sich die URL aendern -> neu pruefen. Stabiler Teil: product-je456k7.",
-  "physical_proof_status": "pending: Verkaufsstart ohne physischen Proof ist Eigentuemerentscheidung, keine bestandene QC"
+  "physical_proof_status": "ordered: Eigentuemerexemplar ueber Lulu-Projektverwaltung zum Herstellungspreis bestellt (05.12.2026). QC ausstehend; keine bezahlte Werbung vor dokumentierter Abnahme.",
+  "imprint_status": "Emfau Editions bevorzugt (Eigentuemer 05.12.2026), vorbehaltlich Marken-/Kennzeichenpruefung; Unternehmen Emfau Works. Lulu-Verlagsangabe aktuell Emfau Works.",
+  "approved_marketing_plate_claim": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
+  "content_rating": "Explicit Content: No (Eigentuemerentscheidung 05.12.2026)"
 }

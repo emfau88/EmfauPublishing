@@ -1,5 +1,7 @@
 # Live-Verkauf: Prüfbericht Agent 02 (05.12.2026, r4)
 
+Update 05.12. 22:15: Eigentümerexemplar bestellt (QC ausstehend), „Explicit Content: No“ bleibt, Marke Emfau Editions bevorzugt (Prüfung offen).
+
 Status: **LIVE** im Lulu Bookstore (General Access), Projekt `je456k7`, Premium B&W. Der Verkauf startete ohne physischen Proof. Das war eine Eigentümerentscheidung und ist **keine bestandene Qualitätskontrolle**.
 
 ## 1. Öffentlicher Link (verifiziert)
@@ -14,8 +16,8 @@ https://www.lulu.com/shop/s-liddell-macgregor-mathers-and-s-liddell-macgregor-ma
 
 | # | Befund | Risiko | Maßnahme |
 |---|---|---|---|
-| L1 | Mathers steht doppelt, als „Translated by“ und als „Edited by“. Auf der Seite erscheint deshalb „By S. Liddell MacGregor Mathers S. Liddell MacGregor Mathers“, und der Name steckt doppelt im URL-Slug. | Wirkt unprofessionell | Nur eine Rolle behalten. Danach den Link neu prüfen, denn der Slug kann sich ändern. Stabil bleibt nur `product-je456k7`. |
-| L2 | Der Claim „All fifteen plates“ ist noch nicht gedeckt: Die Tafelprüfung I-008 (Agent 03) ist offen. | Irreführung (Lulu-AGB verbieten „intentionally misleading content“) | Claim entfernen, bis Agent 03 oder der Proof die Vollständigkeit bestätigt. |
+| L1 | **Eigentümer korrigiert (05.12.):** nur „Translated by“ bleibt. — Mathers steht doppelt, als „Translated by“ und als „Edited by“. Auf der Seite erscheint deshalb „By S. Liddell MacGregor Mathers S. Liddell MacGregor Mathers“, und der Name steckt doppelt im URL-Slug. | Wirkt unprofessionell | Nur eine Rolle behalten. Danach den Link neu prüfen, denn der Slug kann sich ändern. Stabil bleibt nur `product-je456k7`. |
+| L2 | **Entschieden (05.12.):** Alle 15 Tafeln sind laut Produktionsbericht vorhanden; offen ist nur ein Randbereich von Plate I. Bis zur Abnahme gilt die defensive Formulierung „Historical plates, pentacles and illustrations reproduced from the original 1889 edition.“ | Gering nach Umformulierung | Listing-Text bei Lulu entsprechend anpassen. |
 | L3 | „Carefully restored“ | Gering | Nur vertretbar, solange die Eingriffe dokumentiert sind (Agent 03). |
 | L4 | Die Seite zeigt „Black & White“ ohne den Zusatz „Premium“. | Keins | Nur zur Kenntnis. |
 
