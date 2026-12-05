@@ -1,0 +1,11 @@
+# Keine Druck-PDFs, Scans oder Renderings im Repo (siehe Masterplan)
+*.pdf
+*.PDF
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.npy
+__pycache__/
+.pytest_cache/

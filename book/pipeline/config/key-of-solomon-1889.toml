@@ -1,0 +1,41 @@
+# Produktionskonfiguration "The Key of Solomon" (Redway, London 1889)
+# Druckgeometrie folgt commerce/print-spec.json r1 (2026-12-05, status provisional).
+# Pfade: hier für die Cloud-Arbeitskopie. Lokal anpassen oder per Kopie überschreiben.
+
+[book]
+product_id = "key-of-solomon-1889"
+bibliographic_title = "The Key of Solomon the King (Clavicula Salomonis), trans. & ed. S. Liddell MacGregor Mathers, London: George Redway, 1889"
+source = "Wellcome Collection b24884431 (work xhh2qvud), Public Domain Mark"
+
+[paths]
+original_images = "/home/user/work/inputs/wellcome-iiif-b24884431"
+previous_restored_pdf = "/home/user/work/inputs/found/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
+sequence = "../../sequence.csv"
+work = "/home/user/work/local-artifacts/book"
+
+[print]
+spec_revision = "2026-12-05.r1"
+trim_w_in = 7.0
+trim_h_in = 10.0
+bleed_in = 0.125
+# Satzspiegel (gemessen von der Schnittkante). Lulu-Muss: 0.5 außen/oben/unten, Bund >= 0.7; Soll Bund 1.0
+margin_top_in = 0.6
+margin_bottom_in = 0.7
+margin_inner_in = 1.0
+margin_outer_in = 0.6
+crop_pad_mm = 2.0
+encoding = "jpeg"
+jpeg_quality = 92
+min_dpi = 300
+output_name = "interior-candidate.pdf"
+page_count_constraints = { min = 24, max = 800, multiple_of = 2 }
+
+[restore.defaults]
+deskew = true
+despeckle = false
+
+# Seitenbezogene Abweichungen werden nach dem Audit ergänzt, jede mit Begründung:
+# [[restore.overrides]]
+# canvases = "160"
+# remove_stamps = true
+# reason = "Bibliotheksstempel ohne Überlappung mit Druck"
