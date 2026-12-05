@@ -208,12 +208,12 @@
     },
     "before-after-C074_detail_300dpi.webp": {
       "kind": "compare",
-      "caption": "Plate II at print resolution: the earlier digital edition (left) and the restored page (right).",
-      "alt": "Side-by-side detail of a pentacle on Plate II: earlier version on the left, restored version on the right."
+      "caption": "Plate II, Fig. 11, both at actual print size: earlier version (left) and this edition (right). Gutter shadow and paper discolouration removed; no lines redrawn. The plate is printed about 19% smaller than in the earlier version so that it sits inside the printer’s safe area.",
+      "alt": "Pentacle from Plate II, Fig. 11, side by side: earlier version with a grey gutter shadow on the left, this edition on clean white paper on the right."
     },
     "before-after-C154_3way.webp": {
       "kind": "compare",
-      "caption": "Page 114: the library scan with a 20th-century stamp (left), an earlier digital edition (centre), the restored page with the stamp removed and the text untouched (right).",
+      "caption": "Page 114: the library scan in its original colour with a 20th-century stamp (left), an earlier version (centre), and this edition with the stamp removed and the printed text untouched (right).",
       "alt": "Three versions of page 114 side by side: yellowed scan with a library stamp, an earlier grey version, and the clean restored page without the stamp."
     }
   },
