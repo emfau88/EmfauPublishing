@@ -1,0 +1,15 @@
+{
+  "_doc": "Slots for real photographs of the printed book. See photo-brief.md. Leave file null until a photo exists. A slot is public only when approved is true AND approved_by, approved_at and photo_of_revision (product-facts revision printed in the photographed copy) are set. Image files go in content/photos/key-of-solomon-1889/. Never commit an unapproved photo: the repository is public.",
+  "product_id": "key-of-solomon-1889",
+  "copy_kind": "proof",
+  "status": "awaiting_proof_copy",
+  "slots": [
+    { "id": "hero-closed", "role": "hero", "shot": "Closed hardcover, front cover, three-quarter angle on a plain neutral surface, soft daylight, portrait 4:5.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null },
+    { "id": "spread-plate", "role": "gallery", "shot": "Book lying open at a pentacle plate, shot from above, both pages fully in frame, no hands.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null },
+    { "id": "spine", "role": "gallery", "shot": "Spine and front board edge, showing the thickness of 160 pages.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null },
+    { "id": "title-page", "role": "gallery", "shot": "Open at the title page with the former owner's signature visible.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null },
+    { "id": "paper-detail", "role": "gallery", "shot": "Close-up of printed text and the cream paper at an angle, raking light, to show print quality honestly.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null },
+    { "id": "scale", "role": "gallery", "shot": "Book held in one hand or next to a standard object, to show the 7 x 10 in size.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null },
+    { "id": "social", "role": "og", "shot": "Landscape 1200 x 630 crop of the hero shot for link previews.", "file": null, "alt": "", "caption": "", "approved": false, "approved_by": null, "approved_at": null, "photo_of_revision": null }
+  ]
+}

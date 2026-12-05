@@ -79,3 +79,51 @@ Name, Kurzname, Tagline und Konzept stehen nur in `website/site.config.json` (`b
 2. Vor jeder Registrierung: verbindliche Markenrecherche DPMA/EUIPO (TMview war instabil) und ggf. USPTO, weil der Absatzmarkt international ist.
 3. Domain kaufen (Empfehlung: Cloudflare Registrar zum Selbstkostenpreis, ca. 11,17 $/Jahr netto) — **nicht durch Agent 01**.
 4. Social-Handles prüfen und sichern (nicht geprüft, Plattformen verlangen Login).
+
+## Update 05.12.2026 abends: Rushlight zurückgestellt, Prüfung der Emfau-Varianten
+
+**Rushlight Editions:** zurückgestellt. Bei Amazon erscheint "Rushlight Press" als aktiver Autor beziehungsweise Imprint mit Büchern ([Amazon-Store](https://www.amazon.com/stores/Rushlight-Press/author/B0H8YZHSYH)). Das ist dieselbe Warenklasse wie unsere Bücher.
+
+| Prüfung (05.12.2026) | Emfau Editions | Emfau Press | Emfau Publishing |
+|---|---|---|---|
+| .com laut Verisign RDAP | frei | frei | frei |
+| .de laut DENIC RDAP | emfaueditions.de frei | emfaupress.de frei | nicht geprüft |
+| EU-Marke "EMFAU" (EUIPO eSearch) | keine Treffer, nur entfernte: Temfau (Kl. 11, 20), Memfault (Kl. 9, 42) | ← gleich | ← gleich |
+| TMview (alle EU-Ämter inkl. DPMA) | Fehler beim Server, nicht prüfbar | ← | ← |
+| USPTO | nicht geprüft (Abfrage hier nicht möglich) | ← | ← |
+| Websuche | kein Verlag dieses Namens gefunden | ← | ← |
+
+Weitere Befunde:
+- `emfau.com` und `emfau.net` sind frei. `emfau.de` ist registriert, mit Nameservern bei GoDaddy und letzter Änderung am 11.01.2021. Der Inhaber ist über RDAP nicht sichtbar. Falls die Domain dir gehört, bitte Bescheid geben.
+- In Rostock ist ein Siebdruck- und T-Shirt-Druckbetrieb namens "EMFAU" gelistet ([Yelp](https://www.yelp.com/biz/emfau-rostock)). Klasse 40 (Druck) ist nah an Klasse 16. Wenn das nicht dein eigener Betrieb ist, ist es das größte Verwechslungsrisiko für die Marke. Bitte klären.
+
+**Ehrliche Bewertung:** "Emfau" ist für englischsprachige Käufer ein Fantasiewort ohne Bedeutung und ohne naheliegende Aussprache. Es verkauft nichts. Gerade deshalb ist es als Marke stark und rechtlich wahrscheinlich gut zu schützen, und es passt zur Verlagszeile "Emfau Works", die schon auf dem Cover steht. Den Verkauf machen Titel und Cover, nicht der Verlagsname.
+
+**Empfehlung:** **Emfau Editions.** "Editions" steht für Faksimiles und Sammlerausgaben. "Press" ist gleichwertig, aber generischer. "Publishing" klingt nach Self-Publishing-Dienstleister. Vor der Domainregistrierung (deine Freigabe) solltest du eine DPMA-Recherche nach "EMFAU" in den Klassen 16, 35 und 40 machen (DPMAregister, kostenlos) und klären, wem der Rostocker Betrieb gehört. Domain-Empfehlung: `emfaueditions.com` plus `emfau.com` als Schutz und Weiterleitung, etwa 22 € pro Jahr.
+
+Umgesetzt: Konzept `emfau` (Signet "E" im Doppelrahmen wie auf dem Cover, Favicon Gold auf Schwarz) ist in `site.config.json` aktiv. Der Name lässt sich über `brand.*` austauschen, ein Test stellt das sicher.
+
+## Markenrecherche Emfau Editions (Stand 05.12.2026, 23 Uhr)
+Entscheidung des Eigentümers: **Emfau Editions** ist die bevorzugte Marke, vorbehaltlich dieser Prüfung. **Diese Recherche ist keine rechtliche Freigabe.** Eine anwaltliche Identitäts- und Ähnlichkeitsrecherche ersetzt sie nicht.
+
+| Quelle | Suche | Ergebnis |
+|---|---|---|
+| DPMAregister (nationale DE-Marken, Unionsmarken, IR-Marken mit DE/EU; angemeldet und eingetragen) | Marke `emfau*` und `*mfau*` | **keine Treffer** |
+| EUIPO eSearch plus (Unionsmarken) | `emfau` | keine identische Marke. Nur entfernt ähnlich: TEMFAU (Kl. 11, 20, Shenzhen) und MEMFAULT (Kl. 9, 42). Kein Bezug zu 16, 35, 40, 41. |
+| TMview (alle EU-Ämter) | `emfau` | Server-Fehler, nicht prüfbar |
+| WIPO Global Brand Database, USPTO | nicht durchgeführt | **offen** (nötig für Verkauf in die USA, Lulu-Hauptmarkt) |
+| Unternehmenskennzeichen (Websuche, Registerportale) | "Emfau" | **Emfau Grundbesitz GmbH & Co. KG, Bremen** (Immobilien, Klasse-36-Umfeld; Treffer in Firmendatenbanken, Details nicht abgerufen). **EMFAU, An der Jägerbäk 2, Rostock**, Siebdruck/T-Shirt-Druck (Yelp-Listung). |
+| Domains | Verisign/DENIC RDAP | emfaueditions.com, emfau.com, emfaupress.com, emfaueditions.de frei; emfau.de vergeben (Inhaber unbekannt) |
+
+**Einschätzung (nicht rechtssicher):**
+- Klasse 16 (Bücher) und 41 (Verlagsdienstleistungen): bisher keine kollidierende Marke gefunden.
+- Klasse 40 (Druck): Der Rostocker Siebdruckbetrieb ist das relevanteste ältere Zeichen. Ist er nicht deiner, könnte er als Unternehmenskennzeichen (§ 5 MarkenG) Rechte haben, regional begrenzt, branchennah (Druck) und mit Priorität vor uns.
+- Bremen (Immobilien): branchenfern, geringes Risiko.
+
+**Offen vor der Registrierung:**
+1. Rostock-Betrieb klären (dein Punkt).
+2. emfau.de klären.
+3. WIPO und USPTO prüfen. Kostenlos online oder per Anwalt mit Ähnlichkeitsrecherche, etwa 300 bis 800 € (Richtwert, nicht geprüft).
+4. Gegebenenfalls Klasse 9 für digitale Ausgaben aufnehmen.
+
+Falls du Markenschutz willst: Eine DE-Anmeldung kostet 290 € für bis zu 3 Klassen (DPMA-Gebühr, vor Anmeldung prüfen). Sinnvoll wären 16, 41 und 35 oder 9.

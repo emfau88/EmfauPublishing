@@ -10,7 +10,7 @@ export const NAV = [
   { href: '/contact/', label: 'Contact' },
 ];
 
-export function layout(ctx, { path, title, description, body, ogImage, jsonLd, noindex = false }) {
+export function layout(ctx, { path, title, description, body, ogImage, ogImageAlt, jsonLd, noindex = false, bare = false }) {
   const { config, mode } = ctx;
   const brand = config.brand;
   const fullTitle = path === '/' ? `${brand.name} — ${brand.tagline}` : `${title} — ${brand.name}`;
@@ -46,22 +46,23 @@ ${canonical}
 <meta property="og:title" content="${esc(title || brand.name)}">
 <meta property="og:description" content="${esc(description)}">
 ${ogUrl}
-${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
+${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">${ogImageAlt ? `\n<meta property="og:image:alt" content="${esc(ogImageAlt)}">` : ''}\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
+${ctx.analytics?.head || ''}
 <script src="/js/site.js" defer></script>
 </head>
-<body data-analytics="${config.analytics.enabled ? 'on' : 'off'}">
+<body data-analytics="${ctx.analytics?.enabled ? 'on' : 'off'}">
 <a class="skip" href="#main">Skip to content</a>
 ${notice}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/brand/${esc(brand.concept)}/signet.svg" alt="" width="34" height="34">
-      <span><span class="brand-name">${esc(brand.shortName)}</span><span class="brand-sub">Editions</span></span>
+      <span><span class="brand-name">${esc(brand.shortName)}</span><span class="brand-sub">${esc(brand.sub || '')}</span></span>
     </a>
-    <nav class="nav" aria-label="Main">
+    ${bare ? '' : `<nav class="nav" aria-label="Main">
       <details open><summary>Menu</summary><ul>${nav}</ul></details>
-    </nav>
+    </nav>`}
   </div>
 </header>
 <main id="main">

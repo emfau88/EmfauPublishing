@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "description": "Static website for the Emfau Works publishing imprint (provisional brand: Rushlight Editions).",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:preview": "node scripts/build.mjs --preview",
@@ -13,7 +15,9 @@
     "preview": "node scripts/build.mjs --preview && node scripts/serve.mjs dist-preview 4173",
     "test": "node --test tests/unit/*.test.mjs",
     "test:e2e": "node tests/e2e/run-e2e.mjs",
-    "brand-assets": "python3 scripts/make_brand_assets.py"
+    "brand-assets": "python3 scripts/make_brand_assets.py",
+    "deploy:cf": "npm run build && npx wrangler@4 pages deploy dist --project-name emfau-editions --branch main",
+    "cover-assets": "python3 scripts/make_cover_assets.py"
   },
   "devDependencies": {
     "axe-core": "4.14.1"

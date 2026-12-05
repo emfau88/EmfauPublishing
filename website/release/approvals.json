@@ -5,6 +5,10 @@
     "approved_by": null,
     "approved_at": null,
     "sales_config_revision": null,
-    "product_facts_revision": null
+    "product_facts_revision": null,
+    "preview_images_approved": true,
+    "preview_images_approved_by": "owner (project chat)",
+    "preview_images_approved_at": "2026-12-05",
+    "preview_images_scope": "interior pages (title page, text page, plates II, IX, XV) and before/after comparisons in src/assets/edition/, with source and rights notes; no complete print files or digital editions"
   }
 }

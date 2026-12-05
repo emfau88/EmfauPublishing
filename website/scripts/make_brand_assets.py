@@ -100,7 +100,28 @@ def lockup(name, sub, concept, color, sub_color):
     return svg(w, 64, body, f"{name} {sub}")
 
 
+GOLD = "#a8844c"  # decorative only (fails text contrast on paper); echoes the black-and-gold cover
+
+
+def emfau_marks():
+    """Monogram E inside a double rule, the frame used on the printed cover."""
+    serif = FONTS / "eb-garamond-latin-500-normal.woff2"
+    d, w = text_path(serif, "E", 36, x=0, baseline=0)
+    # glyph cap height ~ 0.65 em; centre in 64 box
+    x = 32 - w / 2
+    glyph = f'<path transform="translate({x:.2f} 44)" d="{d}" fill="{INK}"/>'
+    signet = (f'<rect x="5" y="5" width="54" height="54" fill="none" stroke="{INK}" stroke-width="2.4"/>\n'
+              f'<rect x="10" y="10" width="44" height="44" fill="none" stroke="{GOLD}" stroke-width="1.2"/>\n{glyph}')
+    d2, w2 = text_path(serif, "E", 56, x=0, baseline=0)
+    fav = (f'<rect width="64" height="64" rx="8" fill="{INK}"/>\n'
+           f'<path transform="translate({32 - w2 / 2:.2f} 51)" d="{d2}" fill="{GOLD}"/>')
+    return signet, fav
+
+
+SIGNETS["emfau"], FAVICON["emfau"] = emfau_marks()
+
 CONCEPTS = {
+    "emfau": ("Emfau", "Editions", INK, RUBRIC),
     "rushlight": ("Rushlight", "Editions", INK, RUBRIC),
     "reliquary": ("Reliquary", "Editions", "#2b3a34", "#7a6040"),
     "recto": ("Recto", "Editions", "#111111", "#1d3557"),

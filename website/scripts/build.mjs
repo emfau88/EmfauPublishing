@@ -18,6 +18,8 @@ import * as P from '../src/templates/pages.mjs';
 import * as I from '../src/templates/info.mjs';
 import { brandPage } from '../src/templates/brand.mjs';
 import { buildPublicBook } from '../lib/public-data.mjs';
+import { loadPhotoManifest, resolvePhotos } from '../lib/photos.mjs';
+import { analyticsSetup } from '../lib/analytics.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -53,13 +55,24 @@ export function loadBooks({ fixtures = false } = {}) {
 }
 
 export function build({ preview = false, fixtures = false, out, env = process.env, configOverride, approvalsPath } = {}) {
-  const config = configOverride || JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
+  const config = structuredClone(configOverride || JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')));
   const approvals = readJson(approvalsPath || join(ROOT, 'release/approvals.json')) || {};
   const mode = preview ? 'preview' : 'public';
   const outDir = resolve(ROOT, out || (preview ? 'dist-preview' : 'dist'));
   const { salesConfig, productFacts, paths } = loadHandoffs(config, env);
-  const ctx = { config, mode };
-  const log = [];
+  const analytics = analyticsSetup(config.analytics);
+  let imprint = null;
+  if (env.EMFAU_IMPRINT_JSON) {
+    try {
+      const j = JSON.parse(env.EMFAU_IMPRINT_JSON);
+      if (j.name && j.street && j.city) imprint = j; else throw new Error('name, street and city are required');
+    } catch (e) { throw new Error(`EMFAU_IMPRINT_JSON invalid: ${e.message}`); }
+  }
+  // Contact email may also come from the environment so no personal address sits in git.
+  if (env.EMFAU_CONTACT_EMAIL) config.contact = { ...config.contact, email: env.EMFAU_CONTACT_EMAIL };
+  const ctx = { config, mode, analytics, imprint };
+  const log = [...analytics.warnings.map((w) => `analytics: ${w}`)];
+  log.push(`analytics: ${analytics.enabled ? analytics.provider : 'off'}`);
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
@@ -72,25 +85,31 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     for (const w of pb.warnings) log.push(`[${b.id}] ${w}`);
     pb.editionImages = [];
     if (pb.editionPreview) {
-      for (const rel of pb.editionPreview.paths) {
-        const name = basename(rel);
-        const candidates = [resolve(ROOT, '..', rel)];
-        if (env.EMFAU_BOOK_DIR) candidates.push(join(env.EMFAU_BOOK_DIR, 'preview', name));
-        // Prefer an English-labelled variant (<name>-en.webp) supplied next to the original.
-        for (const c of [...candidates]) candidates.unshift(c.replace(/\.webp$/, '-en.webp'));
-        const found = candidates.find((c) => existsSync(c));
-        if (!found) { log.push(`[${b.id}] edition preview missing: ${rel}`); continue; }
-        pb.editionImages.push({ name, src: `edition/${basename(found)}`, from: found, meta: (b.editionPreviewMeta || {})[name] || {} });
+      for (const img of pb.editionPreview.images) {
+        const from = join(ROOT, 'src/assets/edition', img.file);
+        if (!existsSync(from)) { log.push(`[${b.id}] edition image missing: ${img.file}`); continue; }
+        pb.editionImages.push({ name: img.file, src: `edition/${img.file}`, from, meta: img });
       }
-      log.push(`[${b.id}] edition preview: ${pb.editionImages.length} images (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
+      log.push(`[${b.id}] edition images: ${pb.editionImages.length} (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
     }
+    // Real photographs of the printed copy (empty until the proof exists).
+    const photosRoot = env.EMFAU_PHOTOS_DIR || join(ROOT, 'content/photos');
+    const photosDir = join(photosRoot, b.id);
+    const ph = resolvePhotos(loadPhotoManifest(photosRoot, b.id), { photosDir, mode, currentRevision: pf?.revision || null });
+    for (const w of ph.warnings) log.push(`[${b.id}] ${w}`);
+    pb.photos = ph.photos;
+    pb.heroPhoto = ph.photos.find((x) => x.role === 'hero') || null;
+    pb.galleryPhotos = ph.photos.filter((x) => x.role === 'gallery');
+    const og = ph.photos.find((x) => x.role === 'og' && !x.internal) || (pb.heroPhoto && !pb.heroPhoto.internal ? pb.heroPhoto : null);
+    pb.ogImagePath = og ? `/assets/${og.src}` : b.cover?.og ? `/assets/${b.cover.og}` : `/assets/${b.heroImage}`;
+    log.push(`[${b.id}] product photos: ${ph.photos.length}${ph.photos.some((x) => x.internal) ? ' (some NOT approved, preview build only)' : ''}`);
     log.push(`[${b.id}] purchase ${pb.purchase.enabled ? 'ENABLED' : 'disabled'}${pb.purchase.enabled ? '' : ': ' + pb.purchase.reasons.join(', ')}`);
     return pb;
   });
 
   const pages = [];
   const add = (path, opts) => pages.push({ path, html: layout(ctx, { path, ...opts }) });
-  const ogDefault = books[0] ? `/assets/${books[0].heroImage}` : null;
+  const ogDefault = books[0] ? books[0].ogImagePath : null;
 
   add('/', { title: config.brand.name, description: config.brand.description, body: P.home(ctx, books), ogImage: ogDefault });
   add('/books/', { title: 'Catalogue', description: `Editions published by ${config.brand.name}.`, body: P.catalogue(ctx, books), ogImage: ogDefault });
@@ -99,9 +118,23 @@ export function build({ preview = false, fixtures = false, out, env = process.en
       title: `${b.title} (${b.originalEdition.year} facsimile)`,
       description: b.shortDescription,
       body: P.product(ctx, b),
-      ogImage: `/assets/${b.heroImage}`,
+      ogImage: b.ogImagePath,
+      ogImageAlt: b.cover?.alt,
       jsonLd: P.productJsonLd(ctx, b),
       noindex: !!b.fixture,
+    });
+  }
+
+  // Campaign landing pages: one per public book, never indexed, not in the sitemap.
+  for (const b of books.filter((x) => !x.fixture)) {
+    add(`/go/${b.slug}/`, {
+      title: `${b.title}: ${b.editionLine}`,
+      description: b.shortDescription,
+      body: P.landing(ctx, b),
+      ogImage: b.ogImagePath,
+      ogImageAlt: b.cover?.alt,
+      noindex: true,
+      bare: true,
     });
   }
 
@@ -127,12 +160,18 @@ export function build({ preview = false, fixtures = false, out, env = process.en
 
   // Static assets: copy only what the site needs (no legacy, no PDFs).
   cpSync(join(ROOT, 'src/styles'), join(outDir, 'styles'), { recursive: true });
-  cpSync(join(ROOT, 'src/js'), join(outDir, 'js'), { recursive: true });
+  // Provider bridge scripts ship only when that provider is enabled.
+  cpSync(join(ROOT, 'src/js'), join(outDir, 'js'), { recursive: true, filter: (f) => !/track-umami\.js$/.test(f) || analytics.provider === 'umami' });
   cpSync(join(ROOT, 'src/assets/fonts'), join(outDir, 'assets/fonts'), { recursive: true, filter: (s) => !s.endsWith('.txt') || s.includes('OFL') });
   cpSync(join(ROOT, 'src/assets/preview'), join(outDir, 'assets/preview'), { recursive: true });
+  cpSync(join(ROOT, 'src/assets/cover'), join(outDir, 'assets/cover'), { recursive: true });
   for (const b of books) for (const img of b.editionImages || []) {
     mkdirSync(join(outDir, 'assets/edition'), { recursive: true });
     cpSync(img.from, join(outDir, 'assets', img.src));
+  }
+  for (const b of books) for (const ph of b.photos || []) {
+    mkdirSync(join(outDir, 'assets/photos'), { recursive: true });
+    cpSync(ph.from, join(outDir, 'assets', ph.src));
   }
   const brandSrc = join(ROOT, 'src/assets/brand');
   if (preview) cpSync(brandSrc, join(outDir, 'assets/brand'), { recursive: true });
@@ -142,13 +181,13 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   const base = config.site.baseUrl ? config.site.baseUrl.replace(/\/$/, '') : null;
   if (config.site.launchReady && base) {
     writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
-    const urls = pages.filter((p) => !p.path.startsWith('/legal/') && !p.path.startsWith('/internal/')).map((p) => `<url><loc>${base}${p.path}</loc></url>`).join('');
+    const urls = pages.filter((p) => !p.path.startsWith('/legal/') && !p.path.startsWith('/internal/') && !p.path.startsWith('/go/')).map((p) => `<url><loc>${base}${p.path}</loc></url>`).join('');
     writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);
   } else {
     writeFileSync(join(outDir, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   }
   // Cloudflare Pages / Netlify compatible security headers.
-  writeFileSync(join(outDir, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${config.site.launchReady ? '' : '  X-Robots-Tag: noindex, nofollow\n'}`);
+  writeFileSync(join(outDir, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src ${['\'self\'', ...analytics.csp.script].join(' ')}; connect-src ${['\'self\'', ...analytics.csp.connect].join(' ')}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${config.site.launchReady ? '' : '  X-Robots-Tag: noindex, nofollow\n'}`);
 
   return { outDir, pages: pages.map((p) => p.path), books, log, paths };
 }
