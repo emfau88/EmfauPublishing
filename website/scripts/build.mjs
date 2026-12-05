@@ -11,7 +11,7 @@
 // overridable with EMFAU_COMMERCE_DIR / EMFAU_BOOK_DIR.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, cpSync, rmSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { layout } from '../src/templates/layout.mjs';
 import * as P from '../src/templates/pages.mjs';
@@ -70,6 +70,18 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     const pf = productFacts?.product_id === b.id ? productFacts : null;
     const pb = buildPublicBook(b, { salesConfig: sc, productFacts: pf, approvals, mode });
     for (const w of pb.warnings) log.push(`[${b.id}] ${w}`);
+    pb.editionImages = [];
+    if (pb.editionPreview) {
+      for (const rel of pb.editionPreview.paths) {
+        const name = basename(rel);
+        const candidates = [resolve(ROOT, '..', rel)];
+        if (env.EMFAU_BOOK_DIR) candidates.push(join(env.EMFAU_BOOK_DIR, 'preview', name));
+        const found = candidates.find((c) => existsSync(c));
+        if (!found) { log.push(`[${b.id}] edition preview missing: ${rel}`); continue; }
+        pb.editionImages.push({ name, src: `edition/${name}`, from: found, meta: (b.editionPreviewMeta || {})[name] || {} });
+      }
+      log.push(`[${b.id}] edition preview: ${pb.editionImages.length} images (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
+    }
     log.push(`[${b.id}] purchase ${pb.purchase.enabled ? 'ENABLED' : 'disabled'}${pb.purchase.enabled ? '' : ': ' + pb.purchase.reasons.join(', ')}`);
     return pb;
   });
@@ -116,6 +128,10 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   cpSync(join(ROOT, 'src/js'), join(outDir, 'js'), { recursive: true });
   cpSync(join(ROOT, 'src/assets/fonts'), join(outDir, 'assets/fonts'), { recursive: true, filter: (s) => !s.endsWith('.txt') || s.includes('OFL') });
   cpSync(join(ROOT, 'src/assets/preview'), join(outDir, 'assets/preview'), { recursive: true });
+  for (const b of books) for (const img of b.editionImages || []) {
+    mkdirSync(join(outDir, 'assets/edition'), { recursive: true });
+    cpSync(img.from, join(outDir, 'assets', img.src));
+  }
   const brandSrc = join(ROOT, 'src/assets/brand');
   if (preview) cpSync(brandSrc, join(outDir, 'assets/brand'), { recursive: true });
   else cpSync(join(brandSrc, config.brand.concept), join(outDir, 'assets/brand', config.brand.concept), { recursive: true });

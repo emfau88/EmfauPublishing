@@ -1,8 +1,16 @@
 # HANDOFF — Agent 01 (Brand & Website)
 
-- **Datum / Revision:** 05.12.2026 · r1
+- **Datum / Revision:** 05.12.2026 · r2 (r1 unten unverändert dokumentiert)
 - **Status:** NEEDS OWNER DECISION (Website lokal fertig und getestet; Name, Domain, Rechtstexte, Altseite brauchen Eigentümerentscheidungen)
 - **Arbeitsbereich:** `website/`, `local-artifacts/website/` · Branch `claude/project-thread-8vj1ll`
+
+## r2 — Produktseite mit echten Buchdaten (05.12.2026, nach externem Audit)
+
+- `book/product-facts.json` r2 (Agent 03) eingebunden: 160 Seiten (als *provisional* markiert, da erst `interior_ready`), die vier `verifiable_interventions` als einzige öffentliche Restaurierungsaussagen. `edition_note` bleibt bewusst intern (Signatur-Entscheidung I-009 offen).
+- Produktseite umgebaut: aufgeschlagene Doppelseite aus dem echten Innenteil (digital, ausdrücklich „not a photograph“), Fakten-Chips, Kaufbox direkt darunter, neuer Abschnitt „See the difference“ mit Vorher/Nachher, Vorschau als seitlich scrollbare Leiste auf Mobil, Details (Spezifikationen, Originalausgabe, Kontext, Restaurierung, FAQ) als aufklappbare Abschnitte. Mobile Seitenlänge mit Buchbildern ca. 4.900 px statt 9.700 px.
+- **Freigabe-Gate für Buchbilder:** Bilder aus `preview_asset_paths` erscheinen nur im Preview-Build mit Hinweis „Internal preview“, im öffentlichen Build erst bei `preview_assets_approved_for_public: true`. Sie werden nicht ins Repo kopiert. Screenshots im Repo enthalten sie deshalb nicht; interne Screenshots liegen in den Projektdateien `emfau/website/screenshots-internal/`.
+- Für die öffentliche Nutzung der Vergleichsbilder fehlen englische Bildbeschriftungen (die Köpfe in den Bildern sind deutsch) → Agent 03 informiert.
+- Tests: 20/20 Unit/Build (neu: Bild-Gate, Seitenzahl-Status), E2E 44/44 grün.
 
 ## Eingaben
 

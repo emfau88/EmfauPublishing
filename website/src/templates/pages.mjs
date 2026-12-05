@@ -95,18 +95,62 @@ export function catalogue(ctx, books) {
 }
 
 // ---------------------------------------------------------------- product
+function fold(id, title, inner, { openWide = false } = {}) {
+  return `<details class="fold" id="${id}"${openWide ? ' data-open-wide' : ''}><summary><span class="fold-title">${esc(title)}</span></summary><div class="fold-body">${inner}</div></details>`;
+}
+
+function heroVisual(b) {
+  const imgs = b.editionImages || [];
+  const left = imgs.find((i) => i.name === 'title-page.webp');
+  const right = imgs.find((i) => i.meta.kind === 'plate');
+  if (left && right) {
+    return `<figure class="spread">
+      <div class="spread-pages">
+        <img src="/assets/${esc(left.src)}" alt="${esc(left.meta.alt || '')}" width="1101" height="1573" fetchpriority="high">
+        <img src="/assets/${esc(right.src)}" alt="${esc(right.meta.alt || '')}" width="1101" height="1573">
+      </div>
+      <figcaption>Pages from the print-ready interior, shown digitally. Not a photograph: ${esc(b.coverNote.toLowerCase())}</figcaption>
+    </figure>`;
+  }
+  return `<figure class="plate">
+      <img src="/assets/${esc(b.heroImage)}" alt="${esc(b.heroImageAlt)}" width="1083" height="1600" fetchpriority="high">
+      <figcaption>${esc(b.coverNote)}</figcaption>
+    </figure>`;
+}
+
 export function product(ctx, b) {
   const o = b.originalEdition;
+  const pages = b.specs.find((x) => x.key === 'pages')?.value;
+  const chips = (b.keyFacts || []).map((k) => (k === '{pages}' ? (pages ? `${pages} pages` : null) : k)).filter(Boolean);
   const specRows = b.specs.map((s) => [s.label, s.value ? esc(s.value) : '<span class="muted">To be confirmed</span>', s.status]);
-  const gallery = b.preview.map((p) => `
-    <figure class="plate" style="margin:0">
-      <a href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="1100" height="1600"></a>
-      <figcaption>${esc(p.caption)} · ${p.kind === 'source_scan' ? 'source scan, 1889' : 'finished edition'}</figcaption>
-    </figure>`).join('');
-  const faq = b.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
-  const verified = b.restoration.verifiedClaims.length
-    ? `<ul>${b.restoration.verifiedClaims.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
-    : `<p class="callout">${esc(b.restoration.pendingNote)}</p>`;
+  const imgs = b.editionImages || [];
+  const compares = imgs.filter((i) => i.meta.kind === 'compare');
+  const insidePages = imgs.filter((i) => i.meta.kind === 'page' || i.meta.kind === 'plate');
+  const internalFlag = b.editionPreview && !b.editionPreview.approved
+    ? '<p class="internal-flag" role="note">Internal preview: images from the restored interior are not yet approved for publication and appear only in the local preview build.</p>' : '';
+
+  const strip = insidePages.length
+    ? insidePages.map((p) => `<figure class="strip-item"><a href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.meta.alt || '')}" loading="lazy" width="1101" height="1573"></a><figcaption>${esc(p.meta.caption || '')}</figcaption></figure>`).join('')
+    : b.preview.map((p) => `<figure class="strip-item"><a href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="1100" height="1600"></a><figcaption>${esc(p.caption)} · source scan, 1889</figcaption></figure>`).join('');
+  const stripNote = insidePages.length ? 'Pages from the restored, print-ready interior. Tap a page to see it full size.' : b.previewNote;
+
+  const proof = compares.length ? `
+<section class="section section--tint" id="difference">
+  <div class="wrap">
+    <div class="section-head"><span class="label">See the difference</span><h2>Cleaned scan, untouched history</h2>
+    <p class="muted">What changed, shown rather than claimed. The text, the Hebrew and the pentacles are not retouched.</p></div>
+    ${internalFlag}
+    <div class="compare-grid">
+      ${compares.map((c) => `<figure class="compare"><a href="/assets/${esc(c.src)}"><img src="/assets/${esc(c.src)}" alt="${esc(c.meta.alt || '')}" loading="lazy"></a><figcaption>${esc(c.meta.caption || '')}</figcaption></figure>`).join('')}
+    </div>
+    ${b.restoration.verifiedClaims.length ? `<ul class="is-list claims">${b.restoration.verifiedClaims.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+  </div>
+</section>` : '';
+
+  const faq = b.faq.map((f) => `<details class="qa"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  const restorationBody = `<p class="status-line"><strong>${esc(b.restoration.statusLabel)}.</strong> The <a href="/edition-standards/">edition standards</a> apply to every title.</p>
+    <ol class="principles">${b.restoration.principles.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${b.restoration.verifiedClaims.length ? `<p class="label">Documented interventions</p><ul class="is-list">${b.restoration.verifiedClaims.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p class="callout">${esc(b.restoration.pendingNote)}</p>`}`;
 
   return `
 <article>
@@ -114,90 +158,47 @@ export function product(ctx, b) {
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/books/">Catalogue</a> / <span aria-current="page">${esc(b.title)}</span></nav>
     <div class="product-grid">
-      <figure class="plate">
-        <img src="/assets/${esc(b.heroImage)}" alt="${esc(b.heroImageAlt)}" width="1083" height="1600" fetchpriority="high">
-        <figcaption>${esc(b.coverNote)}</figcaption>
-      </figure>
-      <div>
+      <div class="pg-title">
         <span class="label label--rubric">${esc(b.editionLine)}</span>
         <h1 class="product-title">${esc(b.title)}<span class="sub">${esc(b.subtitle)}</span></h1>
-        <p class="muted">${esc(b.creatorRole)}: ${esc(b.creator)} · ${esc(o.publisher)}, ${esc(o.place)}, ${esc(o.year)}</p>
+        <p class="byline">${esc(b.creatorRole)}: ${esc(b.creator)}</p>
+      </div>
+      <div class="pg-visual">${heroVisual(b)}</div>
+      <div class="pg-buy">
+        <ul class="chips" aria-label="Key facts">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         <p class="lede">${esc(b.shortDescription)}</p>
         ${buyBox(b)}
       </div>
     </div>
   </div>
 </section>
-
-<section class="section section--tint" id="context">
-  <div class="wrap two-col">
-    <div><span class="label">Historical context</span><h2>The book behind the edition</h2></div>
-    <div>${b.context.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-  </div>
-</section>
-
-<section class="section" id="original">
-  <div class="wrap two-col">
-    <div>
-      <span class="label">The original edition</span>
-      <h2>${esc(o.place)}, ${esc(o.year)}</h2>
-      <p class="muted">The facts below come from the catalogue record of the source copy. They describe the 1889 book, not this reproduction.</p>
-    </div>
-    <div>
-      ${record([
-        ['Title', esc(o.title)],
-        ['Title page', o.statement ? `<em>${esc(o.statement)}</em>` : null],
-        ['Translator & editor', esc(o.editor)],
-        ['Publisher', `${esc(o.publisher)}, ${esc(o.place)}, ${esc(o.year)}`],
-        ['Extent', esc(o.extent)],
-        ['Print run', o.printRun ? esc(o.printRun) : null],
-        ['Source copy', esc(o.sourceCopy)],
-        ['Rights', esc(o.rights)],
-      ])}
-      <p class="sources">Sources: ${o.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a> (checked ${esc(s.checked)})`).join('; ')}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tint" id="what">
-  <div class="wrap two-col">
-    <div><span class="label">What this edition is</span><ul class="is-list">${b.whatItIs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div><span class="label">What it is not</span><ul class="not-list">${b.whatItIsNot.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-  </div>
-</section>
-
+${proof}
 <section class="section" id="preview">
   <div class="wrap">
-    <div class="section-head"><span class="label">Look inside</span><h2>Preview pages</h2><p class="muted">${esc(b.previewNote)}</p></div>
-    <div class="gallery">${gallery}</div>
+    <div class="section-head"><span class="label">Look inside</span><h2>Preview pages</h2><p class="muted">${esc(stripNote)}</p></div>
+    ${compares.length ? '' : internalFlag}
+    <div class="strip" tabindex="0" role="region" aria-label="Preview pages, scroll sideways">${strip}</div>
   </div>
 </section>
 
-<section class="section section--tint" id="restoration">
-  <div class="wrap two-col">
-    <div>
-      <span class="label">Restoration record</span>
-      <h2>${esc(b.restoration.statusLabel)}</h2>
-      <p class="muted">How we treat this book. The <a href="/edition-standards/">edition standards</a> apply to every title.</p>
-    </div>
-    <div>
-      <ol class="principles">${b.restoration.principles.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-      ${verified}
-    </div>
-  </div>
-</section>
-
-<section class="section" id="specifications">
-  <div class="wrap two-col">
-    <div><span class="label">Specifications</span><h2>The physical book</h2><p class="muted">Values marked provisional depend on the final page count and the printed proof. They will be confirmed before orders open.</p></div>
-    <div>${record(specRows)}</div>
-  </div>
-</section>
-
-<section class="section section--tint faq" id="questions">
-  <div class="wrap two-col">
-    <div><span class="label">Questions</span><h2>Before you decide</h2></div>
-    <div>${faq}</div>
+<section class="section section--tint details-section">
+  <div class="wrap narrow">
+    <span class="label">Details</span>
+    ${fold('specifications', 'Specifications', `${record(specRows)}<p class="muted"><small>Values marked provisional depend on the printed proof and are confirmed before orders open.</small></p>`, { openWide: true })}
+    ${fold('original', `The original edition: ${o.place}, ${o.year}`, `${record([
+      ['Title', esc(o.title)],
+      ['Title page', o.statement ? `<em>${esc(o.statement)}</em>` : null],
+      ['Translator & editor', esc(o.editor)],
+      ['Publisher', `${esc(o.publisher)}, ${esc(o.place)}, ${esc(o.year)}`],
+      ['Extent', esc(o.extent)],
+      ['Print run', o.printRun ? esc(o.printRun) : null],
+      ['Source copy', esc(o.sourceCopy)],
+      ['Rights', esc(o.rights)],
+    ])}<p class="sources">Sources: ${o.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a> (checked ${esc(s.checked)})`).join('; ')}</p>`)}
+    ${fold('context', 'Historical context', b.context.map((p) => `<p>${esc(p)}</p>`).join(''))}
+    ${fold('what', 'What this edition is, and is not', `<ul class="is-list">${b.whatItIs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ul class="not-list">${b.whatItIsNot.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+    ${fold('restoration', 'How this book was restored', restorationBody)}
+    ${fold('questions', 'Questions', `<div class="faq">${faq}</div>`)}
   </div>
 </section>
 </article>`;

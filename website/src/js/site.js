@@ -32,4 +32,8 @@
   // The menu is rendered open (works without JS); collapse it on small screens.
   var d = document.querySelector('.nav details');
   if (d && !window.matchMedia('(min-width: 48rem)').matches) d.open = false;
+  // Detail folds marked data-open-wide start open on wide screens only.
+  if (window.matchMedia('(min-width: 56rem)').matches) {
+    document.querySelectorAll('details[data-open-wide]').forEach(function (x) { x.open = true; });
+  }
 })();
