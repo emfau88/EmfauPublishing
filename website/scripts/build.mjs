@@ -85,17 +85,12 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     for (const w of pb.warnings) log.push(`[${b.id}] ${w}`);
     pb.editionImages = [];
     if (pb.editionPreview) {
-      for (const rel of pb.editionPreview.paths) {
-        const name = basename(rel);
-        const candidates = [resolve(ROOT, '..', rel)];
-        if (env.EMFAU_BOOK_DIR) candidates.push(join(env.EMFAU_BOOK_DIR, 'preview', name));
-        // Prefer an English-labelled variant (<name>-en.webp) supplied next to the original.
-        for (const c of [...candidates]) candidates.unshift(c.replace(/\.webp$/, '-en.webp'));
-        const found = candidates.find((c) => existsSync(c));
-        if (!found) { log.push(`[${b.id}] edition preview missing: ${rel}`); continue; }
-        pb.editionImages.push({ name, src: `edition/${basename(found)}`, from: found, meta: (b.editionPreviewMeta || {})[name] || {} });
+      for (const img of pb.editionPreview.images) {
+        const from = join(ROOT, 'src/assets/edition', img.file);
+        if (!existsSync(from)) { log.push(`[${b.id}] edition image missing: ${img.file}`); continue; }
+        pb.editionImages.push({ name: img.file, src: `edition/${img.file}`, from, meta: img });
       }
-      log.push(`[${b.id}] edition preview: ${pb.editionImages.length} images (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
+      log.push(`[${b.id}] edition images: ${pb.editionImages.length} (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
     }
     // Real photographs of the printed copy (empty until the proof exists).
     const photosRoot = env.EMFAU_PHOTOS_DIR || join(ROOT, 'content/photos');

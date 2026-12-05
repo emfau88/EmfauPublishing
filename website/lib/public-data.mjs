@@ -63,6 +63,8 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
     const finish = typeof f.cover_finish === 'string' ? `, ${f.cover_finish}` : ', matte';
     set('binding', { hardcover_casewrap: `Hardcover, printed case wrap${finish}` }[f.binding]);
     if (typeof f.paper === 'string') set('paper', /cream/i.test(f.paper) ? `Cream, uncoated${/60#/.test(f.paper) ? ' (60#)' : ''}` : null);
+    if ('isbn' in f) set('isbn', f.isbn ? String(f.isbn) : 'None (sold through the Lulu Bookstore)');
+    if (f.status !== 'interior_ready') set('production', 'Printed and bound on demand by Lulu');
     if (typeof f.ink === 'string') set('printing', /^premium_black_and_white/.test(f.ink) ? 'Premium black and white' : /^black_and_white/.test(f.ink) ? 'Black and white' : null);
   }
 
@@ -78,12 +80,14 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
     }[f.status] || restoration.statusLabel;
   }
 
-  // --- edition preview images from the restored interior (Agent 03)
-  // Public build: only when the owner/Agent 03 approved them. Preview build: always, flagged as internal.
+  // --- edition images (interior pages, before/after), committed under src/assets/edition/.
+  // Public only with an approval: Agent 03's flag in product-facts, or the owner's entry in
+  // release/approvals.json (preview_images_approved + approved_by + approved_at). Preview build: always, flagged.
   let editionPreview = null;
-  const approved = f?.preview_assets_approved_for_public === true;
-  if (Array.isArray(f?.preview_asset_paths) && f.preview_asset_paths.length && (approved || mode === 'preview')) {
-    editionPreview = { approved, paths: f.preview_asset_paths };
+  const ownerOk = (a) => a?.preview_images_approved === true && !!a.preview_images_approved_by && !!a.preview_images_approved_at;
+  const approved = f?.preview_assets_approved_for_public === true || ownerOk(approvals?.[book.id]);
+  if (Array.isArray(book.editionImages) && book.editionImages.length && (approved || mode === 'preview')) {
+    editionPreview = { approved, images: book.editionImages };
   }
 
   if (salesConfig && productFacts && salesConfig.product_facts_revision !== productFacts.revision) {

@@ -102,3 +102,28 @@ Weitere Befunde:
 **Empfehlung:** **Emfau Editions.** "Editions" steht für Faksimiles und Sammlerausgaben. "Press" ist gleichwertig, aber generischer. "Publishing" klingt nach Self-Publishing-Dienstleister. Vor der Domainregistrierung (deine Freigabe) solltest du eine DPMA-Recherche nach "EMFAU" in den Klassen 16, 35 und 40 machen (DPMAregister, kostenlos) und klären, wem der Rostocker Betrieb gehört. Domain-Empfehlung: `emfaueditions.com` plus `emfau.com` als Schutz und Weiterleitung, etwa 22 € pro Jahr.
 
 Umgesetzt: Konzept `emfau` (Signet "E" im Doppelrahmen wie auf dem Cover, Favicon Gold auf Schwarz) ist in `site.config.json` aktiv. Der Name lässt sich über `brand.*` austauschen, ein Test stellt das sicher.
+
+## Markenrecherche Emfau Editions (Stand 05.12.2026, 23 Uhr)
+Entscheidung des Eigentümers: **Emfau Editions** ist die bevorzugte Marke, vorbehaltlich dieser Prüfung. **Diese Recherche ist keine rechtliche Freigabe.** Eine anwaltliche Identitäts- und Ähnlichkeitsrecherche ersetzt sie nicht.
+
+| Quelle | Suche | Ergebnis |
+|---|---|---|
+| DPMAregister (nationale DE-Marken, Unionsmarken, IR-Marken mit DE/EU; angemeldet und eingetragen) | Marke `emfau*` und `*mfau*` | **keine Treffer** |
+| EUIPO eSearch plus (Unionsmarken) | `emfau` | keine identische Marke. Nur entfernt ähnlich: TEMFAU (Kl. 11, 20, Shenzhen) und MEMFAULT (Kl. 9, 42). Kein Bezug zu 16, 35, 40, 41. |
+| TMview (alle EU-Ämter) | `emfau` | Server-Fehler, nicht prüfbar |
+| WIPO Global Brand Database, USPTO | nicht durchgeführt | **offen** (nötig für Verkauf in die USA, Lulu-Hauptmarkt) |
+| Unternehmenskennzeichen (Websuche, Registerportale) | "Emfau" | **Emfau Grundbesitz GmbH & Co. KG, Bremen** (Immobilien, Klasse-36-Umfeld; Treffer in Firmendatenbanken, Details nicht abgerufen). **EMFAU, An der Jägerbäk 2, Rostock**, Siebdruck/T-Shirt-Druck (Yelp-Listung). |
+| Domains | Verisign/DENIC RDAP | emfaueditions.com, emfau.com, emfaupress.com, emfaueditions.de frei; emfau.de vergeben (Inhaber unbekannt) |
+
+**Einschätzung (nicht rechtssicher):**
+- Klasse 16 (Bücher) und 41 (Verlagsdienstleistungen): bisher keine kollidierende Marke gefunden.
+- Klasse 40 (Druck): Der Rostocker Siebdruckbetrieb ist das relevanteste ältere Zeichen. Ist er nicht deiner, könnte er als Unternehmenskennzeichen (§ 5 MarkenG) Rechte haben, regional begrenzt, branchennah (Druck) und mit Priorität vor uns.
+- Bremen (Immobilien): branchenfern, geringes Risiko.
+
+**Offen vor der Registrierung:**
+1. Rostock-Betrieb klären (dein Punkt).
+2. emfau.de klären.
+3. WIPO und USPTO prüfen. Kostenlos online oder per Anwalt mit Ähnlichkeitsrecherche, etwa 300 bis 800 € (Richtwert, nicht geprüft).
+4. Gegebenenfalls Klasse 9 für digitale Ausgaben aufnehmen.
+
+Falls du Markenschutz willst: Eine DE-Anmeldung kostet 290 € für bis zu 3 Klassen (DPMA-Gebühr, vor Anmeldung prüfen). Sinnvoll wären 16, 41 und 35 oder 9.

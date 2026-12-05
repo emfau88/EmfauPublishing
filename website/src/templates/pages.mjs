@@ -156,7 +156,8 @@ export function product(ctx, b) {
   const strip = insidePages.length
     ? insidePages.map((p) => `<figure class="strip-item"><a href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.meta.alt || '')}" loading="lazy" width="1101" height="1573"></a><figcaption>${esc(p.meta.caption || '')}</figcaption></figure>`).join('')
     : b.preview.map((p) => `<figure class="strip-item"><a href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="1100" height="1600"></a><figcaption>${esc(p.caption)} · source scan, 1889</figcaption></figure>`).join('');
-  const stripNote = insidePages.length ? 'Pages from the restored, print-ready interior. Tap a page to see it full size.' : b.previewNote;
+  const stripNote = insidePages.length ? 'Pages from the restored edition, shown digitally (not photographs). Tap a page to see it larger.' : b.previewNote;
+  const credit = imgs.length && b.editionImagesCredit ? `<p class="muted credit"><small>${esc(b.editionImagesCredit)}</small></p>` : '';
 
   const proof = compares.length ? `
 <section class="section section--tint" id="difference">
@@ -167,6 +168,7 @@ export function product(ctx, b) {
     <div class="compare-grid">
       ${compares.map((c) => `<figure class="compare"><a href="/assets/${esc(c.src)}"><img src="/assets/${esc(c.src)}" alt="${esc(c.meta.alt || '')}" loading="lazy"></a><figcaption>${esc(c.meta.caption || '')}</figcaption></figure>`).join('')}
     </div>
+    ${credit}
     ${b.restoration.verifiedClaims.length ? `<ul class="is-list claims">${b.restoration.verifiedClaims.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
   </div>
 </section>` : '';
@@ -210,6 +212,7 @@ ${proof}
     <div class="section-head"><span class="label">Look inside</span><h2>Preview pages</h2><p class="muted">${esc(stripNote)}</p></div>
     ${compares.length ? '' : internalFlag}
     <div class="strip" tabindex="0" role="region" aria-label="Preview pages, scroll sideways">${strip}</div>
+    ${credit}
   </div>
 </section>
 
@@ -227,6 +230,13 @@ ${proof}
       ['Source copy', esc(o.sourceCopy)],
       ['Rights', esc(o.rights)],
     ])}<p class="sources">Sources: ${o.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a> (checked ${esc(s.checked)})`).join('; ')}</p>`)}
+    ${b.productSafety ? fold('safety', 'Publisher and product safety', `${record([
+      ['Publisher', ctx.imprint ? `${esc(ctx.config.brand.name)}, a publishing name of ${esc(ctx.config.brand.operator)}, ${esc(ctx.imprint.street)}, ${esc(ctx.imprint.city)}, Germany` : `${esc(ctx.config.brand.name)}, a publishing name of ${esc(ctx.config.brand.operator)}, Germany. Full address in the <a href="/legal/imprint/">legal notice</a>.`],
+      ['Contact', ctx.config.contact.email ? `<a href="mailto:${esc(ctx.config.contact.email)}">${esc(ctx.config.contact.email)}</a>` : `<span class="placeholder">${esc(ctx.config.contact.emailPlaceholder)}</span>`],
+      ['Printed by', esc(b.productSafety.printer)],
+      ['EU representative (printer)', esc(b.productSafety.euRepresentative)],
+      ['Safety', esc(b.productSafety.notes)],
+    ])}<p class="sources">Source: <a href="${esc(b.productSafety.source.url)}" rel="noopener">${esc(b.productSafety.source.label)}</a> (checked ${esc(b.productSafety.source.checked)})</p>`) : ''}
     ${fold('context', 'Historical context', b.context.map((p) => `<p>${esc(p)}</p>`).join(''))}
     ${fold('what', 'What this edition is, and is not', `<ul class="is-list">${b.whatItIs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ul class="not-list">${b.whatItIsNot.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)}
     ${fold('restoration', 'How this book was restored', restorationBody)}
@@ -274,7 +284,7 @@ export function landing(ctx, b) {
   const compares = imgs.filter((i) => i.meta.kind === 'compare');
   const visual = b.heroPhoto ? photoFigure(b.heroPhoto, { priority: true }) : b.cover ? coverFigure(b, { priority: true }) : heroVisual(b);
   const points = [
-    'All fifteen plates of pentacles and Mathers’ figures, reproduced page by page.',
+    b.claimPlates || 'Historical plates, pentacles and illustrations reproduced from the original 1889 edition.',
     'Cleaned, never redrawn: no letter, Hebrew word or seal is retouched or reconstructed, and no AI imagery is used.',
     `Hardcover, ${b.specs.find((x) => x.key === 'format')?.value || '7 × 10 in'}${pages ? `, ${pages} pages` : ''}, ${(b.specs.find((x) => x.key === 'printing')?.value || 'black and white').toLowerCase()} on cream paper.`,
     'Reproduced from a documented copy of the first edition, named and linked on the book page.',
@@ -304,6 +314,7 @@ ${compares.length ? `
     <div class="section-head"><span class="label">See the difference</span><h2>Cleaned scan, untouched history</h2></div>
     ${internalFlag}
     <div class="compare-grid">${compares.map((c) => `<figure class="compare"><img src="/assets/${esc(c.src)}" alt="${esc(c.meta.alt || '')}" loading="lazy"><figcaption>${esc(c.meta.caption || '')}</figcaption></figure>`).join('')}</div>
+    ${imgs.length && b.editionImagesCredit ? `<p class="muted credit"><small>${esc(b.editionImagesCredit)}</small></p>` : ''}
   </div>
 </section>` : ''}
 <section class="section">

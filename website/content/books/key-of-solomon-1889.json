@@ -11,7 +11,7 @@
   "marketingTitleStatus": "provisional",
   "creator": "S. Liddell MacGregor Mathers",
   "creatorRole": "Translator and editor",
-  "shortDescription": "Mathers’ 1889 English translation of the most influential Solomonic grimoire, reproduced page by page from a documented first-edition copy: introduction, notes, figures and all fifteen plates of pentacles, cleaned but never redrawn.",
+  "shortDescription": "Mathers’ 1889 English translation of the most influential Solomonic grimoire, reproduced page by page from a documented first-edition copy: introduction, notes, figures and the plates of pentacles, cleaned but never redrawn.",
   "keywords": [
     "Key of Solomon",
     "Clavicula Salomonis",
@@ -122,7 +122,7 @@
     {
       "key": "isbn",
       "label": "ISBN",
-      "value": "None (sold directly through the Lulu bookstore)",
+      "value": "None (sold through the Lulu Bookstore)",
       "status": "provisional"
     },
     {
@@ -158,7 +158,7 @@
       "kind": "source_scan"
     }
   ],
-  "previewNote": "These images are taken from the 1889 source scan (Wellcome Collection, Public Domain Mark). Pages from the restored edition will be shown here once they are cleared for publication.",
+  "previewNote": "These images are taken from the 1889 source scan (Wellcome Collection, Public Domain Mark).",
   "pricing": {
     "currency": "USD",
     "amount": null,
@@ -194,49 +194,68 @@
       "a": "Each copy is printed to order and sold through the Lulu Bookstore. The order button on this page takes you to the edition’s Lulu page, where price, shipping and any tax are shown before you pay."
     }
   ],
-  "editionPreviewMeta": {
-    "title-page.webp": {
-      "kind": "page",
-      "caption": "Title page",
-      "alt": "Title page of the restored interior, with the former owner's signature at the top right."
-    },
-    "introduction-p3.webp": {
-      "kind": "page",
-      "caption": "Introduction, page 3",
-      "alt": "Page 3 of the introduction in the restored interior, black text on clean white paper."
-    },
-    "plate-02.webp": {
-      "kind": "plate",
-      "caption": "Plate II",
-      "alt": "Plate II from the restored interior: magical characters and two circular pentacles with Hebrew lettering."
-    },
-    "plate-09.webp": {
-      "kind": "plate",
-      "caption": "Plate IX",
-      "alt": "Plate IX from the restored interior: four circular pentacles with Hebrew inscriptions."
-    },
-    "plate-15-mystical-alphabets.webp": {
-      "kind": "plate",
-      "caption": "Plate XV, The Mystical Alphabets",
-      "alt": "Plate XV, a table of mystical alphabets set against Hebrew letters."
-    },
-    "before-after-C074_detail_300dpi.webp": {
-      "kind": "compare",
-      "caption": "Plate II, Fig. 11, both at actual print size: earlier version (left) and this edition (right). Gutter shadow and paper discolouration removed; no lines redrawn. The plate is printed about 19% smaller than in the earlier version so that it sits inside the printer’s safe area.",
-      "alt": "Pentacle from Plate II, Fig. 11, side by side: earlier version with a grey gutter shadow on the left, this edition on clean white paper on the right."
-    },
-    "before-after-C154_3way.webp": {
-      "kind": "compare",
-      "caption": "Page 114: the library scan in its original colour with a 20th-century stamp (left), an earlier version (centre), and this edition with the stamp removed and the printed text untouched (right).",
-      "alt": "Three versions of page 114 side by side: yellowed scan with a library stamp, an earlier grey version, and the clean restored page without the stamp."
-    }
-  },
   "keyFacts": [
     "Hardcover",
     "7 × 10 in",
     "{pages}",
-    "All 15 plates",
+    "1889 plates & pentacles",
     "{printing}"
   ],
-  "limitationStatement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered."
+  "limitationStatement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.",
+  "editionImages": [
+    {
+      "file": "compare-page-114.webp",
+      "kind": "compare",
+      "caption": "Page 114. Left: the library scan as digitised, with yellowed paper and a 20th-century library stamp. Right: this edition, stamp removed and paper cleaned; the printed text is untouched.",
+      "alt": "Page 114 side by side: yellowed library scan with a Wellcome Library stamp on the left, the clean restored page without the stamp on the right."
+    },
+    {
+      "file": "compare-title-page.webp",
+      "kind": "compare",
+      "caption": "Title page. Left: the library’s greyscale digitisation. Right: this edition, background cleaned; the former owner’s signature is kept.",
+      "alt": "Title page side by side: grey library digitisation on the left, the clean restored title page with the former owner’s signature on the right."
+    },
+    {
+      "file": "title-page.webp",
+      "kind": "page",
+      "caption": "Title page, with the former owner’s signature",
+      "alt": "Title page of the restored edition: The Key of Solomon the King (Clavicula Salomonis), London, George Redway, 1889, with a handwritten signature at the top right."
+    },
+    {
+      "file": "introduction-p3.webp",
+      "kind": "page",
+      "caption": "A typical text page: Introduction, p. 3",
+      "alt": "Page 3 of Mathers’ introduction in the restored edition, black text on clean paper."
+    },
+    {
+      "file": "plate-02.webp",
+      "kind": "plate",
+      "caption": "Plate II: characters and pentacles",
+      "alt": "Plate II from the restored edition: magical characters and three circular pentacles with Hebrew lettering."
+    },
+    {
+      "file": "plate-09.webp",
+      "kind": "plate",
+      "caption": "Plate IX: pentacles",
+      "alt": "Plate IX from the restored edition: four circular pentacles with Hebrew inscriptions."
+    },
+    {
+      "file": "plate-15-mystical-alphabets.webp",
+      "kind": "plate",
+      "caption": "Plate XV: the mystical alphabets",
+      "alt": "Plate XV from the restored edition: a table of mystical alphabets set against Hebrew letters."
+    }
+  ],
+  "editionImagesCredit": "Source of the original pages: Wellcome Collection, London (b24884431), Public Domain Mark. Images of this edition: digital renderings of the print files, not photographs of a printed copy.",
+  "claimPlates": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
+  "productSafety": {
+    "printer": "Lulu Press, Inc., Durham, North Carolina, USA (print on demand)",
+    "euRepresentative": "Easy Access System Europe, Tallinn, Estonia (gpsr.requests@easproject.com), named by Lulu as its EU representative for products printed by Lulu",
+    "source": {
+      "label": "Lulu help: General Product Safety Regulation (GPSR)",
+      "url": "https://help.lulu.com/en/support/solutions/articles/64000307882-general-product-safety-regulation-gpsr-",
+      "checked": "2026-12-05"
+    },
+    "notes": "A printed hardcover book. No known safety hazards; not intended for young children. Each copy carries the printer’s packing slip with manufacturer details."
+  }
 }

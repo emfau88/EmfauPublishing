@@ -55,8 +55,8 @@ export function standards(ctx) {
   <p>We do not use generative AI or “enhancement” tools that create detail not present in the source.</p>
   <h2>5. A public record</h2>
   <p>Every intervention is logged page by page. The documented interventions are listed on each book page.</p>
-  <h2>6. Checked in print</h2>
-  <p>We order printed copies of every edition and check them for legibility, margins, binding and page order. If we find a fault, we correct the print files and say so on the book page.</p>`, 'Clean the scan, not the history.');
+  <h2>6. Our print quality process</h2>
+  <p>Before release, the print files are checked page by page for page order, margins, resolution and embedded fonts. Printed copies are then checked for legibility, margins, binding and page order. If a fault is found, we correct the print files and note the change on the book page.</p>`, 'Clean the scan, not the history.');
 }
 
 export function ordering(ctx, books, shipping) {
@@ -140,7 +140,7 @@ export function terms(ctx) {
   <h2>Product information</h2>
   <p>Each book page lists the specifications of the printed edition. Specifications marked provisional may change before an edition goes on sale.</p>
   <h2>Product safety information (GPSR)</h2>
-  <p><span class="placeholder">[Publisher name and postal address as responsible person, if required under Regulation (EU) 2023/988.]</span></p>`);
+  <p>Publisher: ${esc(ctx.config.brand.name)}, a publishing name of ${esc(ctx.config.brand.operator)}${imp(ctx) ? `, ${esc(imp(ctx).street)}, ${esc(imp(ctx).city)}, Germany` : ', <span class="placeholder">[postal address]</span>'}. Printer: Lulu Press, Inc., Durham, North Carolina, USA; Lulu names Easy Access System Europe, Tallinn, Estonia (gpsr.requests@easproject.com) as its EU representative. <span class="placeholder">[Confirm whether the publisher must also be named as responsible person under Regulation (EU) 2023/988.]</span></p>`);
 }
 
 export function notFound() {

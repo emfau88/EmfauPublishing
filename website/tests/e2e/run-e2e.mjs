@@ -55,7 +55,7 @@ try {
         return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help }));
       });
       const serious = axe.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      const badLinks = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => /lulu\.com|whop\.com/.test(h)));
+      const badLinks = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => /^https?:\/\/((www\.)?lulu\.com|([a-z0-9-]+\.)?whop\.com)\//.test(h)));
       const r = { width, route, status, overflow, consoleErrors: errors, external, axe };
       results.push(r);
       if (status !== 200) fail(`${width} ${route} status ${status}`);

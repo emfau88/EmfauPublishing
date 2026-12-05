@@ -33,6 +33,17 @@ Stand 05.12.2026. Es gibt kein Konto, kein Pages-Projekt, keine Domain und kein 
 6. **Domain verbinden:** Pages-Projekt → Custom domains → `emfaueditions.com` und `www` (Weiterleitung auf eine Variante).
 7. **Launch** (öffentlich, deine Freigabe): in `site.config.json` `site.baseUrl` = `https://emfaueditions.com` und `site.launchReady` = `true` setzen. Danach werden robots.txt, Sitemap, Canonical-Links und absolute og:image-URLs erzeugt. Kaufbutton siehe HANDOFF.md.
 
+## Klickmessung zu Lulu (optional, cookielos)
+1. Bei [Umami Cloud](https://cloud.umami.is) ein Konto anlegen (kostenloser Hobby-Tarif) und als Datenregion **EU** wählen. Die Region lässt sich später nicht mehr ändern.
+2. Website `emfaueditions.com` hinzufügen und die Website-ID (UUID) kopieren.
+3. In `site.config.json` eintragen:
+   - `analytics.enabled: true`
+   - `provider: "umami"`
+   - `scriptUrl: "https://cloud.umami.is/script.js"`
+   - `websiteId: "<UUID>"`
+4. In der Datenschutzerklärung Anbieter, Region und Speicherdauer ergänzen. Erst danach `privacyNoticeReady: true` setzen, vorher bindet der Build nichts ein.
+5. Gemessen werden: Seitenaufrufe, `book_detail_view`, `landing_view` und `outbound_lulu` (Klick auf den Kaufbutton), jeweils mit utm_*. Käufe sieht nur Lulu.
+
 ## Datenschutz vor dem Launch
 - Den Cloudflare-Auftragsverarbeitungsvertrag (DPA) in den Self-Serve-Bedingungen prüfen und in der Datenschutzerklärung Abschnitt 2 eintragen.
 - Die Rechtstexte bleiben Entwürfe. Sie sind nicht rechtlich geprüft.
