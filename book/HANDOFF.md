@@ -33,6 +33,7 @@ Nachweis Vollständigkeit/Reihenfolge/DPI/Beschnitt/Bund/Lulu: `print-verificati
 3. Tafelkanten (I-008).
 
 ## Entschieden (05.12.)
+- Restaurierungsqualität r2.2 vorläufig freigegeben; keine weiteren kosmetischen Schleifen. Nächste Schritte: Lulu, Cover, Probedruck.
 - Innenteil r2 (git) verbindlich; Signatur und Limitierungsblatt bleiben, Editionshinweis S. 2 stellt klar, dass die Limitierung nur 1889 betrifft (I-009).
 - product-facts.json ist die einzige Datenquelle für Buch, Commerce und Website.
 
