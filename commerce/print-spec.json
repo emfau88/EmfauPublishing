@@ -1,9 +1,9 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r1",
+  "revision": "2026-12-05.r2",
   "status": "provisional",
-  "status_note": "Produktkombination und Druckregeln sind am 05.12.2026 gegen Lulu-Hilfecenter und Lulu-Live-Kalkulator (api.lulu.com) verifiziert. 'provisional' bleibt, weil (a) Seitenzahl noch nicht aus dem Audit von Agent 03 feststeht, (b) Druckqualität Standard vs. Premium B&W eine Eigentümerentscheidung nach Probedruck ist und (c) das exakte Cover-Template erst nach Upload des finalen Innenteils existiert. Die festen Parameter unten (Format, Bindung, Papier, Seitengröße, Bleed, Ränder, PDF-Regeln) sind verbindlich; Agent 03 kann darauf finalisieren.",
-  "checked_at": "2026-12-05T15:10:00Z",
+  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2 (Agent 03, Commit da14861, Innenteil SHA-256 a2e482ab...9269a1) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) fehlendem Lulu-Cover-Template/Validator.",
+  "checked_at": "2026-12-05T16:30:00Z",
   "sources": [
     "https://www.lulu.com/pricing (Live-Kalkulator, Abruf 05.12.2026, GraphQL api.lulu.com podPackages/manufacturingCost)",
     "https://help.lulu.com/de/support/solutions/articles/64000255519-einstellungen-zur-pdf-erstellung",
@@ -16,14 +16,23 @@
   "lulu_pod_package_id_alternative_premium": "0700X1000.BW.PRE.CW.060UC444.MXX",
   "trim_width_in": 7.0,
   "trim_height_in": 10.0,
-  "trim_mm": [177.8, 254.0],
+  "trim_mm": [
+    177.8,
+    254.0
+  ],
   "binding": "hardcover_casewrap (Lulu 'Case Wrap', bedruckter Einband; Linen Wrap ist fuer 7x10 NICHT verfuegbar)",
   "cover_finish": "matte",
   "paper": "60# uncoated cream (Lulu code 060UC444)",
   "ink": "black_and_white_standard (Alternative premium_black_and_white; Entscheidung nach Probedruck). Vollfarbe ist bei 7x10 Casewrap NUR auf weissem Papier moeglich, nicht auf Creme.",
   "interior_page_size": {
-    "with_bleed_in": [7.25, 10.25],
-    "with_bleed_mm": [184.15, 260.35],
+    "with_bleed_in": [
+      7.25,
+      10.25
+    ],
+    "with_bleed_mm": [
+      184.15,
+      260.35
+    ],
     "rule": "Jede PDF-Seite = Endformat + 0,125 in Beschnitt auf allen Seiten, einseitiges Layout (keine Doppelseiten), PDF-Seite 1 = erste rechte Seite."
   },
   "bleed": {
@@ -87,14 +96,38 @@
   "cover_template_target_path": "local-artifacts/commerce/lulu-cover-template.pdf",
   "retail_distribution_eligible": false,
   "retail_distribution_note": "Lulu meldet fuer diese Konfiguration 'doesn't currently support retail distribution' (Amazon schliesst alle Hardcover aus). Unabhaengig davon ist gemeinfreier Inhalt bei Lulu von Global Distribution ausgeschlossen. Verkauf nur ueber Lulu Bookstore bzw. Lulu Direct.",
-  "reference_print_cost_usd": {"160": 17.14, "166": 17.37, "180": 17.91, "200": 18.68},
-  "reference_print_cost_eur": {"160": 13.59, "166": 13.74, "180": 14.09, "200": 14.59},
+  "reference_print_cost_usd": {
+    "160": 17.14,
+    "166": 17.37,
+    "180": 17.91,
+    "200": 18.68
+  },
+  "reference_print_cost_eur": {
+    "160": 13.59,
+    "166": 13.74,
+    "180": 14.09,
+    "200": 14.59
+  },
   "unresolved": [
-    "Finale Seitenzahl (aus book/page-mapping.csv von Agent 03).",
     "Standard B&W vs. Premium B&W: Eigentuemerentscheidung, idealerweise mit zwei Probedrucken (Mehrkosten Premium ca. +1,9 USD/Exemplar bei 160 S.).",
     "Exaktes Cover-Template inkl. Rueckenbreite (erst nach Innenteil-Upload).",
-    "Ob Lulu ungerade Seitenzahlen akzeptiert/auffuellt.",
     "Ob Lulu auch PDFs ohne Beschnitt (7x10) akzeptiert und skaliert - wir fordern Beschnitt, um Skalierung auszuschliessen.",
     "Physische Wirkung von Graustufen-Scans auf 60# Creme (Banding, Kontrast) - nur per Probedruck klaerbar."
-  ]
+  ],
+  "page_count": 160,
+  "page_count_source": "book/product-facts.json r2, Commit da14861",
+  "interior_sha256": "a2e482ab5811f1b368fa75a1d3f37c4f667fac65689a137db944be1fbc9269a1",
+  "print_cost_at_page_count": {
+    "STD_BW": {
+      "USD": 17.14,
+      "EUR": 13.59,
+      "GBP": 13.51
+    },
+    "PRE_BW": {
+      "USD": 19.06,
+      "EUR": 15.75,
+      "GBP": 15.83
+    },
+    "source": "Lulu manufacturingCost API 05.12.2026"
+  }
 }

@@ -10,10 +10,10 @@ Bei neuer Seitenzahl: PRINT_COST anpassen (Lulu-Kalkulator) und Skript erneut au
 """
 import csv, sys
 
-PAGES = 166
-PRINT = {  # 7x10 Casewrap matt, 60# Creme, Abruf 05.12.2026, 166 Seiten
-    "STD_BW": {"USD": 17.37, "EUR": 13.74, "GBP": 13.69},
-    "PRE_BW": {"USD": 19.36, "EUR": 15.98, "GBP": 16.10},
+PAGES = 160
+PRINT = {  # 7x10 Casewrap matt, 60# Creme, Abruf 05.12.2026, 160 Seiten (final, product-facts r2)
+    "STD_BW": {"USD": 17.14, "EUR": 13.59, "GBP": 13.51},
+    "PRE_BW": {"USD": 19.06, "EUR": 15.75, "GBP": 15.83},
 }
 FULFILLMENT = {"USD": 1.75, "EUR": 1.75, "GBP": 1.55}  # Lulu Direct, pro Bestellung
 SHIP_MAIL = {"US": ("USD", 5.69, "12-15d"), "DE": ("EUR", 6.19, "13-17d"), "GB": ("GBP", 4.04, "7-9d")}
