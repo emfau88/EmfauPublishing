@@ -173,8 +173,9 @@
   },
   "cover_file": {
     "path": "book/cover-print-ready.pdf (nicht versioniert)",
-    "sha256": "32f6dfb8e59019e16d6ee1f0d7deea9d90cc45e71aee9fcd642d6d09a2d9399a",
-    "bytes": 1197105,
-    "source": "Agent 03, product-facts PR #8"
+    "sha256": "8aef4c36e3874ed1ba7dbaec1e97cf545780815cd3e4d2ba3af88c1dbe1efb7c",
+    "bytes": 12564422,
+    "source": "Agent 03, product-facts PR #8",
+    "note": "Gestaltung aus Cover-Kit des Eigentuemers; kein Barcodefeld (keine ISBN). Bei spaeterer ISBN wuerde Lulus Barcode die Quellen-/Verlagszeile ueberdecken -> Cover anpassen."
   }
 }
