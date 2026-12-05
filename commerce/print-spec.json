@@ -173,8 +173,9 @@
   },
   "cover_file": {
     "path": "book/cover-print-ready.pdf (nicht versioniert)",
-    "sha256": "b91367422fcc12037e9633ee094699402bfdcd0f5531dfd20330a1570c4877c5",
+    "sha256": null,
     "bytes": 1197105,
-    "source": "Agent 03, product-facts PR #8"
+    "source": "Agent 03, product-facts PR #8",
+    "sha256_note": "Abweichung: Agent 03 meldete b913674...4877c5, Ablage 19:12 UTC hat 32f6dfb8...d9399a; Klaerung laeuft"
   }
 }
