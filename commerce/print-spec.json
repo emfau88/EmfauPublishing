@@ -1,8 +1,8 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r2",
+  "revision": "2026-12-05.r2.1",
   "status": "provisional",
-  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2 (Agent 03, Commit da14861, Innenteil SHA-256 a2e482ab...9269a1) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) fehlendem Lulu-Cover-Template/Validator.",
+  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2.1 (Agent 03, PR #4, Innenteil SHA-256 de8ba214...718380) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) fehlendem Lulu-Cover-Template/Validator.",
   "checked_at": "2026-12-05T16:30:00Z",
   "sources": [
     "https://www.lulu.com/pricing (Live-Kalkulator, Abruf 05.12.2026, GraphQL api.lulu.com podPackages/manufacturingCost)",
@@ -115,8 +115,8 @@
     "Physische Wirkung von Graustufen-Scans auf 60# Creme (Banding, Kontrast) - nur per Probedruck klaerbar."
   ],
   "page_count": 160,
-  "page_count_source": "book/product-facts.json r2, Commit da14861",
-  "interior_sha256": "a2e482ab5811f1b368fa75a1d3f37c4f667fac65689a137db944be1fbc9269a1",
+  "page_count_source": "book/product-facts.json r2.1 (PR #4)",
+  "interior_sha256": "de8ba2148647f82a62e248b2ddcf0c49e49e2d7120b16b6415596d0592718380",
   "print_cost_at_page_count": {
     "STD_BW": {
       "USD": 17.14,
