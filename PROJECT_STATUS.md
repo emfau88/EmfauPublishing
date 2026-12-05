@@ -1,6 +1,6 @@
 # Projektstatus Emfau Publishing
 
-Stand: 05.12.2026, 23:58 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
+Stand: 06.12.2026, 00:30 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
 
 ## Kurzfassung
 
@@ -9,6 +9,17 @@ Stand: 05.12.2026, 23:58 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion 
 - **Verlagsmarke:** Emfau Editions ist bevorzugt, **vorbehaltlich** Namens- und Markenprüfung (DPMA, Unternehmenskennzeichen, EMFAU-Betrieb Rostock, international; Klassen 16, 35, 40, 41, später 9). Die Marke ist **nicht** als rechtlich sicher zu bezeichnen. Claim: „Preserving the past. Publishing for the present.“ Domains: emfaueditions.com (Haupt), emfau.com (optional). Keine Registrierung ohne Freigabe. Rechtlicher Träger bleibt Emfau Works, im gedruckten Buch steht Emfau Works. Rushlight ist verworfen.
 - **Tafel-Aussage im Marketing (verbindlich bis zur Plate-I-Prüfung):** „Historical plates, pentacles and illustrations reproduced from the original 1889 edition.“ Alle 15 Tafeln sind vorhanden. Offen ist nur ein Randbereich von Plate I.
 - **Revisionen:** Druckdateien Innenteil r2.2 (`bdaa496f…`) und Cover (`8aef4c36…`). Datenstand `product-facts.json` `2026-12-05.r2.2-live`, `print-spec.json` r4, `sales-config.json` r3.2 (verweist auf r2.2-live).
+
+## Website V2 (06.12.2026)
+
+- **V2 ist die akzeptierte Gestaltungsgrundlage** (PR 18, Squash `6f2ba0b`). Die Design-Entwicklung ist vorerst abgeschlossen, es gibt keinen weiteren umfassenden Durchgang und keine zusätzlichen Design-Agenten. Baseline V1 `952258a` (Branch `website-baseline-v1`) bleibt zum Vergleich und für eine Rücknahme erhalten.
+- **Der Kaufbutton bleibt gesperrt:** `checkout_enabled: false` und keine Freigabe in `website/release/approvals.json`. Die Entscheidung liegt beim Eigentümer.
+- **Cloudflare-Entwicklungsvorschau:** vorbereitet unter dem neutralen Projektnamen `edition-preview-2612`, mit Zugriffsschutz und noindex. Die Einrichtung macht der Eigentümer nach `website/cloudflare-setup.md`. Noch nicht live.
+- **Manuelle Geräte- und Browsertests stehen aus:** `website/manual-test-checklist.md`, inklusive der Frage, ob die fixierte mobile Bestellleiste Inhalte verdeckt.
+- **Markenname** bleibt zentral austauschbar (`website/site.config.json`). Das Namensrisiko EMFAU GmbH ist offen und wird separat geklärt. **Keine Domainregistrierung, keine Markenanmeldung, keine bezahlte Werbung** vor der physischen QK und der Klärung der rechtlichen Fragen.
+- Physische Prüfliste ergänzt um die Scanstreifen auf Tafel II und IX (PR 19).
+
+Tests auf `main` (`6f2ba0b`): Website 37/37, E2E 60/60 (12 Routen × 5 Viewports), Buch 12/12. Der Squash-Merge ändert nur `website/`, `README.md` und den Website-Testbericht. Buch und Cover sind unverändert.
 
 ## Bestätigte Produktdaten (Eigentümer, 05.12.2026)
 
@@ -85,8 +96,7 @@ Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (k
 | `main` | Integrationsstand |
 | `website-baseline-v1` | Website V1 (`952258a`), Vergleich und Rücknahme für V2 |
 | `archive/2ftqib-cover-draft` | Dauerhafte Sicherung von `42e01a7` (früherer Cover-Entwurf vom alten Standard-Branch, durch PR 8 überholt). **Nicht in `main` integrieren.** Zusätzlich als Bundle `emfau/backup/archive-2ftqib-cover-draft-42e01a7.bundle`. |
-| `agent-02/publishing-playbook` | PR 14 (Lulu-Playbook), offen |
-| Website V2 | eigener Branch des Design-Threads |
+| (Website V2) | per Squash in `main` (PR 18), Arbeitsbranch automatisch gelöscht |
 
 Vollsicherung aller 13 Branches vor der Aufräumung: `emfau/backup/emfaupublishing-all-branches-2026-12-05.bundle`.
 
@@ -97,6 +107,9 @@ Vollsicherung aller 13 Branches vor der Aufräumung: `emfau/backup/emfaupublishi
 | #3, #5, #12 | Commerce r2, r3, r3.2/r4 live | gemergt (#12: `26cc144`) |
 | #2 | Website r2 | gemergt |
 | #7 | Website: Produktbilder, Emfau-Editions-Lockup, Landingpage, Cloudflare-Vorbereitung | gemergt (`952258a`) = **Website-Baseline V1** |
+| #14 | Commerce: Lulu Publishing Playbook | gemergt (`ea0d160`) |
+| #18 | Website V2 (Squash) | gemergt (`6f2ba0b`) |
+| #19 | Prüfliste: Scanstreifen Tafel II/IX | gemergt (`3e2f409`) |
 
 ### Website-Baseline V1
 
