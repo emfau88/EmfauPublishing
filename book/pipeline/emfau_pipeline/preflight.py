@@ -35,7 +35,7 @@ def preflight(pdf: Path, spec: dict, min_dpi: float = 300.0) -> dict:
         if p.rotation:
             sizes_ok = False
         for f in p.get_fonts():
-            fonts.add((f[0], f[3], f[1]))  # xref, Name, Typ
+            fonts.add((f[0], f[3], f[2]))  # xref, Name, Typ (f[1] ist nur die Endung)
         dpis = []
         for info in p.get_image_info(xrefs=True):
             bb = fitz.Rect(info["bbox"])

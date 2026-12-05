@@ -1,0 +1,66 @@
+{
+  "product_id": "key-of-solomon-1889",
+  "revision": "2026-12-05.r2.2",
+  "status": "interior_ready",
+  "status_note": "Technischer Innenteil-Kandidat, lokaler Preflight PASS. KEINE Verkaufs- oder Produktionsfreigabe: Cover fehlt (Lulu-Template), Lulu-Validator und physischer Probedruck ausstehend, Eigentümerentscheidung I-010 offen, Tafelvollständigkeit I-008 offen.",
+  "bibliographic_title": "The Key of Solomon the King (Clavicula Salomonis). Now first translated and edited from ancient MSS. in the British Museum by S. Liddell MacGregor Mathers. London: George Redway, 1889.",
+  "marketing_title": null,
+  "original_year": 1889,
+  "translator_editor": "S. Liddell MacGregor Mathers",
+  "publisher_original": "George Redway, London",
+  "source_urls": [
+    "https://wellcomecollection.org/works/xhh2qvud",
+    "https://iiif.wellcomecollection.org/presentation/v2/b24884431"
+  ],
+  "rights_status": "Quelle mit Public Domain Mark (Wellcome Collection, work.json license 'pdm'); Werk 1889, Übersetzer gest. 1918. Rechtliche Endprüfung durch Eigentümer/Agent 02.",
+  "page_count": 160,
+  "trim_width_in": 7.0,
+  "trim_height_in": 10.0,
+  "pdf_page_size_in": [
+    7.25,
+    10.25
+  ],
+  "bleed_in": 0.125,
+  "binding": "hardcover_casewrap",
+  "paper": "60# cream",
+  "ink": "black_and_white (standard vs premium: Eigentümerentscheidung)",
+  "edition_note": "Facsimile of the first edition, London: George Redway, 1889, from the Wellcome Collection copy (b24884431). Digitally cleaned for black-and-white print; text, Hebrew and pentacles not retouched or reconstructed. Library stamp (p. 114) and label (title verso) removed; former owner's signature retained. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889; this facsimile edition is not limited or numbered. Two new leaves at front.",
+  "interior_sha256": "bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c",
+  "interior_bytes": 105798436,
+  "interior_effective_dpi": {
+    "min": 338,
+    "max": 465
+  },
+  "cover_sha256": null,
+  "preview_asset_paths": [
+    "local-artifacts/book/preview/title-page.webp",
+    "local-artifacts/book/preview/introduction-p3.webp",
+    "local-artifacts/book/preview/plate-02.webp",
+    "local-artifacts/book/preview/plate-09.webp",
+    "local-artifacts/book/preview/plate-15-mystical-alphabets.webp",
+    "local-artifacts/book/preview/before-after-C074_detail_300dpi.webp",
+    "local-artifacts/book/preview/before-after-C154_3way.webp"
+  ],
+  "preview_assets_approved_for_public": false,
+  "verifiable_interventions": [
+    "Library stamp removed from p. 114; no printed text touched (67 stamp components removed, 0 protected)",
+    "Library label and shelfmark on title verso removed (page set blank)",
+    "Paper discolouration, foxing, show-through and gutter shadow reduced on all pages; no text retouched",
+    "Native scan resolution kept (no upscaling); 3 pages straightened by 0.25-0.7 degrees"
+  ],
+  "print_spec_revision": "2026-12-05.r1",
+  "unresolved": [
+    "Cover: Lulu-Template für 160 Seiten fehlt (I-013)",
+    "Tafeln I, X, XIV, XV berühren Scankante: Vollständigkeit gegen zweites Exemplar prüfen (I-008)",
+    "Tafeln auf 78-83 % des Textmaßstabs (absolut gleich groß wie in r1) akzeptabel? (I-010)",
+    "Lulu-Upload-Validator nicht ausgeführt",
+    "Physischer Probedruck (Graustufen auf Creme, Bund, Lesbarkeit Fußnoten)",
+    "Verlagsmarke: Impressum nennt vorläufig 'Emfau Works'"
+  ],
+  "preview_sha256": "92598dff546594d57666f911a027145ba22a4f10dc8be809255881515d5b5c2a",
+  "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild. r2.1 (Eigentümerentscheidung 05.12.): Signatur und Limitierungsblatt bleiben; Editionshinweis S. 2 stellt klar, dass die Limitierung nur die Ausgabe von 1889 betrifft. Innenteil sonst bildidentisch zu r2. r2.2 (externes Review 05.12.): Restschatten und Papierkanten-Linien auf den Tafeln reduziert (nur Randband, Schnittschutz), Nachweisbericht print-verification-report.md. Text, Seitenfolge, Seitenzahl unverändert.",
+  "limitation_statement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.",
+  "single_source_of_truth": "Diese Datei ist die einzige verbindliche Quelle für Seitenzahl, Hash, Editionstext und belegbare Aussagen (Buch, Commerce, Website).",
+  "print_verification_report": "book/print-verification-report.md",
+  "restoration_approval": "Eigentümer 05.12.2026: Restaurierungsqualität r2.2 vorläufig freigegeben (nach externer Stichprobe). Endgültige Druckfreigabe erst nach Lulu-Validator und physischem Probedruck."
+}

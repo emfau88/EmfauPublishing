@@ -32,6 +32,7 @@ from emfau_pipeline import layout as lay  # noqa: E402
 from emfau_pipeline import match as mt  # noqa: E402
 from emfau_pipeline import restore as rs  # noqa: E402
 from emfau_pipeline import visual as vz  # noqa: E402
+from emfau_pipeline import frontmatter as fmx  # noqa: E402
 from emfau_pipeline.common import dump_json, load_config, read_gray, read_rgb, sha256  # noqa: E402
 from emfau_pipeline.extract import pdf_page_image, spectral_resolution_ratio  # noqa: E402
 from emfau_pipeline.inventory import write_inventory  # noqa: E402
@@ -80,7 +81,9 @@ def cmd_inventory(ctx: Ctx, a):
         src.setdefault(extra.name, extra)
     res = write_inventory(src, ctx.work / "inventory.json")
     for k, v in res.items():
-        if "page_count" in v:
+        if "error" in v:
+            print(f"{k}: NICHT LESBAR ({v['error']}), {v['bytes']:,} B, sha256 {v['sha256'][:16]}…")
+        elif "page_count" in v:
             print(f"{k}: {v['page_count']} Seiten, {v['bytes']:,} B, sha256 {v['sha256'][:16]}…, "
                   f"Größen {v['distinct_page_sizes_in']}, eff. DPI min/med/max "
                   f"{v.get('eff_dpi_min')}/{v.get('eff_dpi_median')}/{v.get('eff_dpi_max')}")
@@ -218,6 +221,37 @@ def cmd_match(ctx: Ctx, a):
     print("Mapping:", out)
 
 
+# ---------------------------------------------------------------- verify
+def _verify_one(args):
+    img, pdf, rp = args
+    g = read_gray(Path(img))
+    o, _ = pdf_page_image(fitz.open(pdf), rp - 1)
+    return mt.verify_pair(g, o)
+
+
+def cmd_verify(ctx: Ctx, a):
+    """Geometrische Verifikation jeder automatisch gefundenen Zuordnung."""
+    rp = ctx.restored_pdf()
+    files = ctx.orig_files()
+    rows = list(csv.DictReader(open(ctx.work / "page-mapping-auto.csv", encoding="utf-8")))
+    jobs, idx = [], []
+    for k, r in enumerate(rows):
+        if r["source_pdf_page"] and r["restored_pdf_page"] and r["source_class_auto"] != "blank":
+            jobs.append((str(files[int(r["source_pdf_page"]) - 1]), str(rp), int(r["restored_pdf_page"])))
+            idx.append(k)
+    with ProcessPoolExecutor(a.jobs) as ex:
+        res = list(ex.map(_verify_one, jobs))
+    for k, v in zip(idx, res):
+        rows[k].update({f"v_{kk}": vv for kk, vv in v.items()})
+    keys = list(rows[0].keys()) + [f"v_{k}" for k in ("ncc", "scale", "ink_lost", "ink_missing", "inliers")]
+    keys = list(dict.fromkeys(keys))
+    with open(ctx.work / "page-mapping-verified.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keys, restval="")
+        w.writeheader()
+        w.writerows(rows)
+    print("verifiziert:", len(res), "Paare")
+
+
 # ---------------------------------------------------------------- restore
 def _restore_one(args):
     path, params, out_png, out_json = args
@@ -277,13 +311,35 @@ def cmd_build(ctx: Ctx, a):
         if c and r["disposition"] in ("keep", "keep_plate"):
             rec = json.loads((od / f"C{c:03d}.json").read_text())
             aa = rec["analysis_after"]
-            entry.update({"class": aa["class"], "bbox": aa["content_bbox_in_paper"],
+            bbox = aa["content_bbox_in_paper"]
+            if bbox and c in ctx.cfg["print"].get("full_bbox_canvases", []):
+                # Vorspann: auch schwache Bleistift-/Tintenspuren (Signatur, Signaturnummer) vollständig mitnehmen
+                fb = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox, 200, 12, 0)
+                bbox = (min(bbox[0], fb[0]), min(bbox[1], fb[1]), max(bbox[2], fb[2]), max(bbox[3], fb[3]))
+            elif bbox and r["disposition"] == "keep_plate" and ctx.cfg["print"].get("plate_bbox", "analysis") == "trim_edge_lines":
+                # Tafeln: auch schwache Linien zählen (Stufe 200), nur dünne Scankantenlinien am Rand fallen heraus
+                bbox = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox, 200, 12, 0,
+                                           drop_border_touching=False)
+            elif bbox and r["disposition"] == "keep" and ctx.cfg["print"].get("text_bbox", "analysis") == "strict":
+                bbox = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox,
+                                           ctx.cfg["print"].get("strict_ink_level", 128),
+                                           ctx.cfg["print"].get("strict_min_px", 12))
+            ins = page_params(ctx.cfg, c).get("crop_inset_px")
+            if bbox and ins:  # dokumentierte Randstreifen (nur Papierkanten-Linien) aus dem Zuschnitt nehmen
+                iw, ih = aa["img_px"]
+                bbox = (max(bbox[0], ins[0]), max(bbox[1], ins[1]), min(bbox[2], iw - ins[2]), min(bbox[3], ih - ins[3]))
+                cut = lay.components_cut_by(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox)
+                if cut:
+                    raise SystemExit(f"C{c:03d}: crop_inset_px schneidet Druck an: {cut[:3]}")
+            entry.update({"class": aa["class"], "bbox": bbox,
                           "paper_h": aa["img_px"][1], "img": od / f"C{c:03d}.png",
                           "center_vertical": r["disposition"] == "keep_plate"})
             if entry["bbox"] is None:
                 entry["class"] = "blank"
         pages.append(entry)
-    plan = lay.plan_scale([p for p in pages if p["bbox"]], geo)
+    plan = lay.plan_scale([p for p in pages if p["bbox"] and not p.get("center_vertical")], geo,
+                          ctx.cfg["print"].get("scale_percentile", 95.0),
+                          ctx.cfg["print"].get("crop_pad_mm", 2.0) / 25.4)
     doc = fitz.open()
     log = []
     pad_mm = ctx.cfg["print"].get("crop_pad_mm", 2.0)
@@ -292,6 +348,11 @@ def cmd_build(ctx: Ctx, a):
         page = lay.new_page(doc, geo)
         rec = {"out_page": k + 1, "recto": recto, "canvas": p["canvas"], "disposition": p["seq"]["disposition"],
                "class": p["class"]}
+        disp = p["seq"]["disposition"]
+        if disp == "new_title":
+            fmx.title_page(page, geo, ctx.cfg["frontmatter"], recto)
+        elif disp == "new_edition_note":
+            fmx.edition_note_page(page, geo, ctx.cfg["frontmatter"], recto)
         if p["bbox"]:
             img = np.asarray(Image.open(p["img"]))
             x0, y0, x1, y1 = p["bbox"]
@@ -302,6 +363,7 @@ def cmd_build(ctx: Ctx, a):
             outside = img.copy()
             outside[Y0:Y1, X0:X1] = 255
             rec["ink_outside_crop_px"] = int((outside < 128).sum())
+            rec["faint_outside_crop_px"] = int((outside < 200).sum())
             pl = lay.place({"bbox": (X0, Y0, X1, Y1), "paper_h": p["paper_h"], "class": p["class"],
                             "center_vertical": p["center_vertical"]}, plan, geo, recto)
             lay.add_image(page, pl["rect_in"], lay.encode(crop, ctx.cfg["print"].get("encoding", "jpeg"),
@@ -310,7 +372,7 @@ def cmd_build(ctx: Ctx, a):
         log.append(rec)
     out = ctx.work / ctx.cfg["print"].get("output_name", "interior-candidate.pdf")
     doc.set_metadata({"title": ctx.cfg["book"]["bibliographic_title"], "creator": "emfau_pipeline",
-                      "producer": f"PyMuPDF {fitz.VersionBind}", "subject": "PROVISIONAL interior candidate"})
+                      "producer": f"PyMuPDF {fitz.VersionBind}", "subject": f"Interior, revision {ctx.cfg['print'].get('revision', 'unversioned')}"})
     doc.save(out, garbage=4, deflate=True)
     dump_json(ctx.work / "build-log.json", {"plan": plan, "geometry": geo.__dict__, "pages": log})
     print(f"{out}: {len(pages)} Seiten, K={plan['K_in']:.3f} in, eff. DPI min "
@@ -332,7 +394,7 @@ def main():
     ap.add_argument("--config", required=True, type=Path)
     ap.add_argument("--jobs", type=int, default=4)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("inventory", "analyze", "contact", "match", "build"):
+    for name in ("inventory", "analyze", "contact", "match", "verify", "build"):
         sub.add_parser(name)
     r = sub.add_parser("restore")
     r.add_argument("--pages")

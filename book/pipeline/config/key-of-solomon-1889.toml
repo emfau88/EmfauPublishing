@@ -11,12 +11,17 @@ source = "Wellcome Collection b24884431 (work xhh2qvud), Public Domain Mark"
 [paths]
 root = "../../.."
 original_images = "inputs/wellcome-iiif-b24884431"
-previous_restored_pdf = "inputs/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
+previous_restored_pdf = "inputs/found/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
 sequence = "book/sequence.csv"
 work = "local-artifacts/book"
 
 [print]
 spec_revision = "2026-12-05.r1"
+revision = "2026-12-05.r2.2"
+text_bbox = "strict"          # Textseiten: Rahmen nur aus klarer Tinte (Krümel blähen sonst den Maßstab auf)
+plate_bbox = "trim_edge_lines"  # Tafeln: dünne Scankantenlinien am Rand nicht mit abbilden (Review S. 6, 72, 94, 121)
+full_bbox_canvases = [5, 6, 7, 9]  # Vorspann: Signatur und Bleistift-Signaturnummer sind schwach und dürfen nicht weggeschnitten werden (I-009)
+scale_percentile = 75.0       # Satzmaßstab nach 75. Perzentil; breitere Ausreißer werden einzeln eingepasst (fit_reduction)
 trim_w_in = 7.0
 trim_h_in = 10.0
 bleed_in = 0.125
@@ -29,7 +34,7 @@ crop_pad_mm = 2.0
 encoding = "jpeg"
 jpeg_quality = 92
 min_dpi = 300
-output_name = "interior-candidate.pdf"
+output_name = "interior-print-ready.pdf"
 page_count_constraints = { min = 24, max = 800, multiple_of = 2 }
 
 [restore.defaults]
@@ -41,3 +46,84 @@ despeckle = false
 # canvases = "160"
 # remove_stamps = true
 # reason = "Bibliotheksstempel ohne Überlappung mit Druck"
+
+[[restore.overrides]]
+canvases = "8,74,77,80,83,86,90,93,96,99,102,105,123,126,155"
+edge_shadow_flatten = true
+reason = "Tafeln: Restschatten an Bund/Scankante (externes Review S. 6, 72, 94, 121). Flachfeld nur im äußeren Randband, nur heller Grauschleier (Hintergrund 150-250), Striche bleiben proportional."
+
+# Papierkanten-Linien, die bis an den Scanrand reichen (Review S. 6, 78, 94, 100, 124). Streifen einzeln
+# gesichtet: enthalten nur Papierkante/Nachbarblatt, keinen Druck. Tafel XIII (C123) links bewusst NICHT
+# beschnitten: dort berührt das Messer (Fig. 61) die Scankante.
+[[restore.overrides]]
+canvases = "8"
+crop_inset_px = [0, 12, 19, 6]
+erase_boxes = [[0.988, 0.0, 1.0, 1.0], [0.0, 0.9935, 1.0, 1.0]]
+reason = "Tafel I: Kantenlinien oben, rechts, unten. Rest der rechten/unteren Linie per Kasten (nur vollständig enthaltene Komponenten; das g von consecrating ragt hinein und bleibt geschützt)"
+
+[[restore.overrides]]
+canvases = "80"
+crop_inset_px = [0, 0, 14, 0]
+erase_boxes = [[0.984, 0.0, 1.0, 1.0]]
+reason = "Kantenlinie rechts"
+
+[[restore.overrides]]
+canvases = "96"
+crop_inset_px = [0, 0, 21, 0]
+reason = "Schattenkeil am rechten Scanrand (nur bis 1 px vor dem Kreis von Fig. 39, Rest des Keils bleibt)"
+
+[[restore.overrides]]
+canvases = "102"
+crop_inset_px = [0, 0, 9, 0]
+reason = "Kantenlinie rechts"
+
+[[restore.overrides]]
+canvases = "126"
+crop_inset_px = [0, 0, 45, 0]
+erase_boxes = [[0.0, 0.9895, 1.0, 1.0]]
+reason = "Tafel XIV: Schattenstreifen rechts. Kantenlinie unten per Kasten (Fig. 81 ragt in den Kasten und bleibt geschützt)"
+
+[[restore.overrides]]
+canvases = "154"
+erase_boxes = [[0.08, 0.72, 0.62, 0.97]]
+reason = "Stempel 'Wellcome Library for the History and Understanding of Medicine' (20. Jh., nicht Teil der Ausgabe 1889). Nur vollständig im Kasten liegende Komponenten werden entfernt; die Zeile '(HERE ENDETH ...)' liegt oberhalb (y≈0.68)."
+
+# Neu gesetzte Seiten. Verlagsangabe: Betreiber Emfau Works (Tatsache), KEINE Verlagsmarke bis Freigabe durch Agent 01/Eigentümer.
+[frontmatter]
+title = "THE KEY OF SOLOMON\nTHE KING"
+subtitle = "(Clavicula Salomonis)"
+responsibility = "Now first translated and edited from ancient manuscripts\nin the British Museum by\nS. LIDDELL MACGREGOR MATHERS"
+edition_statement = "A facsimile of the first edition\nLondon: George Redway, 1889"
+imprint = "Emfau Works"
+note_heading = "ABOUT THIS EDITION"
+note_body = """This volume reproduces, page for page, the first edition of The Key of Solomon the King (Clavicula Salomonis), translated and edited by S. Liddell MacGregor Mathers and published by George Redway, London, in 1889.
+
+Source. The page images are taken from the copy held by the Wellcome Collection, London (catalogue record b24884431), made available by the Wellcome Collection under the Public Domain Mark. They were obtained at the full resolution of the Wellcome Collection's image service.
+
+What was done. Each page was digitally cleaned for black-and-white printing: the discolouration of the paper, foxing, show-through and the shadow near the binding were reduced, and the tonal range of the printed image was adjusted. Pages were straightened where necessary and set on a uniform page. The text, the Hebrew characters and the figures of the pentacles have not been retouched, redrawn, sharpened, enlarged or reconstructed. Imperfections of the 1889 printing and of the source copy are reproduced as they appear.
+
+Omissions. A library stamp added to the source copy after publication (page 114) and a library label and shelfmark on the reverse of the title page have been removed. The binding, the endpapers and the blank leaves at the end of the source copy are not reproduced. A handwritten signature of a former owner on the half-title and the title page has been retained. The limitation notice on page 4 (“Only 500 copies produced”) refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.
+
+Plates. The plates were printed on separate leaves, several of them on tinted paper, with blank reverses. The blank reverses are retained so that every plate keeps its original position in the book.
+
+The page numbers printed in the text are those of 1889. This page and the preceding title page are new.
+
+Published by Emfau Works, Germany."""
+
+[cover]
+# Referenz: Cover-Entwurf aus dem lokalen Stand (Eigentümer 05.12.: als Referenz verwenden).
+background = "#141210"
+ink = "#d4aa5f"               # Druckfarbe CMYK-Gold-Ton: druckt als Ocker, NICHT metallisch
+motif_canvas = 74             # Tafel II
+motif_box_px = [0, 1915, 1192, 3070]   # Fig. 12, unverändert, nur umgefärbt
+motif_width_in = 3.6
+front_edition_line = "A facsimile of the first edition, London 1889"
+spine_text = "THE KEY OF SOLOMON THE KING  ·  MATHERS"
+safe_in = 0.75                # print-spec: cover_safe_margin_hardcover_in
+spine_clearance_in = 0.125    # print-spec: spine_text_clearance_in
+assumed_wrap_in = 0.75        # nur für --proof-layout; im Druck kommen alle Maße aus dem Template
+back_text = """The Key of Solomon (Clavicula Salomonis) is one of the most influential grimoires of the Western esoteric tradition. In 1889 S. Liddell MacGregor Mathers published the first English translation, edited from manuscripts in the British Museum.
+
+This hardcover reproduces that first edition page by page in facsimile, from the copy held by the Wellcome Collection, London, including Mathers' introduction, notes and all fifteen plates of pentacles and characters.
+
+The scans were cleaned for black-and-white printing. No text, Hebrew lettering or pentacle has been retouched, redrawn or reconstructed."""

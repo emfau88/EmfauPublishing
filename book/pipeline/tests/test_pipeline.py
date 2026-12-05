@@ -150,3 +150,39 @@ def test_preflight_font_embedding(tmp_path, embed):
     res = preflight(_pdf_with_font(tmp_path, embed), {"trim_w_in": 7, "trim_h_in": 10, "bleed_in": 0.125})
     chk = [c for c in res["checks"] if c["check"].startswith("alle Schriften")][0]
     assert chk["result"] == ("PASS" if embed else "FAIL")
+
+
+def test_strict_bbox_ignores_edge_lines_and_specks_keeps_signature_mark():
+    import numpy as np
+    from emfau_pipeline.layout import strict_ink_bbox
+    img = np.full((3000, 2000), 255, np.uint8)
+    img[300:2600, 300:1700] = 255
+    for y in range(300, 2600, 60):          # Textzeilen
+        img[y:y + 25, 300:1700] = 0
+    img[100:2900, 10:15] = 0                 # Scankantenlinie nahe am Rand
+    img[1500:1504, 1850:1854] = 0            # isolierter Krümel seitlich
+    img[2680:2710, 1500:1520] = 0            # Bogensignatur unter dem Text
+    x0, y0, x1, y1 = strict_ink_bbox(img, None)
+    assert (x0, x1) == (300, 1700)
+    assert y1 == 2710
+
+
+def test_edge_shadow_flatten_keeps_lines_and_whitens_shadow():
+    import numpy as np
+    from emfau_pipeline.restore import flatten_edge_shadow
+    img = np.full((1000, 800), 255, np.uint8)
+    img[:, 760:800] = 190                      # Bundschatten am rechten Rand
+    img[200:800, 770:773] = 20                 # dunkle senkrechte Linie im Schatten (kurz genug fürs Median)
+    img[100:900, 790:792] = 120                # lange dunkle Kantenlinie: Hintergrund < 168 -> unverändert?
+    out, log = flatten_edge_shadow(img, 0.06, 150)
+    assert out[50, 765] >= 250                 # Schatten weg
+    assert out[500, 771] < 60                  # Strich bleibt dunkel
+
+
+def test_components_cut_by_detects_cut_print():
+    import numpy as np
+    from emfau_pipeline.layout import components_cut_by
+    img = np.full((500, 500), 255, np.uint8)
+    img[200:260, 380:440] = 0                  # Druck
+    assert components_cut_by(img, (0, 0, 400, 500))            # angeschnitten
+    assert not components_cut_by(img, (0, 0, 460, 500))        # vollständig drin
