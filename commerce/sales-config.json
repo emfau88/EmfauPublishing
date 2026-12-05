@@ -1,44 +1,131 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r1",
-  "status": "provisional",
-  "checked_at": "2026-12-05T15:30:00Z",
-  "product_facts_revision": null,
+  "revision": "2026-12-05.r3.2",
+  "status": "live",
+  "checked_at": "2026-12-05T22:20:00Z",
+  "product_facts_revision": "2026-12-05.r2.2-live",
   "channel": "lulu_bookstore",
-  "channel_note": "Lulu Bookstore, verlinkt von der eigenen Website. Global Distribution fuer Public Domain unzulaessig; Lulu Direct erst ab Volumen (siehe channel-decision.md).",
-  "price_amount": {"USD": 39.95, "EUR": 34.95, "GBP": 29.99},
-  "price_status": "recommendation_pending_owner_approval",
+  "channel_note": "LIVE seit 05.12.2026 im Lulu Bookstore (General Access), Projekt je456k7. Lulu Direct ausgewaehlt, aber kein Shop verbunden. Global Distribution aus (Public Domain unzulaessig).",
+  "price_amount": {
+    "USD": 39.95,
+    "EUR": 34.95,
+    "GBP": 29.99,
+    "AUD": 59.95,
+    "CAD": 54.95
+  },
+  "price_status": "live_owner_set",
   "currency": "USD",
-  "print_cost": {"USD": 17.37, "EUR": 13.74, "GBP": 13.69, "basis": "166 pages, 0700X1000.BW.STD.CW.060UC444.MXX, provisional page count"},
-  "creator_revenue": {"USD": 18.06, "EUR": 16.97, "GBP": 13.04, "basis": "0.8 * (list - print), before own taxes, before PayPal fees"},
-  "fee_basis": "Lulu Bookstore: Lulu share 20 % of (list price - print cost); no distribution fee. EU VAT handling (on top vs included) unverified.",
+  "print_cost": {
+    "USD": 19.06,
+    "EUR": 15.75,
+    "GBP": 15.83,
+    "AUD": 31.94,
+    "CAD": 27.55,
+    "basis": "Lulu-Projektseite 05.12.2026, 160 S., 0700X1000.BW.PRE.CW.060UC444.MXX (Premium B&W)"
+  },
+  "creator_revenue": {
+    "USD": 16.71,
+    "EUR": 15.36,
+    "GBP": 11.33,
+    "AUD": 22.41,
+    "CAD": 21.92,
+    "basis": "von Lulu angezeigt; entspricht 0.8 * (Listenpreis - Druck). Vor eigenen Steuern und PayPal-Gebuehren."
+  },
+  "fee_basis": "Lulu Bookstore: Lulu-Anteil 20 % von (Listenpreis - Druck). EU/UK: Lulu-Hilfe sagt \"all sales include VAT\" (USt im Listenpreis enthalten, Satz des Lieferlands). USA: Sales Tax wird je Zielort aufgeschlagen. OFFEN: ob Lulu die enthaltene USt vor der 80/20-Rechnung abzieht (dann EUR-Erloes DE ca. 13,53 statt 15,36). Mit erster Abrechnung pruefen.",
   "shipping_examples": [
-    {"country": "US", "method": "Mail", "amount": 5.69, "currency": "USD", "days": "12-15"},
-    {"country": "US", "method": "Priority Mail", "amount": 14.74, "currency": "USD", "days": "10-13"},
-    {"country": "DE", "method": "Mail", "amount": 6.19, "currency": "EUR", "days": "13-17"},
-    {"country": "DE", "method": "Priority Mail", "amount": 12.67, "currency": "EUR", "days": "10-14"},
-    {"country": "GB", "method": "Mail", "amount": 4.04, "currency": "GBP", "days": "7-9"},
-    {"country": "GB", "method": "Priority Mail", "amount": 5.04, "currency": "GBP", "days": "6-8"}
+    {
+      "country": "US",
+      "method": "Mail",
+      "amount": 5.69,
+      "currency": "USD",
+      "days": "12-15"
+    },
+    {
+      "country": "US",
+      "method": "Priority Mail",
+      "amount": 14.74,
+      "currency": "USD",
+      "days": "10-13"
+    },
+    {
+      "country": "DE",
+      "method": "Mail",
+      "amount": 6.19,
+      "currency": "EUR",
+      "days": "13-17"
+    },
+    {
+      "country": "DE",
+      "method": "Priority Mail",
+      "amount": 12.67,
+      "currency": "EUR",
+      "days": "10-14"
+    },
+    {
+      "country": "GB",
+      "method": "Mail",
+      "amount": 4.04,
+      "currency": "GBP",
+      "days": "7-9"
+    },
+    {
+      "country": "GB",
+      "method": "Priority Mail",
+      "amount": 5.04,
+      "currency": "GBP",
+      "days": "6-8"
+    },
+    {
+      "country": "AT",
+      "method": "Mail",
+      "amount": 8.09,
+      "currency": "EUR",
+      "days": "13-17"
+    },
+    {
+      "country": "FR",
+      "method": "Mail",
+      "amount": 8.77,
+      "currency": "EUR",
+      "days": "9-13"
+    }
   ],
-  "shipping_note": "Lulu-API 05.12.2026, 1 Exemplar, 166 Seiten, exkl. Steuern. Oeffentlich nur als 'Versand ab ...' und mit Hinweis 'set by Lulu at checkout' verwenden.",
-  "seller_role_status": "unverified: Lulu Press, Inc. collects payment and taxes; contractual seller of record not explicitly confirmed (Lulu terms not reviewed)",
+  "shipping_note": "Lulu-API dispatcherShippingMethods, 05.12.2026, 1 Ex., 160 S., Premium-Paket. Warenkorb zeigt \"Shipping & Taxes: Calculated at checkout\"; Checkout erst mit Adresse, daher nicht durchgefuehrt. Oeffentlich nur als \"Versand ab ..., berechnet von Lulu\" verwenden.",
+  "seller_role_status": "Lulu Press, Inc. kassiert und fuehrt USt/Sales Tax ab (Hilfe-Artikel Sales Tax and VAT). Formale Seller-of-record-Rolle nicht ausdruecklich bestaetigt.",
   "rights_status": "text public domain (1889, translator d. 1918 - audit to confirm); scan Wellcome Collection Public Domain Mark (verified 2026-12-05)",
-  "lulu_product_url": null,
+  "lulu_product_url": "https://www.lulu.com/shop/s-liddell-macgregor-mathers-and-s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html",
   "checkout_enabled": false,
-  "public_fields_allowlist": ["product_id", "price_amount", "channel", "lulu_product_url", "checkout_enabled"],
+  "public_fields_allowlist": [
+    "product_id",
+    "price_amount",
+    "channel",
+    "lulu_product_url",
+    "checkout_enabled"
+  ],
   "unresolved": [
-    "Finale Seitenzahl (Agent 03) -> Druckkosten/Erloes neu rechnen",
-    "Eigentuemerfreigabe Preis",
-    "EU-USt auf Listenpreis aufgeschlagen oder enthalten (Test-Warenkorb)",
-    "Standard vs Premium B&W nach Probedruck",
-    "Verlagsname/Imprint (Agent 01)",
-    "Lulu-Produkt-URL erst nach G4",
+    "Physische QC des bestellten Exemplars",
+    "USt-Abzug vor 80/20 (erste EU-Abrechnung pruefen)",
+    "Echter Checkout-Endpreis (Eigentuemer: Warenkorb bis vor Zahlung)",
+    "Lulu-URL nach Mathers-Korrektur (nur 'Translated by') neu verifizieren",
+    "Listing-Text: 'All fifteen plates' durch freigegebene Formulierung ersetzen",
     "Steuerliche Einordnung (Steuerberater)"
   ],
   "sources": [
     "https://www.lulu.com/pricing",
     "https://help.lulu.com/en/support/solutions/articles/64000262744-creator-revenue-guide",
     "https://help.lulu.com/en/support/solutions/articles/64000255321-sales-tax-and-vat",
-    "https://help.lulu.com/de/support/solutions/articles/64000255498"
-  ]
+    "https://help.lulu.com/de/support/solutions/articles/64000255498",
+    "https://lulu.com/terms-and-conditions"
+  ],
+  "buyer_total_cheapest": {
+    "DE": "41.14 EUR inkl. USt (34.95 + 6.19)",
+    "US": "45.64 USD zzgl. Sales Tax je Bundesstaat (39.95 + 5.69)",
+    "GB": "34.03 GBP (29.99 + 4.04; Buecher 0 % VAT)",
+    "status": "aus Listenpreis + API-Versand, nicht im echten Checkout bestaetigt"
+  },
+  "lulu_product_url_note": "Verifiziert 05.12.2026 (HTTP 200, Preis, 160 S., Public Domain). Slug enthaelt den Namen doppelt; nach Korrektur der Mitwirkenden kann sich die URL aendern -> neu pruefen. Stabiler Teil: product-je456k7.",
+  "physical_proof_status": "ordered: Eigentuemerexemplar ueber Lulu-Projektverwaltung zum Herstellungspreis bestellt (05.12.2026). QC ausstehend; keine bezahlte Werbung vor dokumentierter Abnahme.",
+  "imprint_status": "Emfau Editions bevorzugt (Eigentuemer 05.12.2026), vorbehaltlich Marken-/Kennzeichenpruefung; Unternehmen Emfau Works. Lulu-Verlagsangabe aktuell Emfau Works.",
+  "approved_marketing_plate_claim": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
+  "content_rating": "Explicit Content: No (Eigentuemerentscheidung 05.12.2026)"
 }

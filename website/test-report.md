@@ -1,13 +1,13 @@
 # Testbericht — Agent 01
 
-Datum: 05.12.2026 · Umgebung: Cloud-Container, Node 22.23.5, Playwright Chromium (vorinstalliert), axe-core 4.14.1.
+Datum: 05.12.2026 (r2 nachgeführt) · Umgebung: Cloud-Container, Node 22.23.5, Playwright Chromium (vorinstalliert), axe-core 4.14.1.
 
 ## Ausgeführte Befehle und Ergebnisse
 
 | Befehl | Ergebnis |
 |---|---|
 | `npm install` | 0 vulnerabilities |
-| `npm test` | **18/18 bestanden**, 0 übersprungen |
+| `npm test` | **20/20 bestanden** (r2), 0 übersprungen |
 | `EMFAU_COMMERCE_DIR=<Agent-02-Übergabe> npm run test:e2e` | **44 Seitenprüfungen (11 Routen × 360/390/768/1440 px), 0 Fehler**, 0 axe-Befunde jeder Schwere |
 | `npm run build` | 10 Seiten, 1,1 MB, Kauf gesperrt (Gründe im Log) |
 | `npm run build:preview` mit Agent-02-Daten | 11 Seiten, vorläufiger Preis 39,95 $ als „Provisional price, not confirmed“ |

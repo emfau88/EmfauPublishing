@@ -1,75 +1,91 @@
 # Projektstatus Emfau Publishing
 
-Stand: 05.12.2026, 16:40 Uhr (MEZ). Ziel: ein physisches, verkaufsfähiges Buch, "The Key of Solomon" (1889). Nichts anderes hat Vorrang.
+Stand: 05.12.2026, 23:30 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
 
 ## Kurzfassung
 
-- Website und Commerce sind für Phase 1 geliefert und warten auf echte Buchdaten.
-- Das Buch selbst existiert noch nicht. Es gibt eine getestete Pipeline, aber keine Druck-PDF, keine verifizierte Seitenzahl, keinen Vorher-Nachher-Nachweis. Das ist der einzige kritische Pfad.
-- Die alte Seite emfau88.github.io/keyofsolomon verkauft live über Whop ein Buch, das nicht lieferbar ist. Das ist das größte rechtliche und Reputationsrisiko im Projekt und kostet dich fünf Minuten.
+- **Das Buch ist live:** Lulu Bookstore, General Access, Projekt-ID `je456k7`, Premium B&W. Der Produktlink-Kandidat steht in `commerce/sales-config.json`. Nach der Korrektur des doppelten Mathers-Eintrags (nur „Translated by“) muss er neu verifiziert werden.
+- **Probeexemplar bestellt** (05.12.2026, Lulu-Projektverwaltung, zum Herstellungspreis). **Die physische Qualitätskontrolle steht aus.** Verkaufsstart davor ist eine bewusste Eigentümerentscheidung. Bis zur dokumentierten Abnahme gibt es keine bezahlte Werbung und keine Behauptung einer bestandenen QK.
+- **Verlagsmarke:** Emfau Editions ist bevorzugt, **vorbehaltlich** Namens- und Markenprüfung (DPMA, Unternehmenskennzeichen, EMFAU-Betrieb Rostock, international; Klassen 16, 35, 40, 41, später 9). Die Marke ist **nicht** als rechtlich sicher zu bezeichnen. Claim: „Preserving the past. Publishing for the present.“ Domains: emfaueditions.com (Haupt), emfau.com (optional). Keine Registrierung ohne Freigabe. Rechtlicher Träger bleibt Emfau Works, im gedruckten Buch steht Emfau Works. Rushlight ist verworfen.
+- **Tafel-Aussage im Marketing (verbindlich bis zur Plate-I-Prüfung):** „Historical plates, pentacles and illustrations reproduced from the original 1889 edition.“ Alle 15 Tafeln sind vorhanden. Offen ist nur ein Randbereich von Plate I.
+- **Revisionen:** Druckdateien Innenteil r2.2 (`bdaa496f…`) und Cover (`8aef4c36…`). Datenstand `product-facts.json` `2026-12-05.r2.2-live`, `print-spec.json` r4, `sales-config.json` r3.2 (verweist auf r2.2-live).
 
-## Stand je Agent
+## Bestätigte Produktdaten (Eigentümer, 05.12.2026)
 
-| Bereich | Status | Im Repo vorhanden | Fehlt noch |
-|---|---|---|---|
-| 01 Website & Marke | Runde 1 fertig, Kauf-CTA gesperrt | Statische Site in `website/`, 18 Unit-Tests grün (hier nachgeprüft), 44 E2E laut Test-Report, Markenkonzepte, Design-System, Rechtsentwürfe | Echte Buchassets, Produktseite verkaufsstärker (vor allem mobil), Markenrecherche Rushlight |
-| 02 Lulu & Commerce | Runde 1 fertig, wartet auf Dich | Druckspezifikation (7x10 Casewrap, 60# Creme, Std B&W), Kostenmodell, Preisvorschlag 39,95 USD / 34,95 EUR / 29,99 GBP, Kanalempfehlung Lulu Bookstore, Lulu-Setup-Anleitung, Steuer-Checkliste | Echte Seitenzahl (Kalkulation basiert vorläufig auf 166 S. = Anzahl IIIF-Scans, nicht Druckseiten), MwSt-Verhalten im Lulu-Checkout, Freigabe Preis/Kanal |
-| 03 Restaurierung & Buch | Arbeitet, kritischer Pfad | Pipeline in `book/pipeline/` (Inventar, Analyse, Seitenabgleich, Restaurierung, Satz, Preflight), portable Pfade, 9 Tests grün (hier nachgeprüft) | Vollauflösungs-Scans (Download über Deinen PC läuft), Seitenzuordnung, Vollständigkeitsnachweis, Restaurierungsprotokoll, Druck-PDF, Vorher-Nachher, Preflight-Bericht, Cover, Handoff |
+| Feld | Wert |
+|---|---|
+| Titel / Untertitel | The Key of Solomon the King / Clavicula Salomonis |
+| Edition | Restaurierte Faksimile-Ausgabe der Erstausgabe von 1889 (moderne Ausgabe nicht limitiert, nicht nummeriert) |
+| Übersetzer/Herausgeber | S. Liddell MacGregor Mathers |
+| Sprache, Umfang | Englisch, 160 Seiten |
+| Ausstattung | Executive 7 × 10 in, Hardcover Case Wrap, 60# Cream Uncoated, **Premium B&W**, Matte (Lulu-Paket `0700X1000.BW.PRE.CW.060UC444.MXX`) |
+| Rechte / ISBN | No Known Copyright (Public Domain) / keine |
+| Verlagsangabe in Buch und auf Cover | Emfau Works |
+| BISAC | Body, Mind & Spirit / Magick Studies · Occultism · Mysticism |
+| Audience / Explicit | General/Trade, Adult / No (Eigentümerentscheidung, Abgleich mit Lulu-Richtlinien offen) |
+| Vertrieb | Lulu Bookstore an, General Access an, Lulu Direct vorgemerkt (kein Shop verbunden), Global Distribution aus |
 
-## Technische Mängel Agent 03 (Stand Commit `a917d2f`)
+## Preise und Erlöse (von Lulu bestätigt, Premium B&W)
 
-1. **Absolute Cloud-Pfade: behoben.** Pfade sind jetzt relativ zur Projektwurzel, überschreibbar per `EMFAU_PROJECT_ROOT`.
-2. **Schriftprüfung: im Kern behoben.** Der Preflight extrahiert jetzt das Fontprogramm aus der PDF (leer oder `n/a` = nicht eingebettet), mit Tests. 9/9 Tests grün, hier nachgeprüft.
-   Ein Rest bleibt: `preflight.py` Zeile 38 speichert weiter `f[1]` (Dateiendung) als „Typ“. Die Sonderregel `ftype == "Type3"` greift deshalb nie, und Type3-Schriften würden fälschlich als fehlend gemeldet. Für ein Bild-Faksimile ist das praktisch irrelevant, die Korrektur auf `f[2]` ist aber eine Zeile.
+| Währung | Preis | Druck | Erlös (vor Steuern, Werbung, weiteren Gebühren) |
+|---|---:|---:|---:|
+| USD | 39,95 | 19,06 | 16,71 |
+| EUR | 34,95 | 15,75 | 15,36 |
+| GBP | 29,99 | 15,83 | 11,33 |
+| CAD | 54,95 | 27,55 | 21,92 |
+| AUD | 59,95 | 31,94 | 22,41 |
 
-## Blocker
+Hochgeladen: Innenteil `bdaa496f…b0d43c` und Cover `8aef4c36…1efb7c` (Paket `emfau/lulu-upload-r2.2/` in den Projektdateien). Lulu hat daraus `je456k7_DRAFT_print_interior.pdf` und `je456k7_DRAFT_print_cover.pdf` erzeugt und dabei Bilder auf 300 PPI reduziert. Seitenzahl und Geometrie bleiben erhalten (externe Prüfung).
 
-| Blocker | Wer löst | Blockiert |
-|---|---|---|
-| Vollauflösungs-Scans noch nicht vollständig lokal | Agent 03 über Deinen PC | Alles im Buch und damit alles danach |
-| Keine Druck-PDF, keine finale Seitenzahl | Agent 03 | Lulu-Kalkulation, Lulu-Projekt, Probeexemplar, Produktseite |
-| Altseite verkauft live ohne lieferbares Produkt | Du | Rechtlich (Vorkasse ohne Leistung), Reputation, Markenwechsel |
+## Abgleich mit `main` nach PR 11, 12 und Sync (05.12.2026)
 
-## Deine Entscheidungen
+Buchdaten, Commerce-Konfiguration und Website stimmen jetzt überein: Premium B&W, Paket `0700X1000.BW.PRE.CW.060UC444.MXX`, 160 Seiten, Status live, Preise und Erlöse laut Tabelle, Probeexemplar bestellt, QK offen.
 
-1. **Altseite stoppen** (dringend): Whop-Produkt pausieren und "Available now" entfernen bzw. GitHub Pages des Altrepos deaktivieren. Prüfen, ob es bereits Käufe gab, und diese erstatten.
-2. **Standard-Branch auf `main`**: zurückgestellt, siehe Git-Stand. `main` gilt trotzdem.
-3. **Preis und Kanal** freigeben (39,95 USD, Lulu Bookstore) oder ablehnen. Kann warten, bis die echte Seitenzahl da ist.
-4. **MwSt-Test im Lulu-Checkout** (inklusive oder exklusive) selbst durchklicken, wie mit Agent 02 vereinbart.
-5. **Probeexemplar** bestellen, sobald die Druck-PDF den Preflight besteht (kostenpflichtig, braucht Deine Freigabe).
-6. **Markenname** erst nach Markenrecherche final. Bis dahin bleibt "Rushlight Editions" Arbeitstitel. Keine Domainregistrierung ohne Dich.
+Bei der Integration aufgefallen und behoben: Mit PR 11 kannte die Website den neuen Status `published_lulu_bookstore` nicht. Seitenzahl, Format, Bindung, Papier und Druckart wären auf der Produktseite leer geblieben (1 Unit-Test rot). Jetzt gilt der Status als bestätigt, die Druckart wird als „Premium black and white“ angezeigt. Der Kauf bleibt gesperrt.
 
-## Nächste Schritte, priorisiert
+Noch offen auf der Website (Agent 01, PR 7 zur erneuten Freigabe): Überschrift „Checked in print“ durch „Our print quality process“ ersetzen, Innenteil-Vorschauen und Vorher-Nachher mit Quellenangaben einbinden, digitale Coverdarstellung kennzeichnen, Marke Emfau Editions und Claim einbauen, Lulu-Link erst nach Verifizierung.
 
-1. Agent 03: Type3-Rest im Font-Check (eine Zeile).
-2. Agent 03: Scans vollständig laden, Seitenzuordnung und Vollständigkeit gegen den Katalog belegen (viii + 114 S., xv Tafeln).
-3. Agent 03: Restaurierung laufen lassen, Druck-PDF 7x10 erzeugen, Preflight-Bericht, Vorher-Nachher-Bilder von mindestens 10 repräsentativen Seiten, Cover-PDF mit Rückenbreite für die echte Seitenzahl, Handoff mit Produktdaten.
-4. Agent 02: Kosten, Margen und Lulu-Konfiguration mit echter Seitenzahl aktualisieren, Lulu-Projekt-Einrichtung vorbereiten (nicht veröffentlichen), Probebestellung vorbereiten.
-5. Du: Probeexemplar freigeben und physisch prüfen. Std vs. Premium B&W entscheidet sich am Exemplar.
-6. Agent 01: erst danach Produktseite mit echten Seiten aus der Druck-PDF und echten Fotos des Probeexemplars überarbeiten. Bis dahin keine kosmetische Arbeit.
+## Risiken, die ich nicht kleinreden will
 
-Nicht tun: weitere Bücher, mehr Recherche, mehr Infrastruktur.
+1. **Verkauf vor Abnahme des Probeexemplars.** Das Exemplar ist bestellt. Bis es geprüft ist, betrifft jeder Druckfehler jede verkaufte Kopie. Keine Werbung bis zur Abnahme.
+2. **Inhaltskennzeichnung „Explicit: No“** bleibt vorerst (Eigentümerentscheidung). Das Restrisiko einer anderen Einstufung durch Lulu bei den Tieropfer-Passagen bleibt bestehen.
+3. **Keine Steuerformulare bei Lulu.** Ob Lulu deshalb Auszahlungen zurückhält oder Quellensteuer einbehält, ist ungeprüft. Agent 02 klärt das anhand der Lulu-Primärquellen, Du entscheidest mit Steuerberater.
+4. **Altseite** emfau88.github.io/keyofsolomon mit Whop-Checkout: zuletzt am Vormittag des 05.12. live gesehen. Zwei Verkaufsstellen mit unterschiedlichen Versprechen sind ein Rechts- und Vertrauensrisiko.
+5. **Verlagsname im Buch** ist „Emfau Works“, die Marke soll „Emfau Editions“ werden. Das ist vertretbar, weil Emfau Works der Träger ist. Auf der Website sollte „Emfau Editions, ein Imprint von Emfau Works“ stehen.
+6. **Repository ist öffentlich.** Du stellst es auf privat: GitHub → Repo → Settings → General → ganz unten „Danger Zone“ → „Change repository visibility“ → Private.
+
+## Zuständigkeiten (laut Eigentümer, 05.12.2026)
+
+| Bereich | Aufgaben |
+|---|---|
+| 02 Commerce | Erledigt: Live-Daten Premium, Preise, Reporting-Vorlage (`commerce/sales-reporting.md`). Offen: URL nach Mathers-Korrektur neu verifizieren, echter Checkout-Endpreis inkl. Versand und Steuern, USt-Abzug in der ersten Abrechnung, Steuerfragen, GPSR- und Händlerpflichten. |
+| 01 Website & Marke | Markenprüfung Emfau Editions (DPMA, Unternehmenskennzeichen, Rostock, international), PR 7 korrigieren (siehe oben), Cloudflare-Deployment und Domain-Anleitung, SEO, Social-Vorschauen, datenschutzgerechte Klickmessung zu Lulu, Impressum und Datenschutz. Bestehenden Auftritt weiterverwenden, keine Neugestaltung. |
+| 03 Buch | Abgeschlossen (PR 11: Produktionsnachweis `book/production-record.md`, Prüfliste physisches Exemplar). Nur bei Befunden am Probeexemplar wieder aktiv. |
+
+## Deine Entscheidungen und Schritte
+
+1. Mathers-Eintrag bei Lulu korrigieren (nur „Translated by“), danach verifiziert Agent 02 die URL neu.
+2. Probeexemplar nach Eintreffen mit `book/physical-proof-checklist.md` abnehmen.
+3. Repo auf privat stellen (Anleitung oben). Standard-Branch auf `main` umstellen (Settings → General → Default branch). Beides ist von hier aus gesperrt.
+4. Markenprüfung abwarten, dann Emfau Editions bestätigen und Domain registrieren (kostenpflichtig, nur mit Deiner Freigabe).
+5. PR 7 (Website) nach den Korrekturen freigeben, Website-Veröffentlichung auf Cloudflare freigeben.
+6. Altseite und Whop außer Betrieb nehmen, sobald geklärt ist, dass keine Bestellungen oder Kundenansprüche offen sind.
+7. Steuerformular bei Lulu mit Steuerberater klären.
+
+## Verbindliche Einschränkungen
+
+Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (kein Shopify, kein WooCommerce). Keine Domainregistrierung, keine Website-Veröffentlichung und keine Werbeausgaben ohne Freigabe. Keine Behauptung einer bestandenen physischen QK. Keine vollständigen Druck-PDFs öffentlich über die Website. Keine persönlichen Steuer-, Adress-, Zahlungs- oder Zugangsdaten im Repository. Änderungen kontrolliert per PR in `main`.
 
 ## Git-Stand
 
-Die drei Arbeitsbranches sind **voneinander unabhängige Historien** (je ein Root-Commit, kein gemeinsamer Vorfahr). Jeder Branch schreibt nur in sein eigenes Verzeichnis. Es gibt deshalb **keine Konflikte**, das Zusammenführen ist mit `--allow-unrelated-histories` trivial und hier geprüft.
+**`main` ist die verbindliche Entwicklungsgrundlage** (GitHub-Standard-Branch steht weiter auf `claude/project-thread-2ftqib`, Umstellung gescheitert und zurückgestellt).
 
-| Bereich | Branch | Commit | Sicherungs-Tag (nur im Bundle) |
-|---|---|---|---|
-| 03 Buch (`book/`) | `claude/project-thread-2ftqib` (derzeit Standard-Branch des Repos) | `a917d2f` (r1-Sicherung: `56ca980`) | `backup/2026-12-05/agent03-book` |
-| 02 Commerce (`commerce/`) | `agent-02/commerce` | `2f1617f` | `backup/2026-12-05/agent02-commerce` |
-| 01 Website (`website/`) | `claude/project-thread-8vj1ll` | `2d66606` (r1-Sicherung: `748a5c1`) | `backup/2026-12-05/agent01-website` |
-| Integration + dieser Status | `claude/project-thread-lfc3ys` | siehe Branch | – |
+| PR | Inhalt | Status |
+|---|---|---|
+| #1, #6, #9, #10 | Integration und Status | gemergt |
+| #4, #8, #11 | Buch r2.2, Cover, Produktionsabschluss und Live-Daten | gemergt (#11: `8c3d619`) |
+| #3, #5, #12 | Commerce r2, r3, r3.2/r4 live | gemergt (#12: `26cc144`) |
+| #2 | Website r2 | gemergt |
+| #7 | Website: Foto-Slots | offen, kommt nach Korrekturen erneut zur Freigabe |
 
-`main` ist angelegt (05.12.2026, mit Freigabe) und enthält alle drei Bereiche. Standard-Branch auf GitHub ist noch `claude/project-thread-2ftqib` (Umstellung gescheitert, zurückgestellt). Die leeren mobilen Vorschaubilder waren ein Screenshot-Timing-Problem und sind in `2d66606` behoben.
-
-**Sicherung:** Tags lassen sich aus dieser Umgebung nicht nach GitHub pushen (Zugriff verweigert). Gesichert ist deshalb doppelt: (a) der Integrationsbranch enthält alle drei Commits als Vorfahren, (b) ein Git-Bundle mit allen Branches und den Tags liegt in den Projektdateien unter `emfau/backup/emfaupublishing-2026-12-05.bundle`. Wer die Tags auf GitHub will: Bundle klonen und `git push origin --tags` von Deinem PC.
-
-### Integrationsstrategie
-
-1. Integrationsbranch `claude/project-thread-lfc3ys` = alle drei Branches per Merge-Commit zusammengeführt plus diese Datei. Keine Historie umgeschrieben, nichts gelöscht. Tests auf dem zusammengeführten Stand: Website 18/18, Buch 9/9 (inkl. `a917d2f`).
-2. Erledigt: `main` aus diesem Stand angelegt. **`main` ist die verbindliche Entwicklungsgrundlage, unabhängig von der GitHub-Standard-Branch-Einstellung.** Neue Branches zweigen explizit von `main` ab, Pull Requests zielen explizit auf `main`.
-   Standard-Branch-Umstellung ist zurückgestellt (05.12.2026). Fehlversuche: (a) aus der Cloud-Umgebung `gh api -X PATCH …` und `gh repo edit emfau88/EmfauPublishing --default-branch main` → `HTTP 403: Repository settings writes are not permitted through this proxy.`; (b) auf dem PC des Nutzers (gh als emfau88, Admin) blockiert die Auto-Modus-Sicherheitsprüfung von Claude Code den Befehl; (c) im Browser durch den Nutzer → GitHub meldet `Could not change the default branch` ohne Grund. Lesend geprüft: keine Rulesets, kein Branch-Schutz, keine PRs, kein Pages, Admin-Rechte vorhanden, GitHub Status normal. Keine weiteren Versuche.
-3. Danach arbeitet jeder Agent auf einem Branch, der von `main` abzweigt, bleibt in seinem Verzeichnis und liefert per Pull Request. Gemergt wird nur mit Deiner Freigabe.
-4. Neuere Commits auf den alten Agent-Branches werden einfach erneut in `main` gemergt. Alte Branches erst löschen, wenn ihr Stand nachweislich in `main` ist. Die Tags bleiben als Sicherung.
-5. Lokaler Ordner auf Deinem PC: laut README committet dort nur Du. Vor Deinem ersten eigenen Commit `main` frisch holen, damit keine zweite unabhängige Historie entsteht.
+Integrationstests (05.12.2026, `main` mit PR 11, PR 12 und Sync): Buch 12/12, Website 21/21 (vor dem Sync 20/21, siehe oben), E2E 44/44, JSON gültig, Kostenmodell reproduzierbar. Kein Branch gelöscht, kein Force-Push. Neue PRs der Agenten integriere ich nach grünen Tests.

@@ -1,8 +1,34 @@
 # HANDOFF — Agent 02 (Publishing Operations & Commerce)
 
-- **Datum / Revision:** 05.12.2026 · r1
-- **Status:** NEEDS OWNER APPROVAL (Druckspezifikation für Agent 03 verwendbar; Preis, Kanal, Steuerfragen und Repo-Sichtbarkeit brauchen Eigentümerentscheidungen)
+- **Datum / Revision:** 05.12.2026 · r4 (live)
+- **Status:** LIVE (Lulu Bookstore, Premium B&W). Offen: physischer Proof, Listing-Korrekturen, Steuerberater
 - **Arbeitsbereich:** `commerce/`, `local-artifacts/commerce/`
+
+## Update r4 — 05.12.2026, 22:30 UTC (LIVE)
+
+- **Buch live** im Lulu Bookstore, Projekt je456k7, **Premium B&W**, 39,95 USD / 34,95 EUR / 29,99 GBP / 59,95 AUD / 54,95 CAD. Der Verkaufsstart **ohne physischen Proof** ist eine Eigentümerentscheidung und keine bestandene QC.
+- `print-spec.json` r4: Paket PRE, live, Lulu-Kompression auf 300 PPI. `sales-config.json` r3: live, Produkt-URL, PRE-Kosten, von Lulu bestätigte Erlöse in allen fünf Währungen, Kundenpreise. `cost-model.csv` neu erzeugt; die PRE-Zeilen treffen Lulus Erlöswerte exakt.
+- Neu: `launch-live.md` (Linkprüfung, Listing-Mängel, Kundenpreise, Richtlinie, Steuerformulare, Impressum), `sales-reporting.md` und `sales-report-template.csv`.
+- Offen: physischer Proof, Erlösrisiko durch USt-Abzug (erste EU-Abrechnung prüfen), Listing-Korrekturen L1 und L2.
+
+---
+
+## Update r3 — 05.12.2026, 19:30 UTC
+
+- **Cover-Template 160 S. beschafft** ohne Login über Lulus öffentlichen Generator (dieselbe Abfrage wie der Kalkulator-Button): Gesamtgröße 16,375 × 11,75 in, je Deckel 7,25 × 10,5 in, **Rücken 0,625 in (15,87 mm)**, Umschlag 0,625 in, Sicherheitsrand 0,625 in ab Umschlagkante, Barcode-Feld optional 3,622 × 1,26 in. Template-PDF SHA-256 c2506d79…488aa0b79. Werte in `print-spec.json` r3.
+- Kompakte Eigentümer-Anleitung: `lulu-owner-steps.md` (ersetzt lulu-draft-and-proof-r2.md), inkl. Vergleich Standard/Premium und Probedruck-Empfehlung (beide Varianten, ca. 45 EUR).
+
+---
+
+## Update r2 — 05.12.2026, 16:30 UTC
+
+- Agent 03 hat den Innenteil geliefert: **160 Seiten**, Preflight PASS, SHA-256 bdaa496f…b0d43c (`book/product-facts.json` r2.2, PR #4; r2.1 Limitierungssatz S. 2, r2.2 Tafelränder bereinigt).
+- Neu gerechnet: Druck 17,14 USD / 13,59 EUR / 13,51 GBP (Std B&W). Erlös bei 39,95 USD / 34,95 EUR / 29,99 GBP: **18,25 USD / 17,09 EUR / 13,18 GBP**.
+- Aktualisiert: `print-spec.json` r2, `sales-config.json` r2, `cost-model.csv`, `tools/build_cost_model.py`, Kopfnotiz in `pricing-analysis.md`.
+- Neu: `lulu-owner-steps.md` mit der Anleitung für Entwurf, Upload, Validator, Template und Probedruck (vorbereitet, nichts ausgeführt).
+- **Wartet auf dich:** Lulu-Entwurf anlegen und Innenteil hochladen (dein Konto) → Validator-Befund und Cover-Template an Agent 03 → Cover → Freigabe für den Probedruck (ca. 44 EUR für Std + Premium, Priority).
+
+---
 
 ## Eingaben
 - `README_START.md`, `PUBLISHING_MASTERPLAN.md`, `agents/AGENT_02_LULU_AND_COMMERCE.md`, `agents/AGENT_03_RESTORATION_AND_PRINT.md` (gelesen, unverändert)

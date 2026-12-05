@@ -30,7 +30,7 @@ const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), res.out
 await new Promise((r) => setTimeout(r, 600));
 
 const VIEWPORTS = [360, 390, 768, 1440];
-const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts' };
+const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts', '/go/key-of-solomon-1889/': 'landing' };
 const results = [];
 let failures = 0;
 const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
@@ -55,7 +55,7 @@ try {
         return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help }));
       });
       const serious = axe.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      const badLinks = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => /lulu\.com|whop\.com/.test(h)));
+      const badLinks = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => /^https?:\/\/((www\.)?lulu\.com|([a-z0-9-]+\.)?whop\.com)\//.test(h)));
       const r = { width, route, status, overflow, consoleErrors: errors, external, axe };
       results.push(r);
       if (status !== 200) fail(`${width} ${route} status ${status}`);
@@ -84,7 +84,7 @@ try {
     if (!btn) fail(`${width} disabled purchase button missing`);
     else {
       const info = await btn.evaluate((b) => ({ disabled: b.disabled, aria: b.getAttribute('aria-disabled'), text: b.textContent.trim() }));
-      if (!info.disabled || info.aria !== 'true' || info.text !== 'Not yet available') fail(`${width} purchase button state wrong ${JSON.stringify(info)}`);
+      if (!info.disabled || info.aria !== 'true' || !['Not yet available', 'Order link coming soon'].includes(info.text)) fail(`${width} purchase button state wrong ${JSON.stringify(info)}`);
       let reached = false;
       for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement?.dataset?.purchaseState === 'disabled')) { reached = true; break; } }
       if (reached) fail(`${width} disabled purchase button is keyboard-focusable`);

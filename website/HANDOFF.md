@@ -1,8 +1,18 @@
 # HANDOFF — Agent 01 (Brand & Website)
 
-- **Datum / Revision:** 05.12.2026 · r1
+- **Datum / Revision:** 05.12.2026 · r2 (r1 unten unverändert dokumentiert)
 - **Status:** NEEDS OWNER DECISION (Website lokal fertig und getestet; Name, Domain, Rechtstexte, Altseite brauchen Eigentümerentscheidungen)
 - **Arbeitsbereich:** `website/`, `local-artifacts/website/` · Branch `claude/project-thread-8vj1ll`
+
+## r2 — Produktseite mit echten Buchdaten (05.12.2026, nach externem Audit)
+
+- `book/product-facts.json` r2 (Agent 03) eingebunden: 160 Seiten (als *provisional* markiert, da erst `interior_ready`), die vier `verifiable_interventions` als einzige öffentliche Restaurierungsaussagen. `edition_note` bleibt bewusst intern (Signatur-Entscheidung I-009 offen).
+- Produktseite umgebaut: aufgeschlagene Doppelseite aus dem echten Innenteil (digital, ausdrücklich „not a photograph“), Fakten-Chips, Kaufbox direkt darunter, neuer Abschnitt „See the difference“ mit Vorher/Nachher, Vorschau als seitlich scrollbare Leiste auf Mobil, Details (Spezifikationen, Originalausgabe, Kontext, Restaurierung, FAQ) als aufklappbare Abschnitte. Mobile Seitenlänge mit Buchbildern ca. 4.900 px statt 9.700 px.
+- **Freigabe-Gate für Buchbilder:** Bilder aus `preview_asset_paths` erscheinen nur im Preview-Build mit Hinweis „Internal preview“, im öffentlichen Build erst bei `preview_assets_approved_for_public: true`. Sie werden nicht ins Repo kopiert. Screenshots im Repo enthalten sie deshalb nicht; interne Screenshots liegen in den Projektdateien `emfau/website/screenshots-internal/`.
+- Für die öffentliche Nutzung der Vergleichsbilder fehlen englische Bildbeschriftungen (die Köpfe in den Bildern sind deutsch) → Agent 03 informiert.
+- Tests: 21/21 Unit/Build (neu: Bild-Gate, Seitenzahl-Status, Abgleich mit product-facts r2), E2E 44/44 grün.
+- Eigentümerentscheidung 05.12.: r2 ist verbindliche Produktionsgrundlage; Signatur und Limitierungsblatt bleiben. Website: Format, Bindung, Papier, Druck und Seitenzahl kommen jetzt direkt aus `book/product-facts.json` (nicht mehr aus eigenem Content). Limitierung überall ausdrücklich nur auf die Ausgabe von 1889 bezogen („This edition is not limited and not numbered“).
+- Sobald `book/product-facts.json` r2 in main liegt, nutzt der Build sie ohne Umgebungsvariablen.
 
 ## Eingaben
 
@@ -77,3 +87,60 @@ Mit Agent-02-Daten: vorher `commerce/` neben `website/` legen (oder `EMFAU_COMME
 2. Nach `product-facts.json`: Seitenzahl, Vorschau, Restaurierungsbelege einbauen; Build zeigt Revisionskonflikte an.
 3. Nach Probedruck: echte Fotos, OG-Bild 1200×630.
 4. Nach Launch-Freigabe: Domain/Hosting-Setup, `launchReady`, Kauf-CTA über `approvals.json`, Test bis zur Lulu-Seite ohne Kauf.
+
+## r3: Slots für Produktfotos (05.12.)
+- `content/photos/key-of-solomon-1889.json` enthält 7 leere Slots (hero, gallery, og). Vorgaben und Einbau stehen in `photo-brief.md`.
+- `lib/photos.mjs` prüft jeden Slot: Datei vorhanden, alt und caption gesetzt, Freigabe mit Freigebendem, Datum und gedruckter Revision. Die Bildgröße liest das Modul aus dem Dateikopf.
+- Freigegebene Fotos ersetzen das digitale Hauptbild auf der Produktseite, der Startseite und im Katalog. Dazu kommen der Abschnitt "The printed book", og:image und das image-Feld im JSON-LD. Nicht freigegebene Fotos erscheinen nur im Preview-Build, mit Hinweis.
+- Kaufsperre unverändert. 28 Unit-Tests (7 neue) und 44 E2E-Prüfungen sind grün.
+
+## r4: Markteinführung (05.12.2026 abends)
+**Marke:** Konzept `emfau` ("Emfau Editions") ist aktiv. Rushlight ist zurückgestellt. Der Name ist über `site.config.json → brand.*` austauschbar (auch `brand.sub`, also Editions oder Press). Prüfergebnisse stehen in `brand-decision.md`.
+
+**Buchdaten:** Die Website liest den Live-Status `published_lulu_bookstore` aus product-facts (r2.2-live).
+- Druck "Premium black and white", Papier, Bindung mit Finish und Seitenzahl gelten als "confirmed". Das heißt bestätigte Druckspezifikation, nicht bestandene physische Prüfung.
+- Steht das Buch bei Lulu, aber ohne freigegebenen Link, zeigt die Seite "Printed to order · ordering link to follow" und einen gesperrten Button "Order link coming soon".
+- Preise erscheinen in allen Währungen aus sales-config (USD, EUR, GBP, AUD, CAD). Öffentlich erst, wenn Agent 02 `status: verified` setzt.
+
+**Cover:** Die digitale Cover-Vorderseite (Agent 03, sha 8aef4c36) ist das Produktbild auf Produktseite, Startseite, Katalog und Landingpage, gekennzeichnet als "shown digitally, not a photograph". Das og:image (1200 × 630, ohne Markenname) wird mit `npm run cover-assets <cover-preview-front.png>` erzeugt. Echte Fotos ersetzen das Cover automatisch nach Freigabe (siehe photo-brief.md).
+
+**Kampagnen-Landingpage:** `/go/key-of-solomon-1889/`
+- Ein Produkt, eine Aktion, keine Hauptnavigation.
+- Immer noindex, nicht in der Sitemap.
+- Die Rechtslinks im Footer bleiben.
+
+**Kaufbutton freischalten** (wenn der Lulu-Link geprüft ist):
+1. Agent 02 setzt in `commerce/sales-config.json`:
+   - `status: verified`
+   - `checkout_enabled: true`
+   - `lulu_product_url` (https://www.lulu.com/…)
+   - `product_facts_revision` gleich der Revision in product-facts
+2. Du trägst in `website/release/approvals.json` ein:
+   - `purchase_link_approved: true`
+   - `approved_by`
+   - `approved_at`
+   - beide Revisionen
+3. Build: Das Log zeigt `purchase ENABLED`. JSON-LD bekommt dann `offers`.
+
+**Hosting, SEO, Tracking:**
+- `cloudflare-setup.md` und `wrangler.toml` sind vorbereitet, nichts ist deployt.
+- Impressumsdaten kommen aus `EMFAU_IMPRINT_JSON`, die Kontaktadresse aus `EMFAU_CONTACT_EMAIL`, beides Umgebungsvariablen und nie im Repo.
+- Tracking-Adapter für Umami und Cloudflare sind eingebaut, aber aus (siehe analytics-plan.md).
+- og:image:alt ist gesetzt. JSON-LD enthält image und numberOfPages.
+
+**Ehrlichkeit:**
+- Die Seite "Edition standards" versprach "kein Verkauf vor geprüftem Probedruck". Das ist durch den Verkaufsstart überholt und jetzt umformuliert zu "Checked in print": Wir prüfen gedruckte Exemplare und korrigieren Fehler öffentlich.
+- Ein Test verbietet Aussagen über eine bestandene physische Prüfung und PDFs im Build.
+
+**Tests:** 35 Unit-Tests und 48 E2E-Prüfungen (12 Routen × 4 Breiten) sind grün.
+
+## r5: Freigaben des Eigentümers umgesetzt (05.12.2026, spät)
+- Marke **Emfau Editions** mit dem Claim "Preserving the past. Publishing for the present." Die Markenprüfung ist noch nicht abgeschlossen (brand-decision.md).
+- Innenteil- und Vorher-Nachher-Bilder sind vom Eigentümer freigegeben (release/approvals.json, `preview_images_*`) und liegen unter `src/assets/edition/`. Erzeugt werden sie mit `scripts/make_compare_assets.py`. Jedes Bild hat eine Quellen- und Rechtsangabe (Wellcome Collection, b24884431, Public Domain Mark). Bilder der Ausgabe sind als digitale Darstellung gekennzeichnet. Bewusst kein Tafel-Vergleich, weil die Tafeln 19 % kleiner gedruckt sind und eine Gegenüberstellung bei der Größe täuschen würde.
+- Die Tafel-Formulierung kommt aus `product-facts.approved_marketing_plate_claim`, sonst gilt der Inhaltstext.
+- ISBN, Finish und Herstellung kommen aus product-facts und sind dort bestätigt.
+- "Checked in print" heißt jetzt "Our print quality process" und beschreibt nur den Prozess, keine bestandene Prüfung.
+- Neuer Abschnitt "Publisher and product safety" (GPSR) auf der Produktseite und auf der Terms-Seite. Die Adresse kommt aus den Umgebungsvariablen.
+- `launch-checklist.md` listet Blocker, Entscheidungen, die Abschaltung der Whop-Altseite und die rechtlichen Restpunkte.
+- main mit PR 11–13 ist eingemergt. Bei public-data.mjs gilt die Website-Version, sie ist eine Obermenge von PR 13.
+- Tests: 36 Unit-Tests und 48 E2E-Prüfungen sind grün.

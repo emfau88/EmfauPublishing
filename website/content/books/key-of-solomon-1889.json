@@ -6,15 +6,34 @@
   "availability": "in_preparation",
   "title": "The Key of Solomon the King",
   "subtitle": "Clavicula Salomonis",
-  "editionLine": "A facsimile of the 1889 first English edition",
-  "marketingTitle": "The Key of Solomon — The 1889 Archive Edition",
+  "editionLine": "A restored facsimile of the 1889 first English edition",
+  "marketingTitle": "The Key of Solomon the King: Restored Facsimile of the 1889 Edition",
   "marketingTitleStatus": "provisional",
   "creator": "S. Liddell MacGregor Mathers",
   "creatorRole": "Translator and editor",
-  "shortDescription": "The first English translation of the most influential Solomonic grimoire, as Mathers published it in London in 1889: his introduction, notes, figures and fifteen plates of pentacles, reproduced page by page.",
-  "keywords": ["Key of Solomon", "Clavicula Salomonis", "Mathers", "grimoire", "facsimile", "1889", "Western esotericism", "Golden Dawn"],
-  "cover": null,
-  "coverNote": "The cover design is in production and will be shown once it has been proofed in print.",
+  "shortDescription": "Mathers’ 1889 English translation of the most influential Solomonic grimoire, reproduced page by page from a documented first-edition copy: introduction, notes, figures and the plates of pentacles, cleaned but never redrawn.",
+  "keywords": [
+    "Key of Solomon",
+    "Clavicula Salomonis",
+    "MacGregor Mathers",
+    "grimoire",
+    "Solomonic magic",
+    "ceremonial magic",
+    "pentacles",
+    "1889 facsimile",
+    "hardcover facsimile",
+    "Western esotericism",
+    "Golden Dawn"
+  ],
+  "cover": {
+    "front": "cover/key-of-solomon-1889-front.webp",
+    "front540": "cover/key-of-solomon-1889-front-540.webp",
+    "width": 1088,
+    "height": 1576,
+    "og": "cover/key-of-solomon-1889-og.jpg",
+    "alt": "Front cover: black case wrap with a gold double frame, the title The Key of Solomon the King, a gold pentacle from the 1889 plates, Clavicula Salomonis, translated and edited by S. L. MacGregor Mathers, 1889 Facsimile Edition, Emfau Works."
+  },
+  "coverNote": "Front cover artwork, shown digitally. Not a photograph of a printed copy.",
   "heroImage": "preview/title-page.webp",
   "heroImageAlt": "Title page of the 1889 edition: The Key of Solomon the King (Clavicula Salomonis), translated and edited by S. Liddell MacGregor Mathers, London, George Redway, 1889.",
   "context": [
@@ -30,53 +49,116 @@
     "place": "London",
     "year": 1889,
     "extent": "viii, 114 pages and xv leaves of plates; 26 cm",
-    "printRun": "Limited edition of 500 numbered copies",
+    "printRun": "Limited edition of 500 numbered copies (1889 printing only)",
     "sourceCopy": "Digitised copy held by Wellcome Collection (b24884431)",
     "rights": "Public Domain Mark (Wellcome Collection)",
     "sources": [
-      {"label": "Wellcome Collection catalogue record", "url": "https://wellcomecollection.org/works/xhh2qvud", "checked": "2026-12-05"},
-      {"label": "Internet Archive copy of the same scan", "url": "https://archive.org/details/b24884431", "checked": "2026-12-05"}
+      {
+        "label": "Wellcome Collection catalogue record",
+        "url": "https://wellcomecollection.org/works/xhh2qvud",
+        "checked": "2026-12-05"
+      },
+      {
+        "label": "Internet Archive copy of the same scan",
+        "url": "https://archive.org/details/b24884431",
+        "checked": "2026-12-05"
+      }
     ]
   },
   "whatItIs": [
     "A page-by-page facsimile of the 1889 London edition, including Mathers’ introduction, notes, figures and plates.",
-    "Printed as a hardcover close to the original page size, so the pentacles and the Hebrew lettering stay legible at their intended scale.",
-    "Built from an identified, publicly documented source copy."
+    "Printed to order as a 7 × 10 in hardcover with a matte black-and-gold case wrap, in premium black and white on cream paper. The plates are reduced slightly so that they sit inside the printer’s safe area; nothing in them is redrawn.",
+    "Built from an identified, publicly documented source copy. Its historical features are kept as found: the original 1889 limitation notice and a former owner’s signature on the title page."
   ],
   "whatItIsNot": [
     "Not a new translation, and not a modernised or re-typeset text.",
     "Not an annotated study edition. It contains no new commentary.",
-    "Not one of the 500 original copies, and not a limited edition. It is printed on demand."
+    "Not a limited or numbered edition. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered."
   ],
   "restoration": {
-    "status": "in_progress",
-    "statusLabel": "Restoration audit in progress",
+    "status": "complete",
+    "statusLabel": "Restoration complete",
     "principles": [
       "Every page is compared against the source scan before any change is made.",
       "Scan artefacts (dust, shadows, library marks introduced by digitisation) may be reduced. Text, figures and plates are not redrawn, retouched into new shapes or replaced.",
       "Blank pages that belong to the original book are kept.",
       "No AI-generated or ‘enhanced’ imagery is used to invent detail that is not in the source.",
-      "Every intervention is logged, and the page-by-page record will be published here before release."
+      "Every intervention is logged page by page. The documented interventions are listed on this page."
     ],
     "verifiedClaims": [],
     "pendingNote": "Concrete restoration results (which pages, which interventions, which resolution) will be listed here only after the audit is complete and checked against a printed proof."
   },
   "specs": [
-    {"key": "format", "label": "Format", "value": "7 × 10 in (178 × 254 mm)", "status": "provisional"},
-    {"key": "binding", "label": "Binding", "value": "Hardcover, printed case wrap, matte", "status": "provisional"},
-    {"key": "paper", "label": "Paper", "value": "Cream, uncoated (60#)", "status": "provisional"},
-    {"key": "printing", "label": "Printing", "value": "Black and white", "status": "provisional"},
-    {"key": "pages", "label": "Pages", "value": null, "status": "pending"},
-    {"key": "isbn", "label": "ISBN", "value": "None (sold directly through the Lulu bookstore)", "status": "provisional"},
-    {"key": "language", "label": "Language", "value": "English (1889 text)", "status": "confirmed"},
-    {"key": "production", "label": "Production", "value": "Printed and bound on demand by Lulu", "status": "provisional"}
+    {
+      "key": "format",
+      "label": "Format",
+      "value": "7 × 10 in (178 × 254 mm)",
+      "status": "provisional"
+    },
+    {
+      "key": "binding",
+      "label": "Binding",
+      "value": "Hardcover, printed case wrap, matte",
+      "status": "provisional"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "value": "Cream, uncoated (60#)",
+      "status": "provisional"
+    },
+    {
+      "key": "printing",
+      "label": "Printing",
+      "value": "Black and white",
+      "status": "provisional"
+    },
+    {
+      "key": "pages",
+      "label": "Pages",
+      "value": null,
+      "status": "pending"
+    },
+    {
+      "key": "isbn",
+      "label": "ISBN",
+      "value": "None (sold through the Lulu Bookstore)",
+      "status": "provisional"
+    },
+    {
+      "key": "language",
+      "label": "Language",
+      "value": "English (1889 text)",
+      "status": "confirmed"
+    },
+    {
+      "key": "production",
+      "label": "Production",
+      "value": "Printed and bound on demand by Lulu",
+      "status": "provisional"
+    }
   ],
   "preview": [
-    {"src": "preview/title-page.webp", "alt": "Title page of the 1889 Redway edition.", "caption": "Title page", "kind": "source_scan"},
-    {"src": "preview/preface.webp", "alt": "First page of Mathers’ preface, set in the original 1889 typography.", "caption": "Preface, first page", "kind": "source_scan"},
-    {"src": "preview/plate-ii.webp", "alt": "Plate II, showing magical characters and two circular pentacles with Hebrew lettering.", "caption": "Plate II, pentacles", "kind": "source_scan"}
+    {
+      "src": "preview/title-page.webp",
+      "alt": "Title page of the 1889 Redway edition.",
+      "caption": "Title page",
+      "kind": "source_scan"
+    },
+    {
+      "src": "preview/preface.webp",
+      "alt": "First page of Mathers’ preface, set in the original 1889 typography.",
+      "caption": "Preface, first page",
+      "kind": "source_scan"
+    },
+    {
+      "src": "preview/plate-ii.webp",
+      "alt": "Plate II, showing magical characters and two circular pentacles with Hebrew lettering.",
+      "caption": "Plate II, pentacles",
+      "kind": "source_scan"
+    }
   ],
-  "previewNote": "These images are taken from the 1889 source scan (Wellcome Collection, Public Domain Mark). Pages from the finished edition will replace them once the restoration has been proofed in print.",
+  "previewNote": "These images are taken from the 1889 source scan (Wellcome Collection, Public Domain Mark).",
   "pricing": {
     "currency": "USD",
     "amount": null,
@@ -87,10 +169,93 @@
     "url": null
   },
   "faq": [
-    {"q": "The scan is free online. Why would I buy this?", "a": "If you only want to read the text, the free scan or an inexpensive paperback will do, and we say so plainly. This edition is for readers who want the 1889 book as a physical object: near the original page size, with plates that are legible in print, from a documented source, with every change to the pages on record."},
-    {"q": "Is this an original 1889 copy?", "a": "No. It is a modern facsimile printed on demand. The 1889 edition was limited to 500 numbered copies; this is not one of them and is not a limited edition."},
-    {"q": "Is the text modernised or annotated?", "a": "No. It is Mathers’ 1889 text and plates as printed. There is no new commentary."},
-    {"q": "Who prints and ships it?", "a": "Each copy is printed and bound to order by Lulu. Checkout, payment, printing and delivery are handled by Lulu. See ‘Ordering & shipping’ for details."},
-    {"q": "When will it be available?", "a": "After the restoration audit, a printed proof and final approval. We will not take orders before then, and we will not announce a date we cannot keep."}
-  ]
+    {
+      "q": "The scan is free online. Why would I buy this?",
+      "a": "If you only want to read the text, the free scan or an inexpensive paperback will do, and we say so plainly. This edition is for readers who want the 1889 book as a physical hardcover: clean, legible pages and plates, from a documented source, with every change to the pages on record."
+    },
+    {
+      "q": "What exactly was restored?",
+      "a": "The scan, not the book. Stains, foxing, show-through, gutter shadow and library marks added after 1889 were reduced or removed. The words, the Hebrew and the pentacles were not retouched, redrawn or reconstructed, and no AI imagery was used. The documented interventions are listed on this page."
+    },
+    {
+      "q": "Is this an original 1889 copy?",
+      "a": "No. It is a modern facsimile printed on demand. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered."
+    },
+    {
+      "q": "Is the text modernised or annotated?",
+      "a": "No. It is Mathers’ 1889 text and plates as printed. There is no new commentary."
+    },
+    {
+      "q": "Who prints and ships it?",
+      "a": "Each copy is printed and bound to order by Lulu. Checkout, payment, printing and delivery are handled by Lulu. See ‘Ordering & shipping’ for details."
+    },
+    {
+      "q": "How do I order?",
+      "a": "Each copy is printed to order and sold through the Lulu Bookstore. The order button on this page takes you to the edition’s Lulu page, where price, shipping and any tax are shown before you pay."
+    }
+  ],
+  "keyFacts": [
+    "Hardcover",
+    "7 × 10 in",
+    "{pages}",
+    "1889 plates & pentacles",
+    "{printing}"
+  ],
+  "limitationStatement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.",
+  "editionImages": [
+    {
+      "file": "compare-page-114.webp",
+      "kind": "compare",
+      "caption": "Page 114. Left: the library scan as digitised, with yellowed paper and a 20th-century library stamp. Right: this edition, stamp removed and paper cleaned; the printed text is untouched.",
+      "alt": "Page 114 side by side: yellowed library scan with a Wellcome Library stamp on the left, the clean restored page without the stamp on the right."
+    },
+    {
+      "file": "compare-title-page.webp",
+      "kind": "compare",
+      "caption": "Title page. Left: the library’s greyscale digitisation. Right: this edition, background cleaned; the former owner’s signature is kept.",
+      "alt": "Title page side by side: grey library digitisation on the left, the clean restored title page with the former owner’s signature on the right."
+    },
+    {
+      "file": "title-page.webp",
+      "kind": "page",
+      "caption": "Title page, with the former owner’s signature",
+      "alt": "Title page of the restored edition: The Key of Solomon the King (Clavicula Salomonis), London, George Redway, 1889, with a handwritten signature at the top right."
+    },
+    {
+      "file": "introduction-p3.webp",
+      "kind": "page",
+      "caption": "A typical text page: Introduction, p. 3",
+      "alt": "Page 3 of Mathers’ introduction in the restored edition, black text on clean paper."
+    },
+    {
+      "file": "plate-02.webp",
+      "kind": "plate",
+      "caption": "Plate II: characters and pentacles",
+      "alt": "Plate II from the restored edition: magical characters and three circular pentacles with Hebrew lettering."
+    },
+    {
+      "file": "plate-09.webp",
+      "kind": "plate",
+      "caption": "Plate IX: pentacles",
+      "alt": "Plate IX from the restored edition: four circular pentacles with Hebrew inscriptions."
+    },
+    {
+      "file": "plate-15-mystical-alphabets.webp",
+      "kind": "plate",
+      "caption": "Plate XV: the mystical alphabets",
+      "alt": "Plate XV from the restored edition: a table of mystical alphabets set against Hebrew letters."
+    }
+  ],
+  "editionImagesCredit": "Source of the original pages: Wellcome Collection, London (b24884431), Public Domain Mark. Images of this edition: digital renderings of the print files, not photographs of a printed copy.",
+  "claimPlates": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
+  "productSafety": {
+    "printer": "Lulu Press, Inc., Durham, North Carolina, USA (print on demand)",
+    "euRepresentative": "Easy Access System Europe, Tallinn, Estonia (gpsr.requests@easproject.com), named by Lulu as its EU representative for products printed by Lulu",
+    "source": {
+      "label": "Lulu help: General Product Safety Regulation (GPSR)",
+      "url": "https://help.lulu.com/en/support/solutions/articles/64000307882-general-product-safety-regulation-gpsr-",
+      "checked": "2026-12-05"
+    },
+    "notes": "A printed hardcover book. No known safety hazards; not intended for young children. Each copy carries the printer’s packing slip with manufacturer details."
+  }
 }

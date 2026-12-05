@@ -3,12 +3,20 @@ import { esc } from './layout.mjs';
 // Internal comparison page. Rendered only in the preview build.
 const CONCEPTS = [
   {
-    key: 'rushlight', name: 'Rushlight Editions', rank: 1, idea: 'Reading room',
+    key: 'emfau', name: 'Emfau Editions', rank: 1, idea: 'House name',
+    meaning: 'Named after the operating company, Emfau Works, which already appears on the printed cover. "Editions" signals facsimiles and collector copies rather than a self-publishing service.',
+    palette: [['Paper', '#f4efe6'], ['Ink', '#1c1a17'], ['Rubric', '#8e2a1e'], ['Gold (decorative)', '#a8844c']],
+    type: 'EB Garamond + IBM Plex Mono', mood: 'Same reading-room system; signet repeats the double rule of the black-and-gold cover.',
+    pro: 'Invented word, so a strong mark. No EU trade mark EMFAU found (EUIPO eSearch, 05.12.2026). emfaueditions.com, emfaupress.com, emfaupublishing.com and emfau.com unregistered (Verisign RDAP, 05.12.2026). Matches the publisher line already printed on the book.',
+    con: 'Carries no meaning for English-speaking buyers and has no obvious pronunciation. emfau.de is registered (since at least 2021, owner not visible). A screen-printing business called EMFAU is listed in Rostock. USPTO and DPMA not yet checked.',
+  },
+  {
+    key: 'rushlight', name: 'Rushlight Editions', rank: 4, idea: 'Reading room',
     meaning: 'A rushlight was the cheapest, humblest light of the pre-electric household: a peeled rush dipped in fat. The name suggests reading old books by a small, steady light, without pomp.',
     palette: [['Paper', '#f4efe6'], ['Ink', '#1c1a17'], ['Rubric', '#8e2a1e'], ['Night', '#191714']],
     type: 'EB Garamond + IBM Plex Mono', mood: 'Warm paper, iron-gall ink, a single red accent taken from manuscript rubrication. Metadata set like a library catalogue card.',
     pro: 'Distinctive and arbitrary for books, so a strong mark. No publisher of that name found. rushlighteditions.com unregistered (05.12.2026). Neutral across esoteric, religious, philosophical and scientific titles.',
-    con: 'Unfamiliar word for many non-native speakers. “Rush” can read as hurry. rushlightpress.com was registered on 24.11.2026 by an unknown party.',
+    con: 'Shelved 05.12.2026: an active Amazon imprint "Rushlight Press" publishes books (same class). Unfamiliar word for many non-native speakers. rushlightpress.com registered 24.11.2026 by an unknown party.',
   },
   {
     key: 'reliquary', name: 'Reliquary Editions', rank: 2, idea: 'Vault',

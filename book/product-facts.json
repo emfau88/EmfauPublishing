@@ -1,8 +1,8 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r2.2",
-  "status": "interior_ready",
-  "status_note": "Technischer Innenteil-Kandidat, lokaler Preflight PASS. KEINE Verkaufs- oder Produktionsfreigabe: Cover fehlt (Lulu-Template), Lulu-Validator und physischer Probedruck ausstehend, Eigentümerentscheidung I-010 offen, Tafelvollständigkeit I-008 offen.",
+  "revision": "2026-12-05.r2.2-live",
+  "status": "published_lulu_bookstore",
+  "status_note": "Eigentümer hat am 05.12.2026 im Lulu Bookstore mit General Access veröffentlicht (Lulu-Projekt je456k7), BEWUSST vor dem physischen Probedruck. Das ist eine Eigentümerentscheidung, keine bestandene physische Qualitätskontrolle. Digitale Prüfung der Lulu-Dateien erfolgt; physische Prüfung offen (physical-proof-checklist.md).",
   "bibliographic_title": "The Key of Solomon the King (Clavicula Salomonis). Now first translated and edited from ancient MSS. in the British Museum by S. Liddell MacGregor Mathers. London: George Redway, 1889.",
   "marketing_title": null,
   "original_year": 1889,
@@ -22,8 +22,8 @@
   ],
   "bleed_in": 0.125,
   "binding": "hardcover_casewrap",
-  "paper": "60# cream",
-  "ink": "black_and_white (standard vs premium: Eigentümerentscheidung)",
+  "paper": "60# cream, uncoated",
+  "ink": "premium_black_and_white",
   "edition_note": "Facsimile of the first edition, London: George Redway, 1889, from the Wellcome Collection copy (b24884431). Digitally cleaned for black-and-white print; text, Hebrew and pentacles not retouched or reconstructed. Library stamp (p. 114) and label (title verso) removed; former owner's signature retained. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889; this facsimile edition is not limited or numbered. Two new leaves at front.",
   "interior_sha256": "bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c",
   "interior_bytes": 105798436,
@@ -31,7 +31,7 @@
     "min": 338,
     "max": 465
   },
-  "cover_sha256": "b91367422fcc12037e9633ee094699402bfdcd0f5531dfd20330a1570c4877c5",
+  "cover_sha256": "8aef4c36e3874ed1ba7dbaec1e97cf545780815cd3e4d2ba3af88c1dbe1efb7c",
   "preview_asset_paths": [
     "local-artifacts/book/preview/title-page.webp",
     "local-artifacts/book/preview/introduction-p3.webp",
@@ -48,24 +48,22 @@
     "Paper discolouration, foxing, show-through and gutter shadow reduced on all pages; no text retouched",
     "Native scan resolution kept (no upscaling); 3 pages straightened by 0.25-0.7 degrees"
   ],
-  "print_spec_revision": "2026-12-05.r1",
+  "print_spec_revision": "2026-12-05.r4",
   "unresolved": [
-    "Cover: Lulu-Template für 160 Seiten fehlt (I-013)",
-    "Tafeln I, X, XIV, XV berühren Scankante: Vollständigkeit gegen zweites Exemplar prüfen (I-008)",
-    "Tafeln auf 78-83 % des Textmaßstabs (absolut gleich groß wie in r1) akzeptabel? (I-010)",
-    "Lulu-Upload-Validator nicht ausgeführt",
-    "Physischer Probedruck (Graustufen auf Creme, Bund, Lesbarkeit Fußnoten)",
-    "Verlagsmarke: Impressum nennt vorläufig 'Emfau Works'"
+    "Physischer Probedruck: bestellt 05.12.2026 (Lulu-Projektverwaltung), Prüfung ausstehend (physical-proof-checklist.md)",
+    "Plate I linker Kreis nicht gegen zweites Exemplar geprüft (I-008, gering)",
+    "Physischer Probedruck: bestellt 05.12.2026 (Lulu-Projektverwaltung), Prüfung ausstehend (physical-proof-checklist.md)",
+    "Lulu-Produktlink: Kandidat in commerce/sales-config.json; nach Mathers-Korrektur (nur Translated by) neu verifizieren (Agent 02)"
   ],
   "preview_sha256": "92598dff546594d57666f911a027145ba22a4f10dc8be809255881515d5b5c2a",
   "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild. r2.1 (Eigentümerentscheidung 05.12.): Signatur und Limitierungsblatt bleiben; Editionshinweis S. 2 stellt klar, dass die Limitierung nur die Ausgabe von 1889 betrifft. Innenteil sonst bildidentisch zu r2. r2.2 (externes Review 05.12.): Restschatten und Papierkanten-Linien auf den Tafeln reduziert (nur Randband, Schnittschutz), Nachweisbericht print-verification-report.md. Text, Seitenfolge, Seitenzahl unverändert.",
   "limitation_statement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.",
   "single_source_of_truth": "Diese Datei ist die einzige verbindliche Quelle für Seitenzahl, Hash, Editionstext und belegbare Aussagen (Buch, Commerce, Website).",
   "print_verification_report": "book/print-verification-report.md",
-  "restoration_approval": "Eigentümer 05.12.2026: Restaurierungsqualität r2.2 vorläufig freigegeben (nach externer Stichprobe). Endgültige Druckfreigabe erst nach Lulu-Validator und physischem Probedruck.",
+  "restoration_approval": "Eigentümer 05.12.2026: r2.2 als Druckbasis freigegeben, Cover gestalterisch freigegeben, digitale Probedruckfreigabe bei Lulu erteilt. Physische Freigabe offen.",
   "cover": {
     "file": "cover-print-ready.pdf",
-    "bytes": 1197105,
+    "bytes": 12564422,
     "document_size_in": [
       16.375,
       11.75
@@ -77,9 +75,39 @@
       10.5
     ],
     "template_source": "api.lulu.com/cover/api/v1/template/?binding_type=CW&mode=full&interior_height=10&interior_width=7&num_pages=160&pages_per_inch=444&target=print&theme=lulu2",
-    "template_checked": "2026-12-05, Maße aus dem Inhaltsstrom des Template-PDFs gelesen (Template-PDF wird bei jedem Abruf neu erzeugt, SHA ändert sich)",
-    "motif": "Plate II Fig. 12 aus dem restaurierten Scan, nur umgefärbt, 331 dpi",
+    "motif": "Plate IX Fig. 40 aus Innenteil-PDF S. 94 (eingebettetes Bild, Ausschnitt 0,1957–1132,3111), nur umgefärbt, nativ 336 ppi, in 300-ppi-Hintergrund eingerechnet",
     "ink_note": "Goldton druckt als Ocker (CMYK), nicht metallisch",
-    "status": "Entwurf druckfertig nach Template; Abgleich mit dem Projekt-Template nach Upload und Probedruck ausstehend"
-  }
+    "status": "Final für den Probedruck; nach Upload Lulu-Validator und Projekt-Template abgleichen",
+    "design": "Cover-Kit r1 des Eigentümers (Titelhierarchie, Textur, Vektorornamente, gegliederte Rückseite), integriert in tools/cover.py",
+    "back_copy_claims": "nur belegte Aussagen: Seite-für-Seite-Faksimile des Wellcome-Exemplars, 15 Tafeln, gereinigt ohne Neuzeichnen; Limitierung = limitation_statement. 'A classic of Western esotericism' und 'landmark' sind Werbeaussagen (Einschätzung, keine Tatsachenbehauptung).",
+    "barcode": "keins (keine ISBN); Lulu-Barcodefeld würde Quellen-/Verlagszeile überdecken, falls später eine ISBN kommt -> Rückseite anpassen",
+    "template_checked": "2026-12-05, Maße aus dem Inhaltsstrom des Template-PDFs (SHA wechselt pro Abruf)"
+  },
+  "cover_finish": "matte",
+  "format_name": "Executive 7 x 10 in",
+  "isbn": null,
+  "imprint": "Emfau Works",
+  "language": "English",
+  "copyright_lulu": "No Known Copyright (Public Domain)",
+  "lulu": {
+    "project_id": "je456k7",
+    "pod_package_expected": "0700X1000.BW.PRE.CW.060UC444.MXX (laut commerce/print-spec.json; im Lulu-Konto nicht abgelesen)",
+    "distribution": {
+      "lulu_bookstore": true,
+      "general_access": true,
+      "lulu_direct": "vorgemerkt, kein Shop verbunden",
+      "global_distribution": false
+    },
+    "public_product_url": null,
+    "public_product_url_note": "Kandidat und Verifikationsstand in commerce/sales-config.json (lulu_product_url); URL kann sich nach Korrektur der Mitwirkenden ändern, stabiler Teil product-je456k7.",
+    "lulu_generated_files": [
+      "je456k7_DRAFT_print_interior.pdf",
+      "je456k7_DRAFT_print_cover.pdf"
+    ],
+    "lulu_processing_note": "Lulu hat den Innenteil komprimiert und Bilder auf 300 ppi heruntergerechnet (Eigentümerangabe). Unsere Vorlage hatte effektiv höhere Auflösung; gedruckt wird die Lulu-Fassung. Seitenzahl und Geometrie laut Prüfung unverändert. SHA der Lulu-Dateien nicht erfasst (liegen nicht im Projektordner)."
+  },
+  "production_status": "pausiert ab 05.12.2026 (Eigentümer): keine weiteren Restaurierungs- oder Coveroptimierungen",
+  "final_archive": "/mnt/project-files/emfau/book/final-2026-12-05/ (SHA256SUMS.txt)",
+  "imprint_planned": "Emfau Editions (bevorzugt, vorbehaltlich Namens- und Markenprüfung; rechtlicher Träger Emfau Works; im gedruckten Buch steht Emfau Works)",
+  "approved_marketing_plate_claim": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition."
 }
