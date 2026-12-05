@@ -34,7 +34,7 @@ Quellenangabe: „Source: Wellcome Collection. Public Domain Mark.“
 
 ## Kurzbeschreibung (≤ 350 Zeichen)
 
-A facsimile hardcover of the 1889 first edition of The Key of Solomon the King, translated and edited by S. L. MacGregor Mathers from manuscripts in the British Museum. Reproduced near original size (7 × 10 in) on cream paper, with its plates of pentacles and sigils.
+A facsimile hardcover of the 1889 first edition of The Key of Solomon the King, translated and edited by S. L. MacGregor Mathers from manuscripts in the British Museum. Printed as a 7 × 10 in hardcover on cream paper, with its plates of pentacles and sigils.
 
 ## Langbeschreibung
 
