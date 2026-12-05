@@ -64,11 +64,12 @@ test('fixture: a second book renders with the same template, never in the public
 
 test('brand name comes from config only (swap test)', () => {
   const cfg = JSON.parse(readFileSync(new URL('../../site.config.json', import.meta.url)));
+  const oldName = cfg.brand.name;
   cfg.brand = { ...cfg.brand, name: 'Swapped Name Press', shortName: 'Swapped' };
   const r = build({ out: mkdtempSync(join(tmpdir(), 'swap-')), env: emptyEnv, configOverride: cfg });
   const html = walk(r.outDir).filter((f) => f.endsWith('.html')).map((f) => readFileSync(f, 'utf8')).join('\n');
   assert.ok(html.includes('Swapped Name Press'));
-  assert.ok(!html.includes('Rushlight'), 'old name must not remain anywhere');
+  assert.ok(!html.includes(oldName), 'old name must not remain anywhere');
 });
 
 test('released state: a verified, approved, consistent hand-off enables the Lulu link (fixture, not live)', () => {

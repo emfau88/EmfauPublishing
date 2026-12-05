@@ -79,3 +79,26 @@ Name, Kurzname, Tagline und Konzept stehen nur in `website/site.config.json` (`b
 2. Vor jeder Registrierung: verbindliche Markenrecherche DPMA/EUIPO (TMview war instabil) und ggf. USPTO, weil der Absatzmarkt international ist.
 3. Domain kaufen (Empfehlung: Cloudflare Registrar zum Selbstkostenpreis, ca. 11,17 $/Jahr netto) — **nicht durch Agent 01**.
 4. Social-Handles prüfen und sichern (nicht geprüft, Plattformen verlangen Login).
+
+## Update 05.12.2026 abends: Rushlight zurückgestellt, Prüfung der Emfau-Varianten
+
+**Rushlight Editions:** zurückgestellt. Bei Amazon erscheint "Rushlight Press" als aktiver Autor beziehungsweise Imprint mit Büchern ([Amazon-Store](https://www.amazon.com/stores/Rushlight-Press/author/B0H8YZHSYH)). Das ist dieselbe Warenklasse wie unsere Bücher.
+
+| Prüfung (05.12.2026) | Emfau Editions | Emfau Press | Emfau Publishing |
+|---|---|---|---|
+| .com laut Verisign RDAP | frei | frei | frei |
+| .de laut DENIC RDAP | emfaueditions.de frei | emfaupress.de frei | nicht geprüft |
+| EU-Marke "EMFAU" (EUIPO eSearch) | keine Treffer, nur entfernte: Temfau (Kl. 11, 20), Memfault (Kl. 9, 42) | ← gleich | ← gleich |
+| TMview (alle EU-Ämter inkl. DPMA) | Fehler beim Server, nicht prüfbar | ← | ← |
+| USPTO | nicht geprüft (Abfrage hier nicht möglich) | ← | ← |
+| Websuche | kein Verlag dieses Namens gefunden | ← | ← |
+
+Weitere Befunde:
+- `emfau.com` und `emfau.net` sind frei. `emfau.de` ist registriert, mit Nameservern bei GoDaddy und letzter Änderung am 11.01.2021. Der Inhaber ist über RDAP nicht sichtbar. Falls die Domain dir gehört, bitte Bescheid geben.
+- In Rostock ist ein Siebdruck- und T-Shirt-Druckbetrieb namens "EMFAU" gelistet ([Yelp](https://www.yelp.com/biz/emfau-rostock)). Klasse 40 (Druck) ist nah an Klasse 16. Wenn das nicht dein eigener Betrieb ist, ist es das größte Verwechslungsrisiko für die Marke. Bitte klären.
+
+**Ehrliche Bewertung:** "Emfau" ist für englischsprachige Käufer ein Fantasiewort ohne Bedeutung und ohne naheliegende Aussprache. Es verkauft nichts. Gerade deshalb ist es als Marke stark und rechtlich wahrscheinlich gut zu schützen, und es passt zur Verlagszeile "Emfau Works", die schon auf dem Cover steht. Den Verkauf machen Titel und Cover, nicht der Verlagsname.
+
+**Empfehlung:** **Emfau Editions.** "Editions" steht für Faksimiles und Sammlerausgaben. "Press" ist gleichwertig, aber generischer. "Publishing" klingt nach Self-Publishing-Dienstleister. Vor der Domainregistrierung (deine Freigabe) solltest du eine DPMA-Recherche nach "EMFAU" in den Klassen 16, 35 und 40 machen (DPMAregister, kostenlos) und klären, wem der Rostocker Betrieb gehört. Domain-Empfehlung: `emfaueditions.com` plus `emfau.com` als Schutz und Weiterleitung, etwa 22 € pro Jahr.
+
+Umgesetzt: Konzept `emfau` (Signet "E" im Doppelrahmen wie auf dem Cover, Favicon Gold auf Schwarz) ist in `site.config.json` aktiv. Der Name lässt sich über `brand.*` austauschen, ein Test stellt das sicher.

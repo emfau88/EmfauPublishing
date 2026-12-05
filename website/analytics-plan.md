@@ -26,3 +26,16 @@ Qualifizierte Besuche Buchseite → Klicks auf Lulu (Klickrate) → Verkäufe la
 3. Ohne Tool: Lulu-Link mit eigenem Parameter, falls Lulu Referrer-Berichte bietet (nicht verifiziert).
 
 Empfehlung: Start mit Option 1 für Besuche; Option 2 erst, wenn der Klick-Funnel wirklich gebraucht wird.
+
+## Update 05.12.2026: Anbieter-Adapter umgesetzt (weiterhin AUS)
+
+`lib/analytics.mjs` unterstützt zwei cookielose Anbieter. Das Skript wird nur eingebunden, wenn alle drei Bedingungen erfüllt sind: `analytics.enabled: true`, vollständige Anbieterdaten und `analytics.privacyNoticeReady: true`. Ist der Anbieter aktiv, nennt die Datenschutzseite ihn automatisch. Die CSP in `_headers` gibt dann nur dessen Hosts frei.
+
+| Anbieter | Konfiguration | Kann |
+|---|---|---|
+| `umami` (Empfehlung für Kampagnen) | `scriptUrl`, `websiteId` | Seitenaufrufe, eigene Events (`book_detail_view`, `landing_view`, `outbound_lulu` inkl. utm_*), UTM-Berichte. Umami Cloud Hobby ist kostenlos, EU-Region bei der Anmeldung wählbar, 6 Monate Datenhaltung ([FAQ](https://docs.umami.is/docs/cloud/faq)). Do-Not-Track wird respektiert. |
+| `cloudflare` | `token` | Nur Seitenaufrufe, keine eigenen Events |
+
+UTM-Parameter liest die Seite nur aus der aktuellen Adresse, auf dem Gerät wird nichts gespeichert. Kampagnen-Links: `/go/key-of-solomon-1889/?utm_source=…&utm_medium=…&utm_campaign=…`.
+
+Grenze bleibt: Wir sehen Klicks auf "Order on Lulu", aber keine Käufe. Verkäufe kommen nur aus Lulus Berichten (Agent 02).

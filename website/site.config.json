@@ -1,9 +1,10 @@
 {
-  "$comment": "Central site configuration. The brand name is provisional (owner decision pending). Change brand.* here; no template hard-codes the name.",
+  "$comment": "Central site configuration. The brand name is provisional (owner decision pending; Rushlight shelved 05.12.2026, favourites Emfau Editions / Press / Publishing). Change brand.* here; no template hard-codes the name.",
   "brand": {
-    "concept": "rushlight",
-    "name": "Rushlight Editions",
-    "shortName": "Rushlight",
+    "concept": "emfau",
+    "name": "Emfau Editions",
+    "shortName": "Emfau",
+    "sub": "Editions",
     "tagline": "Historic books, faithfully reproduced and properly made.",
     "description": "An independent press reproducing significant historical books as carefully documented physical editions.",
     "operator": "Emfau Works",
@@ -28,6 +29,7 @@
   "analytics": {
     "enabled": false,
     "provider": null,
-    "$comment": "No analytics script is loaded while enabled=false. See analytics-plan.md."
+    "privacyNoticeReady": false,
+    "$comment": "No analytics script is loaded while enabled=false. Providers: umami {scriptUrl, websiteId} or cloudflare {token}. privacyNoticeReady must be true (privacy page updated) before anything is injected. See analytics-plan.md."
   }
 }

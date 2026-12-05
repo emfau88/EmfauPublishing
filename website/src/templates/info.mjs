@@ -54,9 +54,9 @@ export function standards(ctx) {
   </ul>
   <p>We do not use generative AI or “enhancement” tools that create detail not present in the source.</p>
   <h2>5. A public record</h2>
-  <p>Every intervention is logged page by page. The record is published on the book page before the edition goes on sale.</p>
-  <h2>6. Proofed in print</h2>
-  <p>No edition is offered for sale until we have checked a physical proof copy for legibility, margins, binding and page order.</p>`, 'Clean the scan, not the history.');
+  <p>Every intervention is logged page by page. The documented interventions are listed on each book page.</p>
+  <h2>6. Checked in print</h2>
+  <p>We order printed copies of every edition and check them for legibility, margins, binding and page order. If we find a fault, we correct the print files and say so on the book page.</p>`, 'Clean the scan, not the history.');
 }
 
 export function ordering(ctx, books, shipping) {
@@ -90,17 +90,21 @@ export function contact(ctx) {
   <p>See the <a href="/legal/imprint/">legal notice</a>.</p>`);
 }
 
+// Owner identity for imprint/privacy comes from the build environment (EMFAU_IMPRINT_JSON),
+// never from the repository: {"name","street","city","phone?","vatId?"}.
+const imp = (ctx) => ctx.imprint || null;
+
 export function imprint(ctx) {
   const b = ctx.config.brand;
   return page('Legal', 'Legal notice (Impressum)', `
   ${draftBox('This notice follows § 5 of the German Digital Services Act (DDG).')}
   <h2>Service provider</h2>
-  <p><span class="placeholder">[Full name of the proprietor]</span><br>trading as ${esc(b.operator)}<br><span class="placeholder">[Street and number]</span><br><span class="placeholder">[Postcode and city]</span><br>Germany</p>
+  ${imp(ctx) ? `<p>${esc(imp(ctx).name)}<br>trading as ${esc(b.operator)}<br>${esc(imp(ctx).street)}<br>${esc(imp(ctx).city)}<br>Germany</p>` : `<p><span class="placeholder">[Full name of the proprietor]</span><br>trading as ${esc(b.operator)}<br><span class="placeholder">[Street and number]</span><br><span class="placeholder">[Postcode and city]</span><br>Germany</p>`}
   <p>${esc(b.name)} is a publishing name used by ${esc(b.operator)}.</p>
   <h2>Contact</h2>
-  <p>Email: ${contactLine(ctx.config)}<br>Phone or other direct contact: <span class="placeholder">[if applicable]</span></p>
-  <h2>VAT</h2>
-  <p><span class="placeholder">[VAT identification number under § 27a UStG, if assigned; otherwise remove this section]</span></p>
+  <p>Email: ${contactLine(ctx.config)}<br>Phone or other direct contact: ${imp(ctx)?.phone ? esc(imp(ctx).phone) : '<span class="placeholder">[if applicable]</span>'}</p>
+  ${imp(ctx)?.vatId ? `<h2>VAT</h2><p>VAT identification number under § 27a UStG: ${esc(imp(ctx).vatId)}</p>` : imp(ctx) ? '' : `<h2>VAT</h2>
+  <p><span class="placeholder">[VAT identification number under § 27a UStG, if assigned; otherwise remove this section]</span></p>`}
   <h2>Editorially responsible</h2>
   <p><span class="placeholder">[Check whether § 18(2) MStV applies; if so, name and address]</span></p>
   <h2>Consumer dispute resolution</h2>
@@ -109,15 +113,15 @@ export function imprint(ctx) {
 
 export function privacy(ctx) {
   return page('Legal', 'Privacy policy', `
-  ${draftBox('This draft describes the website as it is currently built: static pages, no cookies, no analytics, no forms, no embedded third-party content.')}
+  ${draftBox(`This draft describes the website as it is currently built: static pages, no cookies, ${ctx.analytics?.enabled ? 'cookie-free analytics' : 'no analytics'}, no forms, no embedded third-party content.`)}
   <h2>1. Controller</h2>
-  <p><span class="placeholder">[Full name]</span>, trading as ${esc(ctx.config.brand.operator)}, <span class="placeholder">[address]</span>, Germany. Email: ${contactLine(ctx.config)}.</p>
+  <p>${imp(ctx) ? `${esc(imp(ctx).name)}, trading as ${esc(ctx.config.brand.operator)}, ${esc(imp(ctx).street)}, ${esc(imp(ctx).city)}, Germany.` : `<span class="placeholder">[Full name]</span>, trading as ${esc(ctx.config.brand.operator)}, <span class="placeholder">[address]</span>, Germany.`} Email: ${contactLine(ctx.config)}.</p>
   <h2>2. Hosting and server logs</h2>
   <p>This website is delivered by <span class="placeholder">[hosting provider, e.g. Cloudflare, Inc. (Cloudflare Pages)]</span>. When you open a page, the provider necessarily processes technical data such as your IP address, the requested address, date and time, and browser information, in order to deliver the page and protect the service. Legal basis: Art. 6(1)(f) GDPR (secure and reliable delivery of the website). <span class="placeholder">[Insert retention period, data processing agreement and transfer safeguards for the chosen provider.]</span></p>
   <h2>3. Fonts and assets</h2>
   <p>All fonts, images and scripts are served from this website itself. No requests are made to Google Fonts or other font services.</p>
   <h2>4. Cookies and analytics</h2>
-  <p>This website sets no cookies and uses no analytics or tracking at present. <span class="placeholder">[If cookie-free, privacy-friendly analytics are enabled later, describe the provider, the data processed, the legal basis and the opt-out here before enabling it.]</span></p>
+  ${ctx.analytics?.enabled ? `<p>This website sets no cookies. To understand which pages are useful and how many visitors continue to Lulu, we use the cookie-free analytics service ${ctx.analytics.provider === 'umami' ? 'Umami' : 'Cloudflare Web Analytics'}. It records the page address, referrer, campaign parameters in the address (such as utm_source), browser type, device type and approximate country, without cookies and without building a personal profile. ${ctx.analytics.provider === 'umami' ? 'Visitors whose browser sends a “Do Not Track” signal are not counted. ' : ''}Legal basis: Art. 6(1)(f) GDPR. <span class="placeholder">[Insert provider details, data region, retention and data processing agreement.]</span></p>` : `<p>This website sets no cookies and uses no analytics or tracking at present.</p>`}
   <h2>5. Links to Lulu</h2>
   <p>Book pages link to the Lulu bookstore. Once you follow such a link, you are on Lulu’s website and Lulu’s privacy policy applies. We receive no personal data about your purchase, only aggregated sales reports.</p>
   <h2>6. Email</h2>

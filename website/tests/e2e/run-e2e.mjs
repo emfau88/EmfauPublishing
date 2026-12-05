@@ -30,7 +30,7 @@ const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), res.out
 await new Promise((r) => setTimeout(r, 600));
 
 const VIEWPORTS = [360, 390, 768, 1440];
-const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts' };
+const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts', '/go/key-of-solomon-1889/': 'landing' };
 const results = [];
 let failures = 0;
 const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };

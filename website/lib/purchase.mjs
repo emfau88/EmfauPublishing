@@ -5,7 +5,8 @@
 // This runs at build time; the browser never reads hand-off files.
 
 export const ALLOWED_LULU_HOSTS = new Set(['www.lulu.com', 'lulu.com']);
-export const READY_FACT_STATES = new Set(['print_files_ready']);
+// print_files_ready: Lulu-validated files. published_lulu_bookstore: live in the Lulu Bookstore (owner decision).
+export const READY_FACT_STATES = new Set(['print_files_ready', 'published_lulu_bookstore']);
 
 export function validateLuluUrl(url) {
   if (typeof url !== 'string' || url.trim() === '') return { ok: false, reason: 'no_url' };

@@ -251,3 +251,17 @@ th{font:500 .72rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
 .photo figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.5rem}
 .photo-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 @media (max-width:40rem){.photo-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem}.photo-grid .photo{scroll-snap-align:start}}
+
+/* Cover artwork (digital) */
+.cover-art{margin:0}
+.cover-art img{display:block;width:100%;height:auto;max-width:34rem;margin-inline:auto;box-shadow:0 1px 0 var(--rule-strong),0 30px 60px -28px rgba(20,15,8,.6)}
+.cover-art figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.75rem;text-align:center}
+.card .cover-art img{box-shadow:none}
+.buy-price-alt{font-family:var(--mono,monospace);font-size:.85rem;color:var(--ink-2);margin-top:.2rem}
+
+/* Campaign landing page */
+.landing-grid{display:grid;gap:var(--s5,2rem);align-items:start}
+@media (min-width:56rem){.landing-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.landing-points{margin:1rem 0 1.5rem}
+.landing-cta{margin:2rem 0 1rem}
+@media (max-width:40rem){.landing-visual .cover-art img,.pg-visual .cover-art img{max-width:64%}}

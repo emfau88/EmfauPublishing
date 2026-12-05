@@ -3,6 +3,7 @@ import { esc } from './layout.mjs';
 const STATUS_TEXT = {
   in_preparation: 'In preparation · not yet available to order',
   available: 'Available · printed to order',
+  link_pending: 'Printed to order · ordering link to follow',
 };
 
 const TAG = { provisional: 'Provisional', pending: 'Pending', confirmed: 'Confirmed' };
@@ -15,18 +16,29 @@ function statusPill(book) {
 export function buyBox(book) {
   const p = book.purchase;
   const price = book.price.display
-    ? `<div><div class="buy-price">${esc(book.price.display)}</div><div class="buy-price-label">${esc(book.price.label)}${book.price.status === 'confirmed' ? ' · plus shipping and any tax, set by Lulu at checkout' : ''}</div></div>`
+    ? `<div><div class="buy-price">${esc(book.price.display)}</div>${book.price.others?.length ? `<div class="buy-price-alt">${book.price.others.map(esc).join(' · ')}</div>` : ''}<div class="buy-price-label">${esc(book.price.label)}${book.price.status === 'confirmed' ? ' · plus shipping and any tax, shown by Lulu before you pay' : ''}</div></div>`
     : `<div><div class="buy-price">—</div><div class="buy-price-label">${esc(book.price.label)}</div></div>`;
   const cta = p.enabled
     ? `<a class="btn" href="${esc(p.url)}" rel="noopener" data-track="outbound_lulu" data-product="${esc(book.id)}">${esc(p.label)} <span aria-hidden="true">→</span></a>
        <p class="buy-note">You will continue to Lulu, our print-on-demand partner, where payment, printing and delivery are handled.</p>`
-    : `<button class="btn" type="button" aria-disabled="true" disabled data-purchase-state="disabled" data-reasons="${esc(p.reasons.join(' '))}">${esc(p.label)}</button>
-       <p class="buy-note">Orders open only after a printed proof has been approved. Nothing can be bought on this site yet, and no payment is taken here.</p>`;
+    : `<button class="btn" type="button" aria-disabled="true" disabled data-purchase-state="disabled" data-reasons="${esc(p.reasons.join(' '))}">${esc(book.availability === 'link_pending' ? 'Order link coming soon' : p.label)}</button>
+       <p class="buy-note">${book.availability === 'link_pending'
+    ? 'The edition is printed and sold to order through Lulu. The direct link appears here once we have checked it. No payment is taken on this site.'
+    : 'Orders are not open yet. Nothing can be bought on this site, and no payment is taken here.'}</p>`;
   return `<aside class="buy" aria-label="Price and availability">${statusPill(book)}${price}${cta}<p class="buy-note"><a href="/ordering/">How ordering works</a></p></aside>`;
 }
 
 function record(rows) {
   return `<dl class="record">${rows.filter((r) => r[1] != null && r[1] !== '').map(([k, v, tag]) => `<div><dt>${esc(k)}</dt><dd>${v}${tag ? ` <span class="tag tag--${tag}">${TAG[tag]}</span>` : ''}</dd></div>`).join('')}</dl>`;
+}
+
+// ---------------------------------------------------------------- cover (digital artwork) and photos
+export function coverFigure(b, { priority = false, caption = true, alt = true } = {}) {
+  const c = b.cover;
+  return `<figure class="cover-art">
+      <img src="/assets/${esc(c.front)}" srcset="/assets/${esc(c.front540)} 540w, /assets/${esc(c.front)} ${c.width}w" sizes="(min-width: 56rem) 40vw, 90vw" alt="${alt ? esc(c.alt) : ''}" width="${c.width}" height="${c.height}"${priority ? ' fetchpriority="high"' : ' loading="lazy"'}>
+      ${caption ? `<figcaption>${esc(b.coverNote)}</figcaption>` : ''}
+    </figure>`;
 }
 
 // ---------------------------------------------------------------- product photos
@@ -50,7 +62,7 @@ export function home(ctx, books) {
       <p class="lede">We reproduce significant historical books from identified source copies, change only what the scan damaged, and record every change. The result is a physical edition you can trust and keep.</p>
       <p><a class="btn" href="/books/${esc(first.slug)}/">See the first edition</a> <a class="btn btn--ghost" href="/edition-standards/">Our edition standards</a></p>
     </div>
-    ${first.heroPhoto ? photoFigure(first.heroPhoto, { priority: true }) : `<figure class="plate">
+    ${first.heroPhoto ? photoFigure(first.heroPhoto, { priority: true }) : first.cover ? coverFigure(first, { priority: true }) : `<figure class="plate">
       <img src="/assets/${esc(first.heroImage)}" alt="${esc(first.heroImageAlt)}" width="1083" height="1600" fetchpriority="high">
       <figcaption>${esc(first.originalEdition.publisher)}, ${esc(first.originalEdition.place)}, ${esc(first.originalEdition.year)}. Title page from the source scan.</figcaption>
     </figure>`}
@@ -79,7 +91,7 @@ export function home(ctx, books) {
 function catalogueGrid(books) {
   const cards = books.map((b) => `
     <a class="card" href="/books/${esc(b.slug)}/">
-      ${b.heroPhoto && !b.heroPhoto.internal ? `<figure class="photo"><img src="/assets/${esc(b.heroPhoto.src)}" alt="" width="${b.heroPhoto.width}" height="${b.heroPhoto.height}" loading="lazy"></figure>` : `<figure class="plate"><img src="/assets/${esc(b.heroImage)}" alt="" width="1083" height="1600" loading="lazy"></figure>`}
+      ${b.heroPhoto && !b.heroPhoto.internal ? `<figure class="photo"><img src="/assets/${esc(b.heroPhoto.src)}" alt="" width="${b.heroPhoto.width}" height="${b.heroPhoto.height}" loading="lazy"></figure>` : b.cover ? coverFigure(b, { caption: false, alt: false }) : `<figure class="plate"><img src="/assets/${esc(b.heroImage)}" alt="" width="1083" height="1600" loading="lazy"></figure>`}
       <div>
         <span class="card-meta">${esc(b.originalEdition.year)} · ${esc(b.creator)}</span>
         <h3>${esc(b.title)}</h3>
@@ -110,6 +122,7 @@ function fold(id, title, inner, { openWide = false } = {}) {
 
 function heroVisual(b) {
   if (b.heroPhoto) return photoFigure(b.heroPhoto, { priority: true });
+  if (b.cover) return coverFigure(b, { priority: true });
   const imgs = b.editionImages || [];
   const left = imgs.find((i) => i.name === 'title-page.webp');
   const right = imgs.find((i) => i.meta.kind === 'plate');
@@ -131,12 +144,13 @@ function heroVisual(b) {
 export function product(ctx, b) {
   const o = b.originalEdition;
   const pages = b.specs.find((x) => x.key === 'pages')?.value;
-  const chips = (b.keyFacts || []).map((k) => (k === '{pages}' ? (pages ? `${pages} pages` : null) : k)).filter(Boolean);
+  const printing = b.specs.find((x) => x.key === 'printing')?.value;
+  const chips = (b.keyFacts || []).map((k) => (k === '{pages}' ? (pages ? `${pages} pages` : null) : k === '{printing}' ? (printing || null) : k)).filter(Boolean);
   const specRows = b.specs.map((s) => [s.label, s.value ? esc(s.value) : '<span class="muted">To be confirmed</span>', s.status]);
   const imgs = b.editionImages || [];
   const compares = imgs.filter((i) => i.meta.kind === 'compare');
   const insidePages = imgs.filter((i) => i.meta.kind === 'page' || i.meta.kind === 'plate');
-  const internalFlag = b.editionPreview && !b.editionPreview.approved
+  const internalFlag = b.editionPreview && !b.editionPreview.approved && imgs.length
     ? '<p class="internal-flag" role="note">Internal preview: images from the restored interior are not yet approved for publication and appear only in the local preview build.</p>' : '';
 
   const strip = insidePages.length
@@ -202,7 +216,7 @@ ${proof}
 <section class="section section--tint details-section">
   <div class="wrap narrow">
     <span class="label">Details</span>
-    ${fold('specifications', 'Specifications', `${record(specRows)}<p class="muted"><small>Values marked provisional depend on the printed proof and are confirmed before orders open.</small></p>`, { openWide: true })}
+    ${fold('specifications', 'Specifications', `${record(specRows)}<p class="muted"><small>Confirmed values are the print specification sent to Lulu. Provisional values may still change.</small></p>`, { openWide: true })}
     ${fold('original', `The original edition: ${o.place}, ${o.year}`, `${record([
       ['Title', esc(o.title)],
       ['Title page', o.statement ? `<em>${esc(o.statement)}</em>` : null],
@@ -241,11 +255,67 @@ export function productJsonLd(ctx, b) {
       sameAs: b.originalEdition.sources.map((s) => s.url),
     },
   };
-  const shots = (b.photos || []).filter((p) => !p.internal && p.role !== 'og');
-  if (shots.length) data.image = shots.map((p) => `${ctx.config.site.baseUrl || ''}/assets/${p.src}`);
+  const shots = (b.photos || []).filter((p) => !p.internal && p.role !== 'og').map((p) => p.src);
+  if (b.cover) shots.push(b.cover.front);
+  if (shots.length) data.image = shots.map((src) => `${ctx.config.site.baseUrl || ''}/assets/${src}`);
+  data.numberOfPages = Number(b.specs.find((x) => x.key === 'pages')?.value) || undefined;
   if (b.purchase.enabled && b.price.status === 'confirmed') {
     const amount = Number(String(b.price.display).replace(/[^0-9.]/g, ''));
     data.offers = { '@type': 'Offer', url: b.purchase.url, price: amount.toFixed(2), priceCurrency: b.pricing.currency, availability: 'https://schema.org/InStock' };
   }
   return data;
+}
+
+// ---------------------------------------------------------------- campaign landing page
+// One product, one action. Reached from ads/newsletters (/go/<slug>/), always noindex.
+export function landing(ctx, b) {
+  const pages = b.specs.find((x) => x.key === 'pages')?.value;
+  const imgs = b.editionImages || [];
+  const compares = imgs.filter((i) => i.meta.kind === 'compare');
+  const visual = b.heroPhoto ? photoFigure(b.heroPhoto, { priority: true }) : b.cover ? coverFigure(b, { priority: true }) : heroVisual(b);
+  const points = [
+    'All fifteen plates of pentacles and Mathers’ figures, reproduced page by page.',
+    'Cleaned, never redrawn: no letter, Hebrew word or seal is retouched or reconstructed, and no AI imagery is used.',
+    `Hardcover, ${b.specs.find((x) => x.key === 'format')?.value || '7 × 10 in'}${pages ? `, ${pages} pages` : ''}, ${(b.specs.find((x) => x.key === 'printing')?.value || 'black and white').toLowerCase()} on cream paper.`,
+    'Reproduced from a documented copy of the first edition, named and linked on the book page.',
+  ];
+  const pick = ['Is this an original 1889 copy?', 'Who prints and ships it?', 'What exactly was restored?'];
+  const faq = b.faq.filter((f) => pick.includes(f.q)).map((f) => `<details class="qa"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  const internalFlag = b.editionPreview && !b.editionPreview.approved
+    ? '<p class="internal-flag" role="note">Internal preview: images from the restored interior are not yet approved for publication.</p>' : '';
+  return `
+<article class="landing" data-landing="${esc(b.id)}">
+<section class="product-hero">
+  <div class="wrap landing-grid">
+    <div class="landing-visual">${visual}</div>
+    <div>
+      <span class="label label--rubric">${esc(b.editionLine)}</span>
+      <h1 class="product-title">${esc(b.title)}<span class="sub">${esc(b.subtitle)}</span></h1>
+      <p class="lede">${esc(b.shortDescription)}</p>
+      <ul class="is-list landing-points">${points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${buyBox(b)}
+      ${b.limitationStatement ? `<p class="limitation">${esc(b.limitationStatement)}</p>` : ''}
+    </div>
+  </div>
+</section>
+${compares.length ? `
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head"><span class="label">See the difference</span><h2>Cleaned scan, untouched history</h2></div>
+    ${internalFlag}
+    <div class="compare-grid">${compares.map((c) => `<figure class="compare"><img src="/assets/${esc(c.src)}" alt="${esc(c.meta.alt || '')}" loading="lazy"><figcaption>${esc(c.meta.caption || '')}</figcaption></figure>`).join('')}</div>
+  </div>
+</section>` : ''}
+<section class="section">
+  <div class="wrap narrow">
+    <span class="label">Is it for you?</span>
+    <h2>For readers who want the 1889 book on the shelf</h2>
+    <p>If you only need the text, a free scan or an inexpensive paperback will do. This edition is for readers who want Mathers’ first edition as a physical hardcover, with clean pages and plates and a documented source.</p>
+    ${b.restoration.verifiedClaims.length ? `<p class="label">Documented interventions</p><ul class="is-list">${b.restoration.verifiedClaims.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    ${faq}
+    <div class="landing-cta">${buyBox(b)}</div>
+    <p class="muted"><a href="/books/${esc(b.slug)}/">Full details, specifications and preview pages</a></p>
+  </div>
+</section>
+</article>`;
 }
