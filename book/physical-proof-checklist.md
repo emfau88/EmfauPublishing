@@ -36,6 +36,7 @@ So vorgehen: Jeden Punkt mit **OK** oder **Mangel** bewerten, dazu Seitenzahl un
 - [ ] Alle 15 vorhanden und in der richtigen Reihenfolge (Plate I–XV)
 - [ ] Linien durchgehend, Kreise geschlossen, kein Bruch durch Kompression
 - [ ] Nichts am Beschnitt angeschnitten: Plate I links, Plate X links, Plate XIV oben/links, Plate XV rechte Tabellenspalte (S. 153)
+- [ ] **Scanstreifen Tafel II (PDF-S. 72) und Tafel IX (PDF-S. 94):** Am rechten Rand ist ein grauer Streifen sichtbar (Seitenkante des Scans). Er wird bewusst so gedruckt, weil die Kreise von Fig. 13 bzw. Fig. 39/41 nahe heranreichen und ein Beschnitt Inhalt gefährden würde (Eigentümerentscheidung 05.12.). Prüfen: Wirkt der Streifen im Druck störend (Tonwert, Breite in mm)? Läuft er in den Bund oder bis zum Schnitt? Ist der Kreisrand daneben vollständig? Ergebnis: akzeptabel / beim nächsten Upload behandeln
 - [ ] Größe Tafel zu Text akzeptabel (I-010: 78–83 % des Textmaßstabs)
 
 ## E. Inhaltliche Stichproben
