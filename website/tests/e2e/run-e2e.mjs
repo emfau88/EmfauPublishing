@@ -64,6 +64,12 @@ try {
       if (external.length) fail(`${width} ${route} external requests: ${external.join(', ')}`);
       if (serious.length) fail(`${width} ${route} axe: ${serious.map((v) => `${v.id}(${v.nodes})`).join(', ')}`);
       if (badLinks.length) fail(`${width} ${route} links to shop before release: ${badLinks.join(', ')}`);
+      // Scroll through the page so lazy images load, then assert every image decoded.
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
+      await page.waitForLoadState('networkidle');
+      const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')));
+      if (broken.length) fail(`${width} ${route} images not loaded: ${broken.join(', ')}`);
+      r.imagesNotLoaded = broken;
       if (SHOT_ROUTES[route] && (width === 390 || width === 1440)) {
         await page.screenshot({ path: join(SHOTS, `${SHOT_ROUTES[route]}-${width}.jpg`), fullPage: true, type: 'jpeg', quality: 72 });
       }

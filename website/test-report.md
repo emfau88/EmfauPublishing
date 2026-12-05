@@ -26,6 +26,7 @@ Datum: 05.12.2026 · Umgebung: Cloud-Container, Node 22.23.5, Playwright Chromiu
 2. Kontrast 4,22:1 der Bildunterschriften auf Passepartout → Farbe `--ink-2` (6,9:1).
 3. Kontrast der Farbmuster-Beschriftung auf der internen Markenseite → Beschriftung unter die Muster.
 4. `node --test <ordner>` funktioniert in Node 22 nicht → Glob im npm-Script.
+5. Zwei leere Vorschaubilder im mobilen Screenshot (Audit 05.12.): Artefakt des Testlaufs, kein Seitenfehler. Die Bilder haben `loading="lazy"`, und der Full-Page-Screenshot wurde ohne Scrollen aufgenommen, sodass der Browser sie nie angefordert hat (gemessen: naturalWidth 0 vor dem Scrollen, 1109/1141 px danach). Der Test scrollt jetzt vor jedem Screenshot durch die Seite und schlägt fehl, wenn ein Bild nicht geladen ist. Screenshots neu erzeugt.
 
 ## Nicht abgedeckt (ehrlich)
 
