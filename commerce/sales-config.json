@@ -1,9 +1,9 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r3",
+  "revision": "2026-12-05.r3.1",
   "status": "live",
   "checked_at": "2026-12-05T22:30:00Z",
-  "product_facts_revision": "2026-12-05.r2.2",
+  "product_facts_revision": "2026-12-05.r2.2-live",
   "channel": "lulu_bookstore",
   "channel_note": "LIVE seit 05.12.2026 im Lulu Bookstore (General Access), Projekt je456k7. Lulu Direct ausgewaehlt, aber kein Shop verbunden. Global Distribution aus (Public Domain unzulaessig).",
   "price_amount": {
