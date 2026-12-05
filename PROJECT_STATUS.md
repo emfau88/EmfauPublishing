@@ -1,6 +1,6 @@
 # Projektstatus Emfau Publishing
 
-Stand: 05.12.2026, 23:30 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
+Stand: 05.12.2026, 23:40 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
 
 ## Kurzfassung
 
@@ -43,7 +43,7 @@ Buchdaten, Commerce-Konfiguration und Website stimmen jetzt überein: Premium B&
 
 Bei der Integration aufgefallen und behoben: Mit PR 11 kannte die Website den neuen Status `published_lulu_bookstore` nicht. Seitenzahl, Format, Bindung, Papier und Druckart wären auf der Produktseite leer geblieben (1 Unit-Test rot). Jetzt gilt der Status als bestätigt, die Druckart wird als „Premium black and white“ angezeigt. Der Kauf bleibt gesperrt.
 
-Noch offen auf der Website (Agent 01, PR 7 zur erneuten Freigabe): Überschrift „Checked in print“ durch „Our print quality process“ ersetzen, Innenteil-Vorschauen und Vorher-Nachher mit Quellenangaben einbinden, digitale Coverdarstellung kennzeichnen, Marke Emfau Editions und Claim einbauen, Lulu-Link erst nach Verifizierung.
+Stand vor PR 7, teilweise mit PR 7 erledigt; Rest in Website V2: Überschrift „Checked in print“ durch „Our print quality process“ ersetzen, Innenteil-Vorschauen und Vorher-Nachher mit Quellenangaben einbinden, digitale Coverdarstellung kennzeichnen, Marke Emfau Editions und Claim einbauen, Lulu-Link erst nach Verifizierung.
 
 ## Risiken, die ich nicht kleinreden will
 
@@ -86,6 +86,12 @@ Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (k
 | #4, #8, #11 | Buch r2.2, Cover, Produktionsabschluss und Live-Daten | gemergt (#11: `8c3d619`) |
 | #3, #5, #12 | Commerce r2, r3, r3.2/r4 live | gemergt (#12: `26cc144`) |
 | #2 | Website r2 | gemergt |
-| #7 | Website: Foto-Slots | offen, kommt nach Korrekturen erneut zur Freigabe |
+| #7 | Website: Produktbilder, Emfau-Editions-Lockup, Landingpage, Cloudflare-Vorbereitung | gemergt (`952258a`) = **Website-Baseline V1** |
+
+### Website-Baseline V1
+
+`952258a1a01aede7c421d31066d799237e54e214` (Merge von PR 7, 05.12.2026). Gesichert als Branch `website-baseline-v1` auf GitHub und als Bundle mit Tag in den Projektdateien `emfau/backup/website-baseline-v1.bundle`. Das ist **keine** Veröffentlichungsfreigabe. Website V2 zweigt von diesem Commit ab, Vergleich und Rücknahme gehen gegen diesen Hash.
+Tests auf V1: Website 36/36 (1 übersprungen, weil die Abdeckung im Live-Test liegt), E2E 48/48 (12 Routen × 4 Viewports). Öffentlicher Build: keine PDFs, `X-Robots-Tag: noindex, nofollow`, Kauf gesperrt (`checkout_not_enabled`, `owner_approval_missing`), 160 Seiten und Premium S/W bestätigt.
+Bekannte Altlast in V1, für V2: Der Katalog sagt noch „One title is in preparation“, obwohl das Buch live ist.
 
 Integrationstests (05.12.2026, `main` mit PR 11, PR 12 und Sync): Buch 12/12, Website 21/21 (vor dem Sync 20/21, siehe oben), E2E 44/44, JSON gültig, Kostenmodell reproduzierbar. Kein Branch gelöscht, kein Force-Push. Neue PRs der Agenten integriere ich nach grünen Tests.
