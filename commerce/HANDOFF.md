@@ -6,7 +6,7 @@
 
 ## Update r2 — 05.12.2026, 16:30 UTC
 
-- Agent 03 hat den Innenteil geliefert: **160 Seiten**, Preflight PASS, SHA-256 de8ba214…718380 (`book/product-facts.json` r2.1, PR #4; r2.1 ergänzt nur den Limitierungssatz auf Seite 2).
+- Agent 03 hat den Innenteil geliefert: **160 Seiten**, Preflight PASS, SHA-256 bdaa496f…b0d43c (`book/product-facts.json` r2.2, PR #4; r2.1 Limitierungssatz S. 2, r2.2 Tafelränder bereinigt).
 - Neu gerechnet: Druck 17,14 USD / 13,59 EUR / 13,51 GBP (Std B&W). Erlös bei 39,95 USD / 34,95 EUR / 29,99 GBP: **18,25 USD / 17,09 EUR / 13,18 GBP**.
 - Aktualisiert: `print-spec.json` r2, `sales-config.json` r2, `cost-model.csv`, `tools/build_cost_model.py`, Kopfnotiz in `pricing-analysis.md`.
 - Neu: `lulu-draft-and-proof-r2.md` mit der Anleitung für Entwurf, Upload, Validator, Template und Probedruck (vorbereitet, nichts ausgeführt).

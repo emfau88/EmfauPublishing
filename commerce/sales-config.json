@@ -1,9 +1,9 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r2.1",
+  "revision": "2026-12-05.r2.2",
   "status": "provisional",
   "checked_at": "2026-12-05T16:30:00Z",
-  "product_facts_revision": "2026-12-05.r2.1",
+  "product_facts_revision": "2026-12-05.r2.2",
   "channel": "lulu_bookstore",
   "channel_note": "Lulu Bookstore, verlinkt von der eigenen Website. Global Distribution fuer Public Domain unzulaessig; Lulu Direct erst ab Volumen (siehe channel-decision.md).",
   "price_amount": {

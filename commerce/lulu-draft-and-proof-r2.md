@@ -1,6 +1,6 @@
 # Lulu-Entwurf und Probedruck — vorbereitet (r2, 160 Seiten)
 
-Stand 05.12.2026 · Grundlage: `book/product-facts.json` r2.1 (PR #4), Innenteil SHA-256 `de8ba2148647f82a62e248b2ddcf0c49e49e2d7120b16b6415596d0592718380` (105.849.533 Bytes). **Nichts davon ist ausgeführt.** Anlegen des Entwurfs braucht dein Lulu-Konto. Die Bestellung kostet Geld und braucht deine Freigabe.
+Stand 05.12.2026 · Grundlage: `book/product-facts.json` r2.2 (PR #4, Commit c3f48f7), Innenteil SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c` (105.798.436 Bytes). **Nichts davon ist ausgeführt.** Anlegen des Entwurfs braucht dein Lulu-Konto. Die Bestellung kostet Geld und braucht deine Freigabe.
 
 ## Schritt 1 — Entwurf anlegen und Innenteil hochladen (kostenlos, ca. 15 Min.)
 
