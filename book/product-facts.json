@@ -31,7 +31,7 @@
     "min": 338,
     "max": 465
   },
-  "cover_sha256": null,
+  "cover_sha256": "b91367422fcc12037e9633ee094699402bfdcd0f5531dfd20330a1570c4877c5",
   "preview_asset_paths": [
     "local-artifacts/book/preview/title-page.webp",
     "local-artifacts/book/preview/introduction-p3.webp",
@@ -62,5 +62,24 @@
   "limitation_statement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.",
   "single_source_of_truth": "Diese Datei ist die einzige verbindliche Quelle für Seitenzahl, Hash, Editionstext und belegbare Aussagen (Buch, Commerce, Website).",
   "print_verification_report": "book/print-verification-report.md",
-  "restoration_approval": "Eigentümer 05.12.2026: Restaurierungsqualität r2.2 vorläufig freigegeben (nach externer Stichprobe). Endgültige Druckfreigabe erst nach Lulu-Validator und physischem Probedruck."
+  "restoration_approval": "Eigentümer 05.12.2026: Restaurierungsqualität r2.2 vorläufig freigegeben (nach externer Stichprobe). Endgültige Druckfreigabe erst nach Lulu-Validator und physischem Probedruck.",
+  "cover": {
+    "file": "cover-print-ready.pdf",
+    "bytes": 1197105,
+    "document_size_in": [
+      16.375,
+      11.75
+    ],
+    "spine_in": 0.625,
+    "wrap_in": 0.625,
+    "panel_in": [
+      7.25,
+      10.5
+    ],
+    "template_source": "api.lulu.com/cover/api/v1/template/?binding_type=CW&mode=full&interior_height=10&interior_width=7&num_pages=160&pages_per_inch=444&target=print&theme=lulu2",
+    "template_checked": "2026-12-05, Maße aus dem Inhaltsstrom des Template-PDFs gelesen (Template-PDF wird bei jedem Abruf neu erzeugt, SHA ändert sich)",
+    "motif": "Plate II Fig. 12 aus dem restaurierten Scan, nur umgefärbt, 331 dpi",
+    "ink_note": "Goldton druckt als Ocker (CMYK), nicht metallisch",
+    "status": "Entwurf druckfertig nach Template; Abgleich mit dem Projekt-Template nach Upload und Probedruck ausstehend"
+  }
 }
