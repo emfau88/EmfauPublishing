@@ -1,0 +1,100 @@
+{
+  "product_id": "key-of-solomon-1889",
+  "revision": "2026-12-05.r1",
+  "status": "provisional",
+  "status_note": "Produktkombination und Druckregeln sind am 05.12.2026 gegen Lulu-Hilfecenter und Lulu-Live-Kalkulator (api.lulu.com) verifiziert. 'provisional' bleibt, weil (a) Seitenzahl noch nicht aus dem Audit von Agent 03 feststeht, (b) Druckqualität Standard vs. Premium B&W eine Eigentümerentscheidung nach Probedruck ist und (c) das exakte Cover-Template erst nach Upload des finalen Innenteils existiert. Die festen Parameter unten (Format, Bindung, Papier, Seitengröße, Bleed, Ränder, PDF-Regeln) sind verbindlich; Agent 03 kann darauf finalisieren.",
+  "checked_at": "2026-12-05T15:10:00Z",
+  "sources": [
+    "https://www.lulu.com/pricing (Live-Kalkulator, Abruf 05.12.2026, GraphQL api.lulu.com podPackages/manufacturingCost)",
+    "https://help.lulu.com/de/support/solutions/articles/64000255519-einstellungen-zur-pdf-erstellung",
+    "https://assets.lulu.com/media/guides/en/lulu-book-creation-guide.pdf",
+    "https://help.lulu.com/en/support/solutions/articles/64000308572-creating-your-hardcover-casewrap-cover",
+    "https://help.lulu.com/en/support/solutions/articles/64000282777-upload-your-cover-file",
+    "https://www.lulu.com/products"
+  ],
+  "lulu_pod_package_id": "0700X1000.BW.STD.CW.060UC444.MXX",
+  "lulu_pod_package_id_alternative_premium": "0700X1000.BW.PRE.CW.060UC444.MXX",
+  "trim_width_in": 7.0,
+  "trim_height_in": 10.0,
+  "trim_mm": [177.8, 254.0],
+  "binding": "hardcover_casewrap (Lulu 'Case Wrap', bedruckter Einband; Linen Wrap ist fuer 7x10 NICHT verfuegbar)",
+  "cover_finish": "matte",
+  "paper": "60# uncoated cream (Lulu code 060UC444)",
+  "ink": "black_and_white_standard (Alternative premium_black_and_white; Entscheidung nach Probedruck). Vollfarbe ist bei 7x10 Casewrap NUR auf weissem Papier moeglich, nicht auf Creme.",
+  "interior_page_size": {
+    "with_bleed_in": [7.25, 10.25],
+    "with_bleed_mm": [184.15, 260.35],
+    "rule": "Jede PDF-Seite = Endformat + 0,125 in Beschnitt auf allen Seiten, einseitiges Layout (keine Doppelseiten), PDF-Seite 1 = erste rechte Seite."
+  },
+  "bleed": {
+    "value_in": 0.125,
+    "value_mm": 3.175,
+    "applies_to": "interior und cover",
+    "note": "Hintergruende/Bilder, die bis zur Kante reichen sollen, muessen bis in den Beschnitt laufen. Keine Schnitt- oder Passermarken."
+  },
+  "safe_margins": {
+    "interior_outer_top_bottom_min_in": 0.5,
+    "interior_gutter_min_in": 0.7,
+    "interior_gutter_min_rule": "0,5 in Sicherheitsrand + mind. 0,2 in Bundzuschlag (Lulu PDF-Einstellungen, Muss)",
+    "interior_gutter_recommended_in": 1.0,
+    "interior_gutter_recommended_rule": "Lulu Book Creation Guide: 151-400 Seiten => Gesamt-Innenrand 1,0 in (Soll). Bei 61-150 Seiten 0,625 in.",
+    "measured_from": "Endformat-Schnittkante (nicht von der Beschnittkante)",
+    "cover_safe_margin_hardcover_in": 0.75,
+    "cover_wrap_in": 0.75,
+    "cover_hinge_from_spine_in": 0.25,
+    "spine_text_clearance_in": 0.125,
+    "spine_text_min_pages": 81,
+    "note": "Fruehere Fassung hatte 0,85-0,9 in Innenrand: erfuellt die Muss-Regel, liegt aber unter der 1,0-in-Empfehlung. Casewrap-Hardcover oeffnet nicht flach; bei 150+ Seiten Ziel 1,0 in, sofern ohne Verkleinerung des Faksimiles unter ca. 92 % machbar - sonst Eigentuemerentscheidung mit Probedruck."
+  },
+  "min_or_recommended_dpi": {
+    "recommended_ppi": 300,
+    "max_ppi_complex": 600,
+    "min_ppi_simple_graphics": 150,
+    "note": "Effektive Aufloesung bei tatsaechlicher Platzierung. Keine Interpolation zur Schein-Aufwertung (Agent-03-Regel). Werte unter 300 ppi offen dokumentieren."
+  },
+  "page_count_constraints": {
+    "min": 24,
+    "max": 800,
+    "source": "Lulu podPackages API fuer 0700X1000.BW.*.CW.*: minPages 24, maxPages 800",
+    "even_page_count": null,
+    "even_page_count_note": "Nicht verifiziert, ob Lulu ungerade Seitenzahlen ablehnt oder auffuellt. Agent 03 soll eine gerade Seitenzahl liefern (jedes Blatt = 2 Seiten); historisch beabsichtigte Leerseiten bleiben.",
+    "cost_step": "Druckkosten steigen linear mit Seitenzahl (Standard B&W Creme: 160 S. 17,14 USD / 200 S. 18,68 USD)"
+  },
+  "pdf_requirements": {
+    "must": [
+      "Alle Schriften eingebettet oder in Pfade umgewandelt",
+      "Transparenzen und Ebenen reduziert (flatten); Vektorobjekte rastern laut Lulu",
+      "Kein Passwort-/Sicherheitsschutz",
+      "Keine Schnitt-/Passermarken",
+      "Einzelseiten, Seitengroesse 7,25 x 10,25 in inkl. Beschnitt, alle Seiten gleich gross",
+      "Cover: eine einzige Seite (Rueckseite + Ruecken + Vorderseite) exakt nach Lulu-Template"
+    ],
+    "should": [
+      "Graustufen fuer S/W-Innenteil; reines Schwarz = 100 % K ohne Zusatzfarben",
+      "Gesamtfarbauftrag (TAC) max. 270 %",
+      "Keine Tonwerte unter 20 % (werden unzuverlaessig gedruckt)",
+      "Bilder 300 ppi effektiv (max. 600)",
+      "Farbraum beim Export nicht mehr wechseln; Lulu nennt sRGB/CMYK, fuer Graustufenbilder Gamma 2,2-2,4",
+      "Export mit Lulu-Joboptions fuer Acrobat (auf der PDF-Einstellungs-Seite verlinkt)"
+    ],
+    "pdf_version_or_standard": null,
+    "pdf_version_note": "Lulu nennt keine PDF-Version/kein PDF/X. PDF/X-1a oder PDF/X-4 mit reduzierten Transparenzen ist branchenueblich, aber KEINE Lulu-Vorgabe.",
+    "max_file_size": null
+  },
+  "cover_template_status": "not_available_until_interior_uploaded",
+  "cover_template_process": "Finalen Innenteil im Lulu-Projekt hochladen -> Schritt 'Design' -> Abschnitt Cover -> 'Download Template'. Erst dieses Template enthaelt die exakte Rueckenbreite. Alternativ liefert der Lulu-Kalkulator ('Custom Cover Template') ein Template fuer eine eingegebene Seitenzahl; verbindlich ist das Projekt-Template.",
+  "cover_template_path": null,
+  "cover_template_target_path": "local-artifacts/commerce/lulu-cover-template.pdf",
+  "retail_distribution_eligible": false,
+  "retail_distribution_note": "Lulu meldet fuer diese Konfiguration 'doesn't currently support retail distribution' (Amazon schliesst alle Hardcover aus). Unabhaengig davon ist gemeinfreier Inhalt bei Lulu von Global Distribution ausgeschlossen. Verkauf nur ueber Lulu Bookstore bzw. Lulu Direct.",
+  "reference_print_cost_usd": {"160": 17.14, "166": 17.37, "180": 17.91, "200": 18.68},
+  "reference_print_cost_eur": {"160": 13.59, "166": 13.74, "180": 14.09, "200": 14.59},
+  "unresolved": [
+    "Finale Seitenzahl (aus book/page-mapping.csv von Agent 03).",
+    "Standard B&W vs. Premium B&W: Eigentuemerentscheidung, idealerweise mit zwei Probedrucken (Mehrkosten Premium ca. +1,9 USD/Exemplar bei 160 S.).",
+    "Exaktes Cover-Template inkl. Rueckenbreite (erst nach Innenteil-Upload).",
+    "Ob Lulu ungerade Seitenzahlen akzeptiert/auffuellt.",
+    "Ob Lulu auch PDFs ohne Beschnitt (7x10) akzeptiert und skaliert - wir fordern Beschnitt, um Skalierung auszuschliessen.",
+    "Physische Wirkung von Graustufen-Scans auf 60# Creme (Banding, Kontrast) - nur per Probedruck klaerbar."
+  ]
+}
