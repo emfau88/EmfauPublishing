@@ -167,6 +167,7 @@ export function product(ctx, b) {
       <div class="pg-buy">
         <ul class="chips" aria-label="Key facts">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         <p class="lede">${esc(b.shortDescription)}</p>
+        ${b.limitationStatement ? `<p class="limitation">${esc(b.limitationStatement)}</p>` : ''}
         ${buyBox(b)}
       </div>
     </div>

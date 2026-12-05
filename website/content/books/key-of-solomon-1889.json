@@ -39,7 +39,7 @@
     "place": "London",
     "year": 1889,
     "extent": "viii, 114 pages and xv leaves of plates; 26 cm",
-    "printRun": "Limited edition of 500 numbered copies (this limitation applied to the 1889 printing only)",
+    "printRun": "Limited edition of 500 numbered copies (1889 printing only)",
     "sourceCopy": "Digitised copy held by Wellcome Collection (b24884431)",
     "rights": "Public Domain Mark (Wellcome Collection)",
     "sources": [
@@ -57,13 +57,13 @@
   },
   "whatItIs": [
     "A page-by-page facsimile of the 1889 London edition, including Mathers’ introduction, notes, figures and plates.",
-    "Printed as a hardcover close to the original page size, so the pentacles and the Hebrew lettering stay legible.",
+    "Printed as a 7 × 10 in hardcover on cream paper. The plates are reduced slightly so that they sit inside the printer’s safe area; nothing in them is redrawn.",
     "Built from an identified, publicly documented source copy. Its historical features are kept as found: the original 1889 limitation notice and a former owner’s signature on the title page."
   ],
   "whatItIsNot": [
     "Not a new translation, and not a modernised or re-typeset text.",
     "Not an annotated study edition. It contains no new commentary.",
-    "Not a limited or numbered edition. The limitation notice reproduced inside refers only to the original 1889 printing of 500 copies. This edition is printed on demand."
+    "Not a limited or numbered edition. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered."
   ],
   "restoration": {
     "status": "in_progress",
@@ -161,11 +161,11 @@
   "faq": [
     {
       "q": "The scan is free online. Why would I buy this?",
-      "a": "If you only want to read the text, the free scan or an inexpensive paperback will do, and we say so plainly. This edition is for readers who want the 1889 book as a physical object: near the original page size, with plates that are legible in print, from a documented source, with every change to the pages on record."
+      "a": "If you only want to read the text, the free scan or an inexpensive paperback will do, and we say so plainly. This edition is for readers who want the 1889 book as a physical hardcover: clean, legible pages and plates, from a documented source, with every change to the pages on record."
     },
     {
       "q": "Is this an original 1889 copy?",
-      "a": "No. It is a modern facsimile printed on demand. The book reproduces the original limitation notice because it is part of the 1889 edition, but that limitation of 500 numbered copies applied only to the 1889 printing. This edition is not limited and not numbered."
+      "a": "No. It is a modern facsimile printed on demand. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered."
     },
     {
       "q": "Is the text modernised or annotated?",
@@ -222,5 +222,6 @@
     "7 × 10 in",
     "{pages}",
     "Facsimile of the 1889 edition"
-  ]
+  ],
+  "limitationStatement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered."
 }

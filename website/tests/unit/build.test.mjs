@@ -143,6 +143,7 @@ test('website matches the confirmed product data (book/product-facts.json r2) wh
   assert.equal(b.creator, facts.translator_editor);
   assert.deepEqual(b.restoration.verifiedClaims, facts.verifiable_interventions);
   const html = readFileSync(join(r.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
-  assert.ok(html.includes('applied to the 1889 printing only'), 'limitation is tied to 1889');
-  assert.ok(html.includes('Not a limited or numbered edition'));
+  assert.ok(html.includes('The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.'), 'mandatory limitation sentence verbatim');
+  assert.ok(!/near original size|original page size/i.test(html), 'no original-size claim');
+
 });
