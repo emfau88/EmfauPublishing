@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+// End-to-end checks with the pre-installed Playwright Chromium + axe-core.
+// Builds the preview site, serves it, and checks every route at 360/390/768/1440 px:
+//  - HTTP 200, no console errors, no failed requests to other hosts
+//  - no horizontal scrolling
+//  - axe-core: no serious/critical violations (WCAG 2.1 A/AA rules)
+//  - keyboard: skip link first, disabled buy button not focusable, no link to Lulu/Whop
+// Writes screenshots to website/screenshots/ and a JSON report to local-artifacts/website/.
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from '../../scripts/build.mjs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const PORT = 4199;
+const BASE = `http://localhost:${PORT}`;
+const SHOTS = join(ROOT, 'screenshots');
+const REPORT_DIR = resolve(ROOT, '../local-artifacts/website');
+mkdirSync(SHOTS, { recursive: true });
+mkdirSync(REPORT_DIR, { recursive: true });
+
+const res = build({ preview: true });
+const routes = res.pages;
+const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), res.outDir, String(PORT)], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 600));
+
+const VIEWPORTS = [360, 390, 768, 1440];
+const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts' };
+const results = [];
+let failures = 0;
+const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
+
+const browser = await chromium.launch();
+try {
+  for (const width of VIEWPORTS) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    for (const route of routes) {
+      const errors = [];
+      const external = [];
+      page.removeAllListeners('console'); page.removeAllListeners('request');
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('request', (r) => { if (!r.url().startsWith(BASE)) external.push(r.url()); });
+      const resp = await page.goto(BASE + route, { waitUntil: 'networkidle' });
+      const status = resp.status();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      await page.addScriptTag({ content: AXE });
+      const axe = await page.evaluate(async () => {
+        const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+        return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help }));
+      });
+      const serious = axe.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      const badLinks = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => /lulu\.com|whop\.com/.test(h)));
+      const r = { width, route, status, overflow, consoleErrors: errors, external, axe };
+      results.push(r);
+      if (status !== 200) fail(`${width} ${route} status ${status}`);
+      if (overflow > 0) fail(`${width} ${route} horizontal overflow ${overflow}px`);
+      if (errors.length) fail(`${width} ${route} console errors: ${errors.join(' | ')}`);
+      if (external.length) fail(`${width} ${route} external requests: ${external.join(', ')}`);
+      if (serious.length) fail(`${width} ${route} axe: ${serious.map((v) => `${v.id}(${v.nodes})`).join(', ')}`);
+      if (badLinks.length) fail(`${width} ${route} links to shop before release: ${badLinks.join(', ')}`);
+      if (SHOT_ROUTES[route] && (width === 390 || width === 1440)) {
+        await page.screenshot({ path: join(SHOTS, `${SHOT_ROUTES[route]}-${width}.jpg`), fullPage: true, type: 'jpeg', quality: 72 });
+      }
+    }
+
+    // Keyboard + purchase state checks on the product page.
+    await page.goto(BASE + '/books/key-of-solomon-1889/', { waitUntil: 'networkidle' });
+    await page.keyboard.press('Tab');
+    const first = await page.evaluate(() => document.activeElement?.textContent?.trim());
+    if (first !== 'Skip to content') fail(`${width} first Tab focus is "${first}", expected skip link`);
+    const btn = await page.$('[data-purchase-state="disabled"]');
+    if (!btn) fail(`${width} disabled purchase button missing`);
+    else {
+      const info = await btn.evaluate((b) => ({ disabled: b.disabled, aria: b.getAttribute('aria-disabled'), text: b.textContent.trim() }));
+      if (!info.disabled || info.aria !== 'true' || info.text !== 'Not yet available') fail(`${width} purchase button state wrong ${JSON.stringify(info)}`);
+      let reached = false;
+      for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement?.dataset?.purchaseState === 'disabled')) { reached = true; break; } }
+      if (reached) fail(`${width} disabled purchase button is keyboard-focusable`);
+    }
+    const events = await page.evaluate(() => window.__siteEvents.map((e) => e.name));
+    if (!events.includes('book_detail_view')) fail(`${width} book_detail_view event not recorded`);
+
+    // Mobile menu works.
+    if (width < 768) {
+      await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+      const closed = await page.evaluate(() => !document.querySelector('.nav details').open);
+      await page.click('.nav summary');
+      const visible = await page.isVisible('.nav a[href="/books/"]');
+      if (!closed || !visible) fail(`${width} mobile menu toggle (closed initially: ${closed}, opens: ${visible})`);
+      if (width === 390) { await page.screenshot({ path: join(SHOTS, 'menu-open-390.jpg'), type: 'jpeg', quality: 72 }); }
+    }
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+  server.kill();
+}
+
+const summary = { date: new Date().toISOString(), routes: routes.length, viewports: VIEWPORTS, checks: results.length, failures, axeMinor: results.flatMap((r) => r.axe.filter((v) => v.impact !== 'serious' && v.impact !== 'critical').map((v) => `${r.width} ${r.route} ${v.id}`)) };
+writeFileSync(join(REPORT_DIR, 'e2e-report.json'), JSON.stringify({ summary, results }, null, 2));
+console.log(`\nE2E: ${routes.length} routes x ${VIEWPORTS.length} viewports = ${results.length} page checks, ${failures} failures.`);
+if (summary.axeMinor.length) console.log('Minor/moderate axe findings:', summary.axeMinor.join('; '));
+process.exit(failures ? 1 : 0);

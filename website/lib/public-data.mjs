@@ -1,0 +1,66 @@
+// Merge hand-off data into public book data through an explicit allowlist.
+// Internal fields (print cost, revenue, hashes, paths, unresolved notes,
+// tax/seller notes) are never copied into the site.
+
+import { resolvePurchase } from './purchase.mjs';
+
+export const SALES_PUBLIC_FIELDS = ['product_id', 'price_amount', 'currency', 'channel', 'lulu_product_url', 'checkout_enabled'];
+export const FACTS_PUBLIC_FIELDS = ['product_id', 'bibliographic_title', 'translator_editor', 'publisher_original', 'original_year', 'page_count', 'trim_width_in', 'trim_height_in', 'binding', 'paper', 'ink', 'edition_note', 'status'];
+
+export function pick(obj, fields) {
+  if (!obj) return null;
+  const out = {};
+  for (const f of fields) if (f in obj) out[f] = obj[f];
+  return out;
+}
+
+const PRICE_SYMBOL = { USD: '$', EUR: '€', GBP: '£' };
+
+export function formatPrice(amount, currency) {
+  if (typeof amount !== 'number' || !Number.isFinite(amount)) return null;
+  const sym = PRICE_SYMBOL[currency];
+  return sym ? `${sym}${amount.toFixed(2)}` : `${amount.toFixed(2)} ${currency}`;
+}
+
+/**
+ * Build the public view model of one book.
+ * mode: 'public' hides provisional prices; 'preview' shows them labelled.
+ */
+export function buildPublicBook(book, { salesConfig, productFacts, approvals, mode = 'public' }) {
+  const warnings = [];
+  const purchase = resolvePurchase({ productId: book.id, salesConfig, productFacts, approvals });
+
+  const s = pick(salesConfig, SALES_PUBLIC_FIELDS);
+  const f = pick(productFacts, FACTS_PUBLIC_FIELDS);
+
+  // --- price
+  let price = { display: null, label: 'Price to be announced', status: 'pending' };
+  const currency = s?.currency || book.pricing?.currency || 'USD';
+  const amountRaw = s?.price_amount;
+  const amount = typeof amountRaw === 'number' ? amountRaw : (amountRaw && typeof amountRaw === 'object' ? amountRaw[currency] : null);
+  if (amount != null) {
+    if (salesConfig?.status === 'verified') {
+      price = { display: formatPrice(amount, currency), label: 'Price', status: 'confirmed' };
+    } else if (mode === 'preview') {
+      price = { display: formatPrice(amount, currency), label: 'Provisional price, not confirmed', status: 'provisional' };
+    }
+  }
+
+  // --- specs: product-facts overrides content defaults only when confirmed
+  const specs = book.specs.map((spec) => ({ ...spec }));
+  const pages = specs.find((x) => x.key === 'pages');
+  if (pages && f?.page_count && ['interior_ready', 'print_files_ready'].includes(f.status)) {
+    pages.value = String(f.page_count);
+    pages.status = 'confirmed';
+  }
+
+  if (salesConfig && productFacts && salesConfig.product_facts_revision !== productFacts.revision) {
+    warnings.push(`stale revisions: sales-config expects product-facts ${salesConfig.product_facts_revision}, found ${productFacts.revision}`);
+  }
+  if (!salesConfig) warnings.push('sales-config.json not found: purchase disabled, price pending');
+  if (!productFacts) warnings.push('product-facts.json not found: page count pending, purchase disabled');
+
+  const availability = purchase.enabled ? 'available' : book.availability;
+
+  return { ...book, price, specs, purchase, availability, warnings };
+}

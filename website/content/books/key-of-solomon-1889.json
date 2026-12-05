@@ -1,0 +1,96 @@
+{
+  "id": "key-of-solomon-1889",
+  "slug": "key-of-solomon-1889",
+  "public": true,
+  "order": 1,
+  "availability": "in_preparation",
+  "title": "The Key of Solomon the King",
+  "subtitle": "Clavicula Salomonis",
+  "editionLine": "A facsimile of the 1889 first English edition",
+  "marketingTitle": "The Key of Solomon — The 1889 Archive Edition",
+  "marketingTitleStatus": "provisional",
+  "creator": "S. Liddell MacGregor Mathers",
+  "creatorRole": "Translator and editor",
+  "shortDescription": "The first English translation of the most influential Solomonic grimoire, as Mathers published it in London in 1889: his introduction, notes, figures and fifteen plates of pentacles, reproduced page by page.",
+  "keywords": ["Key of Solomon", "Clavicula Salomonis", "Mathers", "grimoire", "facsimile", "1889", "Western esotericism", "Golden Dawn"],
+  "cover": null,
+  "coverNote": "The cover design is in production and will be shown once it has been proofed in print.",
+  "heroImage": "preview/title-page.webp",
+  "heroImageAlt": "Title page of the 1889 edition: The Key of Solomon the King (Clavicula Salomonis), translated and edited by S. Liddell MacGregor Mathers, London, George Redway, 1889.",
+  "context": [
+    "The Key of Solomon (Clavicula Salomonis) is a handbook of ritual magic attributed by tradition to King Solomon. Versions of it circulated in manuscript across Europe from the fifteenth and sixteenth centuries onwards, in Latin, Italian, French and other languages, and it shaped much of the later Western grimoire tradition.",
+    "In 1889 Samuel Liddell MacGregor Mathers, who the year before had co-founded the Hermetic Order of the Golden Dawn, published the first English translation. He edited it from several manuscripts held in the British Museum and added an introduction, notes and plates of the pentacles.",
+    "Mathers’ edition became the standard English text and remains the version most readers encounter today. This edition reproduces that 1889 printing as it was published, rather than re-setting or modernising it."
+  ],
+  "originalEdition": {
+    "title": "The Key of Solomon the King (Clavicula Salomonis)",
+    "statement": "Now first translated and edited from ancient MSS. in the British Museum",
+    "editor": "S. Liddell MacGregor Mathers",
+    "publisher": "George Redway",
+    "place": "London",
+    "year": 1889,
+    "extent": "viii, 114 pages and xv leaves of plates; 26 cm",
+    "printRun": "Limited edition of 500 numbered copies",
+    "sourceCopy": "Digitised copy held by Wellcome Collection (b24884431)",
+    "rights": "Public Domain Mark (Wellcome Collection)",
+    "sources": [
+      {"label": "Wellcome Collection catalogue record", "url": "https://wellcomecollection.org/works/xhh2qvud", "checked": "2026-12-05"},
+      {"label": "Internet Archive copy of the same scan", "url": "https://archive.org/details/b24884431", "checked": "2026-12-05"}
+    ]
+  },
+  "whatItIs": [
+    "A page-by-page facsimile of the 1889 London edition, including Mathers’ introduction, notes, figures and plates.",
+    "Printed as a hardcover close to the original page size, so the pentacles and the Hebrew lettering stay legible at their intended scale.",
+    "Built from an identified, publicly documented source copy."
+  ],
+  "whatItIsNot": [
+    "Not a new translation, and not a modernised or re-typeset text.",
+    "Not an annotated study edition. It contains no new commentary.",
+    "Not one of the 500 original copies, and not a limited edition. It is printed on demand."
+  ],
+  "restoration": {
+    "status": "in_progress",
+    "statusLabel": "Restoration audit in progress",
+    "principles": [
+      "Every page is compared against the source scan before any change is made.",
+      "Scan artefacts (dust, shadows, library marks introduced by digitisation) may be reduced. Text, figures and plates are not redrawn, retouched into new shapes or replaced.",
+      "Blank pages that belong to the original book are kept.",
+      "No AI-generated or ‘enhanced’ imagery is used to invent detail that is not in the source.",
+      "Every intervention is logged, and the page-by-page record will be published here before release."
+    ],
+    "verifiedClaims": [],
+    "pendingNote": "Concrete restoration results (which pages, which interventions, which resolution) will be listed here only after the audit is complete and checked against a printed proof."
+  },
+  "specs": [
+    {"key": "format", "label": "Format", "value": "7 × 10 in (178 × 254 mm)", "status": "provisional"},
+    {"key": "binding", "label": "Binding", "value": "Hardcover, printed case wrap, matte", "status": "provisional"},
+    {"key": "paper", "label": "Paper", "value": "Cream, uncoated (60#)", "status": "provisional"},
+    {"key": "printing", "label": "Printing", "value": "Black and white", "status": "provisional"},
+    {"key": "pages", "label": "Pages", "value": null, "status": "pending"},
+    {"key": "isbn", "label": "ISBN", "value": "None (sold directly through the Lulu bookstore)", "status": "provisional"},
+    {"key": "language", "label": "Language", "value": "English (1889 text)", "status": "confirmed"},
+    {"key": "production", "label": "Production", "value": "Printed and bound on demand by Lulu", "status": "provisional"}
+  ],
+  "preview": [
+    {"src": "preview/title-page.webp", "alt": "Title page of the 1889 Redway edition.", "caption": "Title page", "kind": "source_scan"},
+    {"src": "preview/preface.webp", "alt": "First page of Mathers’ preface, set in the original 1889 typography.", "caption": "Preface, first page", "kind": "source_scan"},
+    {"src": "preview/plate-ii.webp", "alt": "Plate II, showing magical characters and two circular pentacles with Hebrew lettering.", "caption": "Plate II, pentacles", "kind": "source_scan"}
+  ],
+  "previewNote": "These images are taken from the 1889 source scan (Wellcome Collection, Public Domain Mark). Pages from the finished edition will replace them once the restoration has been proofed in print.",
+  "pricing": {
+    "currency": "USD",
+    "amount": null,
+    "status": "pending"
+  },
+  "purchase": {
+    "provider": "lulu",
+    "url": null
+  },
+  "faq": [
+    {"q": "The scan is free online. Why would I buy this?", "a": "If you only want to read the text, the free scan or an inexpensive paperback will do, and we say so plainly. This edition is for readers who want the 1889 book as a physical object: near the original page size, with plates that are legible in print, from a documented source, with every change to the pages on record."},
+    {"q": "Is this an original 1889 copy?", "a": "No. It is a modern facsimile printed on demand. The 1889 edition was limited to 500 numbered copies; this is not one of them and is not a limited edition."},
+    {"q": "Is the text modernised or annotated?", "a": "No. It is Mathers’ 1889 text and plates as printed. There is no new commentary."},
+    {"q": "Who prints and ships it?", "a": "Each copy is printed and bound to order by Lulu. Checkout, payment, printing and delivery are handled by Lulu. See ‘Ordering & shipping’ for details."},
+    {"q": "When will it be available?", "a": "After the restoration audit, a printed proof and final approval. We will not take orders before then, and we will not announce a date we cannot keep."}
+  ]
+}

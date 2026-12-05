@@ -1,0 +1,79 @@
+# HANDOFF — Agent 01 (Brand & Website)
+
+- **Datum / Revision:** 05.12.2026 · r1
+- **Status:** NEEDS OWNER DECISION (Website lokal fertig und getestet; Name, Domain, Rechtstexte, Altseite brauchen Eigentümerentscheidungen)
+- **Arbeitsbereich:** `website/`, `local-artifacts/website/` · Branch `claude/project-thread-8vj1ll`
+
+## Eingaben
+
+- `README_START.md`, `PUBLISHING_MASTERPLAN.md`, `agents/AGENT_01_BRAND_AND_WEBSITE.md` (vom Gerät des Nutzers gelesen; GitHub-Repo war leer)
+- Altes Repo `emfau88/keyofsolomon` (lesend geklont), Live-Seite (im Browser des Nutzers geprüft)
+- Agent 02: `commerce/sales-config.json` r1, `print-spec.json` r1, `HANDOFF.md`, `pricing-analysis.md`, `product-metadata.md`, `legal-tax-checklist.md`
+- Agent 03: `book/product-facts.json` **noch nicht vorhanden**
+
+## Tatsächlich erledigt
+
+1. Audit der Altseite → `legacy-audit.md`. **P0:** Seite ist live mit aktivem Whop-Checkout, „Available now“ und KI-Mockups (eines mit Cover-Text „The King of the Lemons“). Eigentümer am 05.12. gewarnt.
+2. Wettbewerb und Marktfrage → `market-and-positioning.md` (11 Anbieter, Preise mit Quelle).
+3. 120 .com-Domains per Verisign RDAP, Verlags-/Firmensuche, TMview (teilweise) → `brand-decision.md`: 10 bewertete Namen, 8 dokumentiert verworfen, 3 Finalisten, Empfehlung Rushlight Editions.
+4. Drei visuelle Konzepte mit Signet, Wortmarke, Lockup (SVG, reproduzierbar per Skript), Favicon für den Favoriten.
+5. Designsystem inkl. Cover-Richtlinien → `design-system.md`.
+6. Statische Website (Node, keine Laufzeitabhängigkeiten): Home, Katalog, Produktseite `/books/key-of-solomon-1889/`, About, Edition Standards, Ordering & Shipping, Contact, 3 Rechtstext-Entwürfe, 404, interne Markenvergleichsseite (nur Preview).
+7. Wiederverwendbare Buchdaten (`content/books/*.json`) + Test-Fixture für Titel 2.
+8. Zentraler Kauf-Adapter mit 4 Gates (verifizierte Sales-Config, druckfertige Produktdaten, konsistente Revisionen, Eigentümerfreigabe in `release/approvals.json`), Allowlist-Export der öffentlichen Felder.
+9. SEO/Technik: Titles, Descriptions, OG, JSON-LD `Book` ohne erfundene Angebote, noindex + robots-Sperre bis Launch, canonical/Sitemap erst mit Domain, `_headers` mit CSP, keine Fremd-Requests, keine Cookies.
+10. Tests: 18 Unit/Build-Tests + 44 E2E-Prüfungen mit axe, alle grün → `test-report.md`. Screenshots in `screenshots/`.
+11. Hosting-Recherche → `hosting-options.md` (Empfehlung Cloudflare Pages + Cloudflare Registrar, ca. 11–13 €/Jahr).
+
+## Dateien
+
+Siehe Tabelle in `README.md`. Code: `scripts/build.mjs`, `scripts/serve.mjs`, `lib/purchase.mjs`, `lib/public-data.mjs`, `src/templates/*.mjs`, `src/styles/main.css`, `src/js/site.js`, `site.config.json`, `release/approvals.json`.
+
+## Lokaler Preview
+
+```bash
+cd website && npm install && npm run preview   # http://localhost:4173/
+```
+Mit Agent-02-Daten: vorher `commerce/` neben `website/` legen (oder `EMFAU_COMMERCE_DIR` setzen).
+
+## Unbequeme Wahrheiten
+
+1. **Die alte Seite ist ein aktives Risiko**, nicht nur ein altes Design. Sie verkauft heute ein Buch, das es noch nicht gibt.
+2. **„Collector’s Edition“ ist mit Lulu-POD nicht haltbar.** Kein Leinen, keine Prägung bei 7×10 (Agent 02). Sammler zahlen 79–110 $ für Handwerk, das wir nicht liefern. Positionierung deshalb: vertrauenswürdige Leseausgabe.
+3. **Das einzige echte Alleinstellungsmerkmal ist das öffentliche Restaurierungsprotokoll** plus sichtbare Vorher/Nachher-Belege. Ohne Lieferung von Agent 03 ist die Produktseite inhaltlich halb leer und darf „restored“ nicht behaupten. Ich habe den Marketingtitel deshalb vorläufig auf „The 1889 Archive Edition“ geändert (ohne „Restored“).
+4. **Ohne Amazon und ohne Reichweite ist die schönste Seite wertlos.** Traffic-Plan und der von Agent 02 vorgeschlagene editorische Mehrwert (Einleitung, Register) sind wichtiger als weiteres Design.
+5. **Repo ist öffentlich.** Damit sind auch Markenrecherche, Wettbewerbsanalyse und diese Notizen öffentlich lesbar. Masterplan verlangt privat.
+
+## Annahmen (nicht bestätigt)
+
+- Rechtsträger-Bezeichnung „Emfau Works“ im Footer und Impressum, Land Deutschland.
+- Signatur auf der Titelseite stammt aus dem Vorbesitz der Scanvorlage (lesbar „Hermann Gollancz“).
+- Cloudflare-Bedingungen erlauben kommerzielle statische Seiten (vor Vertragsschluss lesen).
+
+## Offene Risiken
+
+- **P0:** Altseite live mit Checkout (Eigentümer).
+- **P0:** Repo öffentlich.
+- **P1:** Markenrecherche unvollständig (TMview instabil, DPMA nicht abgefragt), rushlightpress.com kürzlich von Dritten registriert.
+- **P1:** Rechtstexte nur Entwürfe mit Platzhaltern.
+- **P2:** Vorschaubilder stammen aus dem alten Export, nicht aus der verifizierten Restaurierung.
+
+## Entscheidungen für dich
+
+1. Altseite/Whop jetzt abschalten (dein Repo, dein Konto).
+2. Markenname wählen (Empfehlung Rushlight Editions) und verbindliche Markenrecherche beauftragen oder selbst in DPMAregister/TMview prüfen.
+3. Domain freigeben (z. B. rushlighteditions.com, ca. 11 $/Jahr) — ich registriere nichts.
+4. Repo auf privat stellen.
+5. Kontakt-E-Mail festlegen (öffentliche Geschäftsadresse; Impressumsdaten trägst du selbst ein).
+
+## Übergabe an andere Agenten
+
+- **Agent 03:** Bitte `book/product-facts.json` mit `revision`, `page_count`, `status` und `preview_asset_paths` für 3–6 freigegebene Vorschauseiten, idealerweise 2 Vorher/Nachher-Ausschnitte einer Tafel (WebP, ca. 1100×1600). Außerdem eine kurze, belegbare Liste der Eingriffe für `restoration.verifiedClaims`. Cover-Richtlinien stehen in `website/design-system.md`. Hinweis: Die Titelseite des Scans trägt eine Vorbesitzer-Signatur; bitte bewusst entscheiden.
+- **Agent 02:** Die Website zeigt Versand „ab“ aus `shipping_examples` (Mail, US/DE/GB) mit Datum und Hinweis „final at checkout“, sonst nur Allowlist-Felder. Bitte `product_facts_revision` setzen, sobald Agent 03 liefert, und Imprint-Name nach Markenentscheidung in die Lulu-Metadaten übernehmen.
+
+## Nächste konkrete Arbeit
+
+1. Nach Markenentscheidung: `site.config.json` umstellen, ggf. Konzept 2/3 ausarbeiten.
+2. Nach `product-facts.json`: Seitenzahl, Vorschau, Restaurierungsbelege einbauen; Build zeigt Revisionskonflikte an.
+3. Nach Probedruck: echte Fotos, OG-Bild 1200×630.
+4. Nach Launch-Freigabe: Domain/Hosting-Setup, `launchReady`, Kauf-CTA über `approvals.json`, Test bis zur Lulu-Seite ohne Kauf.

@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+// Static site build. Zero runtime dependencies.
+//
+//   node scripts/build.mjs            -> public build into dist/
+//   node scripts/build.mjs --preview  -> preview build into dist-preview/ (adds
+//                                        internal brand page, shows provisional price)
+//   --fixtures                         -> also render test fixtures (tests only)
+//   --out <dir>                        -> custom output directory
+//
+// Hand-off files are read from paths in site.config.json (relative to website/),
+// overridable with EMFAU_COMMERCE_DIR / EMFAU_BOOK_DIR.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, cpSync, rmSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { layout } from '../src/templates/layout.mjs';
+import * as P from '../src/templates/pages.mjs';
+import * as I from '../src/templates/info.mjs';
+import { brandPage } from '../src/templates/brand.mjs';
+import { buildPublicBook } from '../lib/public-data.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+export function readJson(p) {
+  if (!p || !existsSync(p)) return null;
+  return JSON.parse(readFileSync(p, 'utf8'));
+}
+
+export function loadHandoffs(config, env = process.env) {
+  const commerceDir = env.EMFAU_COMMERCE_DIR;
+  const bookDir = env.EMFAU_BOOK_DIR;
+  const salesPath = commerceDir ? join(commerceDir, 'sales-config.json') : resolve(ROOT, config.handoffs.salesConfig);
+  const factsPath = bookDir ? join(bookDir, 'product-facts.json') : resolve(ROOT, config.handoffs.productFacts);
+  return {
+    salesConfig: readJson(salesPath),
+    productFacts: readJson(factsPath),
+    paths: { salesPath, factsPath },
+  };
+}
+
+export function loadBooks({ fixtures = false } = {}) {
+  const dirs = [join(ROOT, 'content/books')];
+  if (fixtures) dirs.push(join(ROOT, 'content/fixtures'));
+  const books = [];
+  for (const d of dirs) {
+    for (const f of readdirSync(d).filter((x) => x.endsWith('.json')).sort()) {
+      const b = JSON.parse(readFileSync(join(d, f), 'utf8'));
+      if (!fixtures && (b.public !== true || b.fixture)) continue;
+      books.push(b);
+    }
+  }
+  return books.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+export function build({ preview = false, fixtures = false, out, env = process.env, configOverride, approvalsPath } = {}) {
+  const config = configOverride || JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
+  const approvals = readJson(approvalsPath || join(ROOT, 'release/approvals.json')) || {};
+  const mode = preview ? 'preview' : 'public';
+  const outDir = resolve(ROOT, out || (preview ? 'dist-preview' : 'dist'));
+  const { salesConfig, productFacts, paths } = loadHandoffs(config, env);
+  const ctx = { config, mode };
+  const log = [];
+
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+
+  const books = loadBooks({ fixtures }).map((b) => {
+    // Hand-off files describe one product each; apply only to the matching id.
+    const sc = salesConfig?.product_id === b.id ? salesConfig : null;
+    const pf = productFacts?.product_id === b.id ? productFacts : null;
+    const pb = buildPublicBook(b, { salesConfig: sc, productFacts: pf, approvals, mode });
+    for (const w of pb.warnings) log.push(`[${b.id}] ${w}`);
+    log.push(`[${b.id}] purchase ${pb.purchase.enabled ? 'ENABLED' : 'disabled'}${pb.purchase.enabled ? '' : ': ' + pb.purchase.reasons.join(', ')}`);
+    return pb;
+  });
+
+  const pages = [];
+  const add = (path, opts) => pages.push({ path, html: layout(ctx, { path, ...opts }) });
+  const ogDefault = books[0] ? `/assets/${books[0].heroImage}` : null;
+
+  add('/', { title: config.brand.name, description: config.brand.description, body: P.home(ctx, books), ogImage: ogDefault });
+  add('/books/', { title: 'Catalogue', description: `Editions published by ${config.brand.name}.`, body: P.catalogue(ctx, books), ogImage: ogDefault });
+  for (const b of books) {
+    add(`/books/${b.slug}/`, {
+      title: `${b.title} (${b.originalEdition.year} facsimile)`,
+      description: b.shortDescription,
+      body: P.product(ctx, b),
+      ogImage: `/assets/${b.heroImage}`,
+      jsonLd: P.productJsonLd(ctx, b),
+      noindex: !!b.fixture,
+    });
+  }
+
+  const shipping = (salesConfig?.shipping_examples || [])
+    .filter((s) => s.method === 'Mail')
+    .map((s) => ({ country: { US: 'United States', DE: 'Germany', GB: 'United Kingdom' }[s.country] || s.country, amount: `${s.amount.toFixed(2)} ${s.currency}`, days: s.days, date: (salesConfig.checked_at || '').slice(0, 10) }));
+
+  add('/about/', { title: 'About', description: `About ${config.brand.name}.`, body: I.about(ctx) });
+  add('/edition-standards/', { title: 'Edition standards', description: 'How we reproduce historical books: one identified source, facsimile not re-setting, every change on record.', body: I.standards(ctx) });
+  add('/ordering/', { title: 'Ordering & shipping', description: 'How ordering, printing and delivery work.', body: I.ordering(ctx, books, shipping) });
+  add('/contact/', { title: 'Contact', description: `Contact ${config.brand.name}.`, body: I.contact(ctx) });
+  add('/legal/imprint/', { title: 'Legal notice', description: 'Legal notice (Impressum).', body: I.imprint(ctx), noindex: true });
+  add('/legal/privacy/', { title: 'Privacy policy', description: 'Privacy policy.', body: I.privacy(ctx), noindex: true });
+  add('/legal/terms/', { title: 'Terms & consumer information', description: 'Terms and consumer information.', body: I.terms(ctx), noindex: true });
+  if (preview) add('/internal/brand/', { title: 'Brand concepts (internal)', description: 'Internal brand comparison.', body: brandPage(ctx), noindex: true });
+
+  for (const p of pages) {
+    const dir = join(outDir, p.path);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), p.html);
+  }
+  writeFileSync(join(outDir, '404.html'), layout(ctx, { path: '/404', title: 'Page not found', description: 'Page not found.', body: I.notFound(), noindex: true }));
+
+  // Static assets: copy only what the site needs (no legacy, no PDFs).
+  cpSync(join(ROOT, 'src/styles'), join(outDir, 'styles'), { recursive: true });
+  cpSync(join(ROOT, 'src/js'), join(outDir, 'js'), { recursive: true });
+  cpSync(join(ROOT, 'src/assets/fonts'), join(outDir, 'assets/fonts'), { recursive: true, filter: (s) => !s.endsWith('.txt') || s.includes('OFL') });
+  cpSync(join(ROOT, 'src/assets/preview'), join(outDir, 'assets/preview'), { recursive: true });
+  const brandSrc = join(ROOT, 'src/assets/brand');
+  if (preview) cpSync(brandSrc, join(outDir, 'assets/brand'), { recursive: true });
+  else cpSync(join(brandSrc, config.brand.concept), join(outDir, 'assets/brand', config.brand.concept), { recursive: true });
+
+  // robots / sitemap: sitemap only with a real domain; robots blocks all until launch.
+  const base = config.site.baseUrl ? config.site.baseUrl.replace(/\/$/, '') : null;
+  if (config.site.launchReady && base) {
+    writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+    const urls = pages.filter((p) => !p.path.startsWith('/legal/') && !p.path.startsWith('/internal/')).map((p) => `<url><loc>${base}${p.path}</loc></url>`).join('');
+    writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);
+  } else {
+    writeFileSync(join(outDir, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  }
+  // Cloudflare Pages / Netlify compatible security headers.
+  writeFileSync(join(outDir, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${config.site.launchReady ? '' : '  X-Robots-Tag: noindex, nofollow\n'}`);
+
+  return { outDir, pages: pages.map((p) => p.path), books, log, paths };
+}
+
+// CLI
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const outIdx = args.indexOf('--out');
+  const res = build({ preview: args.includes('--preview'), fixtures: args.includes('--fixtures'), out: outIdx >= 0 ? args[outIdx + 1] : undefined });
+  console.log(`Built ${res.pages.length} pages into ${res.outDir}`);
+  console.log(`Hand-offs: sales-config=${existsSync(res.paths.salesPath) ? res.paths.salesPath : 'MISSING'} · product-facts=${existsSync(res.paths.factsPath) ? res.paths.factsPath : 'MISSING'}`);
+  for (const l of res.log) console.log('  ' + l);
+}
