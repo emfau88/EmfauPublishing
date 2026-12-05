@@ -18,6 +18,7 @@ import * as P from '../src/templates/pages.mjs';
 import * as I from '../src/templates/info.mjs';
 import { brandPage } from '../src/templates/brand.mjs';
 import { buildPublicBook } from '../lib/public-data.mjs';
+import { loadPhotoManifest, resolvePhotos } from '../lib/photos.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -84,13 +85,24 @@ export function build({ preview = false, fixtures = false, out, env = process.en
       }
       log.push(`[${b.id}] edition preview: ${pb.editionImages.length} images (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
     }
+    // Real photographs of the printed copy (empty until the proof exists).
+    const photosRoot = env.EMFAU_PHOTOS_DIR || join(ROOT, 'content/photos');
+    const photosDir = join(photosRoot, b.id);
+    const ph = resolvePhotos(loadPhotoManifest(photosRoot, b.id), { photosDir, mode, currentRevision: pf?.revision || null });
+    for (const w of ph.warnings) log.push(`[${b.id}] ${w}`);
+    pb.photos = ph.photos;
+    pb.heroPhoto = ph.photos.find((x) => x.role === 'hero') || null;
+    pb.galleryPhotos = ph.photos.filter((x) => x.role === 'gallery');
+    const og = ph.photos.find((x) => x.role === 'og' && !x.internal) || (pb.heroPhoto && !pb.heroPhoto.internal ? pb.heroPhoto : null);
+    pb.ogImagePath = og ? `/assets/${og.src}` : `/assets/${b.heroImage}`;
+    log.push(`[${b.id}] product photos: ${ph.photos.length}${ph.photos.some((x) => x.internal) ? ' (some NOT approved, preview build only)' : ''}`);
     log.push(`[${b.id}] purchase ${pb.purchase.enabled ? 'ENABLED' : 'disabled'}${pb.purchase.enabled ? '' : ': ' + pb.purchase.reasons.join(', ')}`);
     return pb;
   });
 
   const pages = [];
   const add = (path, opts) => pages.push({ path, html: layout(ctx, { path, ...opts }) });
-  const ogDefault = books[0] ? `/assets/${books[0].heroImage}` : null;
+  const ogDefault = books[0] ? books[0].ogImagePath : null;
 
   add('/', { title: config.brand.name, description: config.brand.description, body: P.home(ctx, books), ogImage: ogDefault });
   add('/books/', { title: 'Catalogue', description: `Editions published by ${config.brand.name}.`, body: P.catalogue(ctx, books), ogImage: ogDefault });
@@ -99,7 +111,7 @@ export function build({ preview = false, fixtures = false, out, env = process.en
       title: `${b.title} (${b.originalEdition.year} facsimile)`,
       description: b.shortDescription,
       body: P.product(ctx, b),
-      ogImage: `/assets/${b.heroImage}`,
+      ogImage: b.ogImagePath,
       jsonLd: P.productJsonLd(ctx, b),
       noindex: !!b.fixture,
     });
@@ -133,6 +145,10 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   for (const b of books) for (const img of b.editionImages || []) {
     mkdirSync(join(outDir, 'assets/edition'), { recursive: true });
     cpSync(img.from, join(outDir, 'assets', img.src));
+  }
+  for (const b of books) for (const ph of b.photos || []) {
+    mkdirSync(join(outDir, 'assets/photos'), { recursive: true });
+    cpSync(ph.from, join(outDir, 'assets', ph.src));
   }
   const brandSrc = join(ROOT, 'src/assets/brand');
   if (preview) cpSync(brandSrc, join(outDir, 'assets/brand'), { recursive: true });

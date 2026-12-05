@@ -87,3 +87,9 @@ Mit Agent-02-Daten: vorher `commerce/` neben `website/` legen (oder `EMFAU_COMME
 2. Nach `product-facts.json`: Seitenzahl, Vorschau, Restaurierungsbelege einbauen; Build zeigt Revisionskonflikte an.
 3. Nach Probedruck: echte Fotos, OG-Bild 1200×630.
 4. Nach Launch-Freigabe: Domain/Hosting-Setup, `launchReady`, Kauf-CTA über `approvals.json`, Test bis zur Lulu-Seite ohne Kauf.
+
+## r3: Slots für Produktfotos (05.12.)
+- `content/photos/key-of-solomon-1889.json` enthält 7 leere Slots (hero, gallery, og). Vorgaben und Einbau stehen in `photo-brief.md`.
+- `lib/photos.mjs` prüft jeden Slot: Datei vorhanden, alt und caption gesetzt, Freigabe mit Freigebendem, Datum und gedruckter Revision. Die Bildgröße liest das Modul aus dem Dateikopf.
+- Freigegebene Fotos ersetzen das digitale Hauptbild auf der Produktseite, der Startseite und im Katalog. Dazu kommen der Abschnitt "The printed book", og:image und das image-Feld im JSON-LD. Nicht freigegebene Fotos erscheinen nur im Preview-Build, mit Hinweis.
+- Kaufsperre unverändert. 28 Unit-Tests (7 neue) und 44 E2E-Prüfungen sind grün.

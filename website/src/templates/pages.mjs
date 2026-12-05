@@ -29,6 +29,15 @@ function record(rows) {
   return `<dl class="record">${rows.filter((r) => r[1] != null && r[1] !== '').map(([k, v, tag]) => `<div><dt>${esc(k)}</dt><dd>${v}${tag ? ` <span class="tag tag--${tag}">${TAG[tag]}</span>` : ''}</dd></div>`).join('')}</dl>`;
 }
 
+// ---------------------------------------------------------------- product photos
+const INTERNAL_PHOTO = '<p class="internal-flag" role="note">Internal preview: this photograph is not yet approved for publication.</p>';
+export function photoFigure(p, { priority = false, cls = 'photo' } = {}) {
+  return `<figure class="${cls}">
+      <img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}"${priority ? ' fetchpriority="high"' : ' loading="lazy"'}>
+      <figcaption>${esc(p.caption)}</figcaption>${p.internal ? INTERNAL_PHOTO : ''}
+    </figure>`;
+}
+
 // ---------------------------------------------------------------- home
 export function home(ctx, books) {
   const first = books[0];
@@ -41,10 +50,10 @@ export function home(ctx, books) {
       <p class="lede">We reproduce significant historical books from identified source copies, change only what the scan damaged, and record every change. The result is a physical edition you can trust and keep.</p>
       <p><a class="btn" href="/books/${esc(first.slug)}/">See the first edition</a> <a class="btn btn--ghost" href="/edition-standards/">Our edition standards</a></p>
     </div>
-    <figure class="plate">
+    ${first.heroPhoto ? photoFigure(first.heroPhoto, { priority: true }) : `<figure class="plate">
       <img src="/assets/${esc(first.heroImage)}" alt="${esc(first.heroImageAlt)}" width="1083" height="1600" fetchpriority="high">
       <figcaption>${esc(first.originalEdition.publisher)}, ${esc(first.originalEdition.place)}, ${esc(first.originalEdition.year)}. Title page from the source scan.</figcaption>
-    </figure>
+    </figure>`}
   </div>
 </section>
 
@@ -70,7 +79,7 @@ export function home(ctx, books) {
 function catalogueGrid(books) {
   const cards = books.map((b) => `
     <a class="card" href="/books/${esc(b.slug)}/">
-      <figure class="plate"><img src="/assets/${esc(b.heroImage)}" alt="" width="1083" height="1600" loading="lazy"></figure>
+      ${b.heroPhoto && !b.heroPhoto.internal ? `<figure class="photo"><img src="/assets/${esc(b.heroPhoto.src)}" alt="" width="${b.heroPhoto.width}" height="${b.heroPhoto.height}" loading="lazy"></figure>` : `<figure class="plate"><img src="/assets/${esc(b.heroImage)}" alt="" width="1083" height="1600" loading="lazy"></figure>`}
       <div>
         <span class="card-meta">${esc(b.originalEdition.year)} · ${esc(b.creator)}</span>
         <h3>${esc(b.title)}</h3>
@@ -100,6 +109,7 @@ function fold(id, title, inner, { openWide = false } = {}) {
 }
 
 function heroVisual(b) {
+  if (b.heroPhoto) return photoFigure(b.heroPhoto, { priority: true });
   const imgs = b.editionImages || [];
   const left = imgs.find((i) => i.name === 'title-page.webp');
   const right = imgs.find((i) => i.meta.kind === 'plate');
@@ -173,6 +183,13 @@ export function product(ctx, b) {
     </div>
   </div>
 </section>
+${(b.galleryPhotos || []).length ? `
+<section class="section" id="printed-book">
+  <div class="wrap">
+    <div class="section-head"><span class="label">The printed book</span><h2>Photographs of the copy</h2><p class="muted">Unretouched photographs of a printed copy: cropping and exposure only.</p></div>
+    <div class="photo-grid" tabindex="0" role="region" aria-label="Photographs of the printed copy, scroll sideways on small screens">${b.galleryPhotos.map((p) => photoFigure(p)).join('')}</div>
+  </div>
+</section>` : ''}
 ${proof}
 <section class="section" id="preview">
   <div class="wrap">
@@ -224,6 +241,8 @@ export function productJsonLd(ctx, b) {
       sameAs: b.originalEdition.sources.map((s) => s.url),
     },
   };
+  const shots = (b.photos || []).filter((p) => !p.internal && p.role !== 'og');
+  if (shots.length) data.image = shots.map((p) => `${ctx.config.site.baseUrl || ''}/assets/${p.src}`);
   if (b.purchase.enabled && b.price.status === 'confirmed') {
     const amount = Number(String(b.price.display).replace(/[^0-9.]/g, ''));
     data.offers = { '@type': 'Offer', url: b.purchase.url, price: amount.toFixed(2), priceCurrency: b.pricing.currency, availability: 'https://schema.org/InStock' };
