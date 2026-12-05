@@ -53,7 +53,7 @@ Nicht tun: weitere Bücher, mehr Recherche, mehr Infrastruktur.
 
 Die drei Arbeitsbranches sind **voneinander unabhängige Historien** (je ein Root-Commit, kein gemeinsamer Vorfahr). Jeder Branch schreibt nur in sein eigenes Verzeichnis. Es gibt deshalb **keine Konflikte**, das Zusammenführen ist mit `--allow-unrelated-histories` trivial und hier geprüft.
 
-| Bereich | Branch | Commit | Sicherungs-Tag |
+| Bereich | Branch | Commit | Sicherungs-Tag (nur im Bundle) |
 |---|---|---|---|
 | 03 Buch (`book/`) | `claude/project-thread-2ftqib` (derzeit Standard-Branch des Repos) | `56ca980` | `backup/2026-12-05/agent03-book` |
 | 02 Commerce (`commerce/`) | `agent-02/commerce` | `2f1617f` | `backup/2026-12-05/agent02-commerce` |
@@ -61,6 +61,8 @@ Die drei Arbeitsbranches sind **voneinander unabhängige Historien** (je ein Roo
 | Integration + dieser Status | `claude/project-thread-lfc3ys` | siehe Branch | – |
 
 Es gibt keinen `main`. Standard-Branch ist zufällig der Branch von Agent 03.
+
+**Sicherung:** Tags lassen sich aus dieser Umgebung nicht nach GitHub pushen (Zugriff verweigert). Gesichert ist deshalb doppelt: (a) der Integrationsbranch enthält alle drei Commits als Vorfahren, (b) ein Git-Bundle mit allen Branches und den Tags liegt in den Projektdateien unter `emfau/backup/emfaupublishing-2026-12-05.bundle`. Wer die Tags auf GitHub will: Bundle klonen und `git push origin --tags` von Deinem PC.
 
 ### Integrationsstrategie
 
