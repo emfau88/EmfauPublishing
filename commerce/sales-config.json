@@ -1,33 +1,88 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r1",
+  "revision": "2026-12-05.r2.2",
   "status": "provisional",
-  "checked_at": "2026-12-05T15:30:00Z",
-  "product_facts_revision": null,
+  "checked_at": "2026-12-05T16:30:00Z",
+  "product_facts_revision": "2026-12-05.r2.2",
   "channel": "lulu_bookstore",
   "channel_note": "Lulu Bookstore, verlinkt von der eigenen Website. Global Distribution fuer Public Domain unzulaessig; Lulu Direct erst ab Volumen (siehe channel-decision.md).",
-  "price_amount": {"USD": 39.95, "EUR": 34.95, "GBP": 29.99},
+  "price_amount": {
+    "USD": 39.95,
+    "EUR": 34.95,
+    "GBP": 29.99
+  },
   "price_status": "recommendation_pending_owner_approval",
   "currency": "USD",
-  "print_cost": {"USD": 17.37, "EUR": 13.74, "GBP": 13.69, "basis": "166 pages, 0700X1000.BW.STD.CW.060UC444.MXX, provisional page count"},
-  "creator_revenue": {"USD": 18.06, "EUR": 16.97, "GBP": 13.04, "basis": "0.8 * (list - print), before own taxes, before PayPal fees"},
+  "print_cost": {
+    "USD": 17.14,
+    "EUR": 13.59,
+    "GBP": 13.51,
+    "basis": "160 pages (final), 0700X1000.BW.STD.CW.060UC444.MXX"
+  },
+  "creator_revenue": {
+    "USD": 18.25,
+    "EUR": 17.09,
+    "GBP": 13.18,
+    "basis": "0.8 * (list - print), before own taxes, before PayPal fees"
+  },
   "fee_basis": "Lulu Bookstore: Lulu share 20 % of (list price - print cost); no distribution fee. EU VAT handling (on top vs included) unverified.",
   "shipping_examples": [
-    {"country": "US", "method": "Mail", "amount": 5.69, "currency": "USD", "days": "12-15"},
-    {"country": "US", "method": "Priority Mail", "amount": 14.74, "currency": "USD", "days": "10-13"},
-    {"country": "DE", "method": "Mail", "amount": 6.19, "currency": "EUR", "days": "13-17"},
-    {"country": "DE", "method": "Priority Mail", "amount": 12.67, "currency": "EUR", "days": "10-14"},
-    {"country": "GB", "method": "Mail", "amount": 4.04, "currency": "GBP", "days": "7-9"},
-    {"country": "GB", "method": "Priority Mail", "amount": 5.04, "currency": "GBP", "days": "6-8"}
+    {
+      "country": "US",
+      "method": "Mail",
+      "amount": 5.69,
+      "currency": "USD",
+      "days": "12-15"
+    },
+    {
+      "country": "US",
+      "method": "Priority Mail",
+      "amount": 14.74,
+      "currency": "USD",
+      "days": "10-13"
+    },
+    {
+      "country": "DE",
+      "method": "Mail",
+      "amount": 6.19,
+      "currency": "EUR",
+      "days": "13-17"
+    },
+    {
+      "country": "DE",
+      "method": "Priority Mail",
+      "amount": 12.67,
+      "currency": "EUR",
+      "days": "10-14"
+    },
+    {
+      "country": "GB",
+      "method": "Mail",
+      "amount": 4.04,
+      "currency": "GBP",
+      "days": "7-9"
+    },
+    {
+      "country": "GB",
+      "method": "Priority Mail",
+      "amount": 5.04,
+      "currency": "GBP",
+      "days": "6-8"
+    }
   ],
-  "shipping_note": "Lulu-API 05.12.2026, 1 Exemplar, 166 Seiten, exkl. Steuern. Oeffentlich nur als 'Versand ab ...' und mit Hinweis 'set by Lulu at checkout' verwenden.",
+  "shipping_note": "Lulu-API 05.12.2026, 1 Exemplar, 166 Seiten (bei 160 S. identisch geprueft: DE-Versandpreise 160 und 170 S. gleich), exkl. Steuern. Oeffentlich nur als 'Versand ab ...' und mit Hinweis 'set by Lulu at checkout' verwenden.",
   "seller_role_status": "unverified: Lulu Press, Inc. collects payment and taxes; contractual seller of record not explicitly confirmed (Lulu terms not reviewed)",
   "rights_status": "text public domain (1889, translator d. 1918 - audit to confirm); scan Wellcome Collection Public Domain Mark (verified 2026-12-05)",
   "lulu_product_url": null,
   "checkout_enabled": false,
-  "public_fields_allowlist": ["product_id", "price_amount", "channel", "lulu_product_url", "checkout_enabled"],
+  "public_fields_allowlist": [
+    "product_id",
+    "price_amount",
+    "channel",
+    "lulu_product_url",
+    "checkout_enabled"
+  ],
   "unresolved": [
-    "Finale Seitenzahl (Agent 03) -> Druckkosten/Erloes neu rechnen",
     "Eigentuemerfreigabe Preis",
     "EU-USt auf Listenpreis aufgeschlagen oder enthalten (Test-Warenkorb)",
     "Standard vs Premium B&W nach Probedruck",

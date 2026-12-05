@@ -3,6 +3,8 @@
 Stand 05.12.2026 · Basis: 166 Seiten (Annahme bis Agent 03 die finale Seitenzahl liefert) · 7×10 Casewrap matt, 60# Creme
 Rohdaten: `cost-model.csv` (erzeugt mit `tools/build_cost_model.py`), Lulu-Werte in `print-spec-evidence.md`.
 
+> **Update r2 (05.12.2026, 160 Seiten final laut product-facts r2):** Druck Std B&W 17,14 USD / 13,59 EUR / 13,51 GBP; Premium 19,06 / 15,75 / 15,83. Erlös im Bookstore bei der Empfehlung: **39,95 USD → 18,25 USD · 34,95 EUR → 17,09 EUR · 29,99 GBP → 13,18 GBP** (Std B&W). Premium: 16,71 USD / 15,36 EUR / 11,33 GBP. Die Tabellen unten stehen noch auf 166 Seiten; `cost-model.csv` ist auf 160 aktualisiert. Preisempfehlung unverändert.
+
 ## 1. Kostenbasis (F = Lulu, Abruf 05.12.2026)
 
 | Position | USD | EUR | GBP | Status |
