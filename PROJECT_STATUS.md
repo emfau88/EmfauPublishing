@@ -33,7 +33,7 @@ Stand: 05.12.2026, 16:40 Uhr (MEZ). Ziel: ein physisches, verkaufsfähiges Buch,
 ## Deine Entscheidungen
 
 1. **Altseite stoppen** (dringend): Whop-Produkt pausieren und "Available now" entfernen bzw. GitHub Pages des Altrepos deaktivieren. Prüfen, ob es bereits Käufe gab, und diese erstatten.
-2. **Standard-Branch auf `main` umstellen** (GitHub, Settings > General > Default branch).
+2. **Standard-Branch auf `main`**: zurückgestellt, siehe Git-Stand. `main` gilt trotzdem.
 3. **Preis und Kanal** freigeben (39,95 USD, Lulu Bookstore) oder ablehnen. Kann warten, bis die echte Seitenzahl da ist.
 4. **MwSt-Test im Lulu-Checkout** (inklusive oder exklusive) selbst durchklicken, wie mit Agent 02 vereinbart.
 5. **Probeexemplar** bestellen, sobald die Druck-PDF den Preflight besteht (kostenpflichtig, braucht Deine Freigabe).
@@ -61,14 +61,15 @@ Die drei Arbeitsbranches sind **voneinander unabhängige Historien** (je ein Roo
 | 01 Website (`website/`) | `claude/project-thread-8vj1ll` | `2d66606` (r1-Sicherung: `748a5c1`) | `backup/2026-12-05/agent01-website` |
 | Integration + dieser Status | `claude/project-thread-lfc3ys` | siehe Branch | – |
 
-`main` ist angelegt (05.12.2026, mit Freigabe) und enthält alle drei Bereiche. Standard-Branch ist noch `claude/project-thread-2ftqib`, bis Du ihn in den Repo-Einstellungen auf `main` umstellst. Die leeren mobilen Vorschaubilder waren ein Screenshot-Timing-Problem und sind in `2d66606` behoben.
+`main` ist angelegt (05.12.2026, mit Freigabe) und enthält alle drei Bereiche. Standard-Branch auf GitHub ist noch `claude/project-thread-2ftqib` (Umstellung gescheitert, zurückgestellt). Die leeren mobilen Vorschaubilder waren ein Screenshot-Timing-Problem und sind in `2d66606` behoben.
 
 **Sicherung:** Tags lassen sich aus dieser Umgebung nicht nach GitHub pushen (Zugriff verweigert). Gesichert ist deshalb doppelt: (a) der Integrationsbranch enthält alle drei Commits als Vorfahren, (b) ein Git-Bundle mit allen Branches und den Tags liegt in den Projektdateien unter `emfau/backup/emfaupublishing-2026-12-05.bundle`. Wer die Tags auf GitHub will: Bundle klonen und `git push origin --tags` von Deinem PC.
 
 ### Integrationsstrategie
 
 1. Integrationsbranch `claude/project-thread-lfc3ys` = alle drei Branches per Merge-Commit zusammengeführt plus diese Datei. Keine Historie umgeschrieben, nichts gelöscht. Tests auf dem zusammengeführten Stand: Website 18/18, Buch 9/9 (inkl. `a917d2f`).
-2. Erledigt: `main` aus diesem Stand angelegt. Offen: in den Repo-Einstellungen als Standard-Branch setzen (Du).
+2. Erledigt: `main` aus diesem Stand angelegt. **`main` ist die verbindliche Entwicklungsgrundlage, unabhängig von der GitHub-Standard-Branch-Einstellung.** Neue Branches zweigen explizit von `main` ab, Pull Requests zielen explizit auf `main`.
+   Standard-Branch-Umstellung ist zurückgestellt (05.12.2026). Fehlversuche: (a) aus der Cloud-Umgebung `gh api -X PATCH …` und `gh repo edit emfau88/EmfauPublishing --default-branch main` → `HTTP 403: Repository settings writes are not permitted through this proxy.`; (b) auf dem PC des Nutzers (gh als emfau88, Admin) blockiert die Auto-Modus-Sicherheitsprüfung von Claude Code den Befehl; (c) im Browser durch den Nutzer → GitHub meldet `Could not change the default branch` ohne Grund. Lesend geprüft: keine Rulesets, kein Branch-Schutz, keine PRs, kein Pages, Admin-Rechte vorhanden, GitHub Status normal. Keine weiteren Versuche.
 3. Danach arbeitet jeder Agent auf einem Branch, der von `main` abzweigt, bleibt in seinem Verzeichnis und liefert per Pull Request. Gemergt wird nur mit Deiner Freigabe.
 4. Neuere Commits auf den alten Agent-Branches werden einfach erneut in `main` gemergt. Alte Branches erst löschen, wenn ihr Stand nachweislich in `main` ist. Die Tags bleiben als Sicherung.
 5. Lokaler Ordner auf Deinem PC: laut README committet dort nur Du. Vor Deinem ersten eigenen Commit `main` frisch holen, damit keine zweite unabhängige Historie entsteht.
