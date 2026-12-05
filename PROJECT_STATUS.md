@@ -1,13 +1,14 @@
 # Projektstatus Emfau Publishing
 
-Stand: 05.12.2026, 22:50 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist pausiert.
+Stand: 05.12.2026, 23:30 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
 
 ## Kurzfassung
 
-- **Das Buch ist live:** Lulu Bookstore, General Access, Projekt-ID `je456k7`. Der öffentliche Produktlink ist noch **nicht** ermittelt und getestet. Die Projekt-ID ist kein bestätigter Verkaufslink.
-- **Verkaufsstart vor dem Probeexemplar ist eine bewusste Eigentümerentscheidung (05.12.2026).** Eine physische Qualitätskontrolle hat **nicht** stattgefunden, und nirgends darf das Gegenteil behauptet werden.
-- **Druckqualität: Premium B&W** statt Standard (Eigentümerentscheidung).
-- Prioritäten: (1) physisches Probeexemplar und dokumentierte QK, (2) Verlagsmarke, Domain, Website, (3) Kundengewinnung vorbereiten.
+- **Das Buch ist live:** Lulu Bookstore, General Access, Projekt-ID `je456k7`, Premium B&W. Der Produktlink-Kandidat steht in `commerce/sales-config.json`. Nach der Korrektur des doppelten Mathers-Eintrags (nur „Translated by“) muss er neu verifiziert werden.
+- **Probeexemplar bestellt** (05.12.2026, Lulu-Projektverwaltung, zum Herstellungspreis). **Die physische Qualitätskontrolle steht aus.** Verkaufsstart davor ist eine bewusste Eigentümerentscheidung. Bis zur dokumentierten Abnahme gibt es keine bezahlte Werbung und keine Behauptung einer bestandenen QK.
+- **Verlagsmarke:** Emfau Editions ist bevorzugt, **vorbehaltlich** Namens- und Markenprüfung (DPMA, Unternehmenskennzeichen, EMFAU-Betrieb Rostock, international; Klassen 16, 35, 40, 41, später 9). Die Marke ist **nicht** als rechtlich sicher zu bezeichnen. Claim: „Preserving the past. Publishing for the present.“ Domains: emfaueditions.com (Haupt), emfau.com (optional). Keine Registrierung ohne Freigabe. Rechtlicher Träger bleibt Emfau Works, im gedruckten Buch steht Emfau Works. Rushlight ist verworfen.
+- **Tafel-Aussage im Marketing (verbindlich bis zur Plate-I-Prüfung):** „Historical plates, pentacles and illustrations reproduced from the original 1889 edition.“ Alle 15 Tafeln sind vorhanden. Offen ist nur ein Randbereich von Plate I.
+- **Revisionen:** Druckdateien Innenteil r2.2 (`bdaa496f…`) und Cover (`8aef4c36…`). Datenstand `product-facts.json` `2026-12-05.r2.2-live`, `print-spec.json` r4, `sales-config.json` r3.2 (verweist auf r2.2-live).
 
 ## Bestätigte Produktdaten (Eigentümer, 05.12.2026)
 
@@ -36,40 +37,40 @@ Stand: 05.12.2026, 22:50 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion 
 
 Hochgeladen: Innenteil `bdaa496f…b0d43c` und Cover `8aef4c36…1efb7c` (Paket `emfau/lulu-upload-r2.2/` in den Projektdateien). Lulu hat daraus `je456k7_DRAFT_print_interior.pdf` und `je456k7_DRAFT_print_cover.pdf` erzeugt und dabei Bilder auf 300 PPI reduziert. Seitenzahl und Geometrie bleiben erhalten (externe Prüfung).
 
-## Abgleich mit `main` (Stand `cd1b201`): veraltet, wird von den Agenten nachgezogen
+## Abgleich mit `main` nach PR 11, 12 und Sync (05.12.2026)
 
-| Datei | Steht dort | Richtig ist |
-|---|---|---|
-| `commerce/sales-config.json` | Paket `…BW.STD…`, Std vs. Premium offen, Status nicht live | Premium, live, Preise/Erlöse laut Tabelle (Agent 02) |
-| `commerce/print-spec.json`, `cost-model.csv`, `pricing-analysis.md` | Standard als Basis | Premium als Basis (Agent 02) |
-| `book/product-facts.json` | `ink`: Std/Premium offen | Premium (Agent 03) |
-| Website (liest `product-facts.json`) | Druckart offen, Kauf gesperrt | Druckart Premium; Kauflink erst nach Verifizierung und Deiner Freigabe (Agent 01) |
-| Website / `brand-decision.md` | Arbeitstitel Rushlight Editions | **zurückgestellt** (mögliche Verwechslung mit Rushlight Press); Kandidaten Emfau Editions, Emfau Press, Emfau Publishing (Agent 01) |
+Buchdaten, Commerce-Konfiguration und Website stimmen jetzt überein: Premium B&W, Paket `0700X1000.BW.PRE.CW.060UC444.MXX`, 160 Seiten, Status live, Preise und Erlöse laut Tabelle, Probeexemplar bestellt, QK offen.
+
+Bei der Integration aufgefallen und behoben: Mit PR 11 kannte die Website den neuen Status `published_lulu_bookstore` nicht. Seitenzahl, Format, Bindung, Papier und Druckart wären auf der Produktseite leer geblieben (1 Unit-Test rot). Jetzt gilt der Status als bestätigt, die Druckart wird als „Premium black and white“ angezeigt. Der Kauf bleibt gesperrt.
+
+Noch offen auf der Website (Agent 01, PR 7 zur erneuten Freigabe): Überschrift „Checked in print“ durch „Our print quality process“ ersetzen, Innenteil-Vorschauen und Vorher-Nachher mit Quellenangaben einbinden, digitale Coverdarstellung kennzeichnen, Marke Emfau Editions und Claim einbauen, Lulu-Link erst nach Verifizierung.
 
 ## Risiken, die ich nicht kleinreden will
 
-1. **Verkauf ohne Probeexemplar.** Ist am Druck etwas falsch (Graustufen auf Creme, Tafelränder, Cover-Gold als Ocker, Rücken), betrifft es jede bis dahin verkaufte Kopie. Das Probeexemplar sollte heute bestellt werden, falls noch nicht geschehen. Bis zur Abnahme sollte keine Werbung laufen.
-2. **Inhaltskennzeichnung „Explicit: No“** bei historischen Passagen über Tieropfer. Stuft Lulu das anders ein, droht eine Sperrung des Listings. Agent 02 prüft die Richtlinie.
+1. **Verkauf vor Abnahme des Probeexemplars.** Das Exemplar ist bestellt. Bis es geprüft ist, betrifft jeder Druckfehler jede verkaufte Kopie. Keine Werbung bis zur Abnahme.
+2. **Inhaltskennzeichnung „Explicit: No“** bleibt vorerst (Eigentümerentscheidung). Das Restrisiko einer anderen Einstufung durch Lulu bei den Tieropfer-Passagen bleibt bestehen.
 3. **Keine Steuerformulare bei Lulu.** Ob Lulu deshalb Auszahlungen zurückhält oder Quellensteuer einbehält, ist ungeprüft. Agent 02 klärt das anhand der Lulu-Primärquellen, Du entscheidest mit Steuerberater.
 4. **Altseite** emfau88.github.io/keyofsolomon mit Whop-Checkout: zuletzt am Vormittag des 05.12. live gesehen. Zwei Verkaufsstellen mit unterschiedlichen Versprechen sind ein Rechts- und Vertrauensrisiko.
-5. **Verlagsname im Buch** ist „Emfau Works“. Wird die Marke später „Emfau Editions“, passen Buch und Website nicht zusammen. Das ist hinnehmbar, sollte aber bewusst entschieden werden.
+5. **Verlagsname im Buch** ist „Emfau Works“, die Marke soll „Emfau Editions“ werden. Das ist vertretbar, weil Emfau Works der Träger ist. Auf der Website sollte „Emfau Editions, ein Imprint von Emfau Works“ stehen.
+6. **Repository ist öffentlich.** Du stellst es auf privat: GitHub → Repo → Settings → General → ganz unten „Danger Zone“ → „Change repository visibility“ → Private.
 
 ## Zuständigkeiten (laut Eigentümer, 05.12.2026)
 
 | Bereich | Aufgaben |
 |---|---|
-| 02 Commerce | Produkt- und Wirtschaftlichkeitsdaten auf Premium/Live, Produktlink verifizieren, echte Kundenpreise inkl. Versand und Steuern prüfen, Steuer-, Rechts- und Plattformfragen (inkl. 2. und 3. oben), einfaches Verkaufsreporting |
-| 01 Website & Marke | Namen und Domains prüfen (Emfau Editions/Press/Publishing, emfaueditions.com), bestätigte Buchdaten, Coverbilder und später den Kauflink einbinden, verkaufsorientierte englische Website, Cloudflare-Hosting vorbereiten, SEO, Social-Vorschauen, datenschutzgerechte Messung, Kampagnen-Landingpage. PR 7 (Foto-Slots) ist weiter offen und nicht freigegeben. |
-| 03 Buch | Nur noch: Druckdateien und Produktionsnachweise sichern, Prüfliste für das physische Exemplar (`book/physical-proof-checklist.md` existiert, ggf. um Premium und Lulu-300-PPI ergänzen), `product-facts.json` auf Premium. |
+| 02 Commerce | Erledigt: Live-Daten Premium, Preise, Reporting-Vorlage (`commerce/sales-reporting.md`). Offen: URL nach Mathers-Korrektur neu verifizieren, echter Checkout-Endpreis inkl. Versand und Steuern, USt-Abzug in der ersten Abrechnung, Steuerfragen, GPSR- und Händlerpflichten. |
+| 01 Website & Marke | Markenprüfung Emfau Editions (DPMA, Unternehmenskennzeichen, Rostock, international), PR 7 korrigieren (siehe oben), Cloudflare-Deployment und Domain-Anleitung, SEO, Social-Vorschauen, datenschutzgerechte Klickmessung zu Lulu, Impressum und Datenschutz. Bestehenden Auftritt weiterverwenden, keine Neugestaltung. |
+| 03 Buch | Abgeschlossen (PR 11: Produktionsnachweis `book/production-record.md`, Prüfliste physisches Exemplar). Nur bei Befunden am Probeexemplar wieder aktiv. |
 
-## Deine Entscheidungen
+## Deine Entscheidungen und Schritte
 
-1. Probeexemplar bestellen (falls noch nicht geschehen) und bis zur Abnahme keine Werbung schalten.
-2. Verlagsmarke wählen, nachdem Agent 01 Namen und Domain geprüft hat. Keine Registrierung ohne Dich.
-3. Altseite und Whop-Produkt abschalten.
-4. Kennzeichnung „Explicit: No“ nach der Prüfung durch Agent 02 bestätigen oder ändern.
-5. Steuerformular bei Lulu nach der Klärung durch Agent 02 und mit Steuerberater.
-6. Website-Veröffentlichung und Kauflink: erst nach verifiziertem Link und Deiner ausdrücklichen Freigabe.
+1. Mathers-Eintrag bei Lulu korrigieren (nur „Translated by“), danach verifiziert Agent 02 die URL neu.
+2. Probeexemplar nach Eintreffen mit `book/physical-proof-checklist.md` abnehmen.
+3. Repo auf privat stellen (Anleitung oben). Standard-Branch auf `main` umstellen (Settings → General → Default branch). Beides ist von hier aus gesperrt.
+4. Markenprüfung abwarten, dann Emfau Editions bestätigen und Domain registrieren (kostenpflichtig, nur mit Deiner Freigabe).
+5. PR 7 (Website) nach den Korrekturen freigeben, Website-Veröffentlichung auf Cloudflare freigeben.
+6. Altseite und Whop außer Betrieb nehmen, sobald geklärt ist, dass keine Bestellungen oder Kundenansprüche offen sind.
+7. Steuerformular bei Lulu mit Steuerberater klären.
 
 ## Verbindliche Einschränkungen
 
@@ -81,10 +82,10 @@ Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (k
 
 | PR | Inhalt | Status |
 |---|---|---|
-| #1, #6, #9 | Integration und Status | gemergt |
-| #4, #8 | Buch r2.2, Cover und Cover-Werkzeug | gemergt |
-| #3, #5 | Commerce r2/r3 | gemergt |
+| #1, #6, #9, #10 | Integration und Status | gemergt |
+| #4, #8, #11 | Buch r2.2, Cover, Produktionsabschluss und Live-Daten | gemergt (#11: `8c3d619`) |
+| #3, #5, #12 | Commerce r2, r3, r3.2/r4 live | gemergt (#12: `26cc144`) |
 | #2 | Website r2 | gemergt |
-| #7 | Website: Foto-Slots | offen, nicht freigegeben |
+| #7 | Website: Foto-Slots | offen, kommt nach Korrekturen erneut zur Freigabe |
 
-Letzte Integrationstests auf `main` (`3ca08ae`): Buch 12/12, Website 21/21 plus E2E 44/44. Kein Branch gelöscht, kein Force-Push. Neue PRs der Agenten integriere ich nach grünen Tests.
+Integrationstests (05.12.2026, `main` mit PR 11, PR 12 und Sync): Buch 12/12, Website 21/21 (vor dem Sync 20/21, siehe oben), E2E 44/44, JSON gültig, Kostenmodell reproduzierbar. Kein Branch gelöscht, kein Force-Push. Neue PRs der Agenten integriere ich nach grünen Tests.
