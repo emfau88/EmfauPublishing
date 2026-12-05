@@ -46,7 +46,11 @@ Nicht in git (`local-artifacts/book/`, auch in Projektdateien `emfau/book/`): in
 - Agent 01: product-facts.json r2; Vorschaubilder nicht öffentlich freigegeben (`preview_assets_approved_for_public: false`); Verlagsname vorläufig „Emfau Works“.
 
 ## Nächste konkrete Arbeit
-Cover nach Lulu-Template bauen und preflighten; nach Probedruck Mängel einarbeiten.
+Cover: Werkzeug `pipeline/tools/cover.py` ist fertig (Motiv Tafel II Fig. 12 aus dem restaurierten Scan, nur umgefärbt; Texte aus config [cover] und product-facts). Sobald das Lulu-Template da ist:
+`python tools/cover.py --config config/key-of-solomon-1889.toml --template <lulu-cover-template.pdf> --spine-in <Wert aus Template> --out local-artifacts/book/cover-print-ready.pdf`
+Alle Maße kommen aus dem Template, nichts wird geschätzt. Die Layoutprobe `cover-layout-proof.pdf` (angenommener Rücken 0,5 in, rot markiert) ist NICHT druckbar.
+Achtung Gestaltung: Der Gold-Ton auf Schwarz druckt bei Lulu als Ocker im CMYK-Druck, nicht metallisch. Große Schwarzflächen auf mattem Casewrap zeigen Abrieb und Fingerabdrücke. Beides im Probedruck bewerten.
+Danach: Probedruck-Mängel einarbeiten.
 
 ## Reproduzieren
 ```

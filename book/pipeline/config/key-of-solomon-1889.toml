@@ -71,3 +71,21 @@ Plates. The plates were printed on separate leaves, several of them on tinted pa
 The page numbers printed in the text are those of 1889. This page and the preceding title page are new.
 
 Published by Emfau Works, Germany."""
+
+[cover]
+# Referenz: Cover-Entwurf aus dem lokalen Stand (Eigentümer 05.12.: als Referenz verwenden).
+background = "#141210"
+ink = "#d4aa5f"               # Druckfarbe CMYK-Gold-Ton: druckt als Ocker, NICHT metallisch
+motif_canvas = 74             # Tafel II
+motif_box_px = [0, 1915, 1192, 3070]   # Fig. 12, unverändert, nur umgefärbt
+motif_width_in = 3.6
+front_edition_line = "A facsimile of the first edition, London 1889"
+spine_text = "THE KEY OF SOLOMON THE KING  ·  MATHERS"
+safe_in = 0.75                # print-spec: cover_safe_margin_hardcover_in
+spine_clearance_in = 0.125    # print-spec: spine_text_clearance_in
+assumed_wrap_in = 0.75        # nur für --proof-layout; im Druck kommen alle Maße aus dem Template
+back_text = """The Key of Solomon (Clavicula Salomonis) is one of the most influential grimoires of the Western esoteric tradition. In 1889 S. Liddell MacGregor Mathers published the first English translation, edited from manuscripts in the British Museum.
+
+This hardcover reproduces that first edition page by page in facsimile, from the copy held by the Wellcome Collection, London, including Mathers' introduction, notes and all fifteen plates of pentacles and characters.
+
+The scans were cleaned for black-and-white printing. No text, Hebrew lettering or pentacle has been retouched, redrawn or reconstructed."""
