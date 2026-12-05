@@ -1,6 +1,6 @@
 # Projektstatus Emfau Publishing
 
-Stand: 05.12.2026, 23:40 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
+Stand: 05.12.2026, 23:58 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
 
 ## Kurzfassung
 
@@ -78,7 +78,17 @@ Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (k
 
 ## Git-Stand
 
-**`main` ist die verbindliche Entwicklungsgrundlage** (GitHub-Standard-Branch steht weiter auf `claude/project-thread-2ftqib`, Umstellung gescheitert und zurückgestellt).
+**`main` ist Standard-Branch und verbindliche Entwicklungsgrundlage** (umgestellt am 05.12.2026). Gemergte Branches löscht GitHub automatisch. Keine weiteren Branch-Bereinigungen, solange Agenten aktiv am Repository arbeiten.
+
+| Branch | Zweck |
+|---|---|
+| `main` | Integrationsstand |
+| `website-baseline-v1` | Website V1 (`952258a`), Vergleich und Rücknahme für V2 |
+| `archive/2ftqib-cover-draft` | Dauerhafte Sicherung von `42e01a7` (früherer Cover-Entwurf vom alten Standard-Branch, durch PR 8 überholt). **Nicht in `main` integrieren.** Zusätzlich als Bundle `emfau/backup/archive-2ftqib-cover-draft-42e01a7.bundle`. |
+| `agent-02/publishing-playbook` | PR 14 (Lulu-Playbook), offen |
+| Website V2 | eigener Branch des Design-Threads |
+
+Vollsicherung aller 13 Branches vor der Aufräumung: `emfau/backup/emfaupublishing-all-branches-2026-12-05.bundle`.
 
 | PR | Inhalt | Status |
 |---|---|---|
