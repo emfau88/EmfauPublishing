@@ -37,6 +37,10 @@ DEFAULTS = {
     "despeckle_max_mm": 0.30,   # Kantenlänge der größten entfernbaren Komponente
     "despeckle_isolation_mm": 1.2,
     "remove_stamps": False,
+    "edge_band_clean": True,    # Schatten-/Kantenstreifen an den Bildrändern entfernen
+    "edge_band_max_frac": 0.08, # max. Breite des Streifens relativ zur Seitenbreite/-höhe
+    "edge_band_median": 232,    # Spalte/Zeile gilt als Schatten, wenn ihr Median dunkler ist
+    "erase_boxes": [],          # [[x0,y0,x1,y1], ...] relativ (0..1) zur zugeschnittenen Seite
     "stamp_protect_v": 70,      # Farbscan-Helligkeit darunter = schwarzer Druck, bleibt
     "stamp_protect_sat": 50,    # unbunte dunkle Pixel = schwarzer Druck, bleibt
 }
@@ -111,6 +115,96 @@ def despeckle(img: np.ndarray, px_per_mm: float, p: dict) -> tuple[np.ndarray, l
     return out, log
 
 
+def clean_edge_bands(img: np.ndarray, max_frac: float, med_thr: int) -> tuple[np.ndarray, dict]:
+    """Entfernt durchgehende graue Streifen an den Bildrändern (Bundschatten, Schnittkanten).
+
+    Eine Randspalte gilt als Streifen, wenn ihr Median dunkler als med_thr ist;
+    Textspalten haben Median Papierweiß. Es wird nur der zusammenhängende Streifen
+    vom Rand nach innen bearbeitet. Wie viele sehr dunkle Pixel (<80) dabei
+    betroffen sind, wird protokolliert (Hinweis auf möglichen Inhalt im Schatten).
+    """
+    out = img.copy()
+    h, w = img.shape
+    log = {}
+    for side in ("left", "right", "top", "bottom"):
+        if side in ("left", "right"):
+            med = np.median(img, axis=0)
+            n_max = int(max_frac * w)
+            idx = range(n_max) if side == "left" else range(w - 1, w - 1 - n_max, -1)
+        else:
+            med = np.median(img, axis=1)
+            n_max = int(max_frac * h)
+            idx = range(n_max) if side == "top" else range(h - 1, h - 1 - n_max, -1)
+        band = []
+        for i in idx:
+            if med[i] < med_thr:
+                band.append(i)
+            else:
+                break
+        if band:
+            lo, hi = min(band), max(band) + 1
+            sl = (slice(None), slice(lo, hi)) if side in ("left", "right") else (slice(lo, hi), slice(None))
+            very_dark = int((out[sl] < 80).sum())
+            region = out[sl]
+            region[region >= 110] = 255  # nur Grauschleier; dunkle Linien/Schrift im Streifen bleiben stehen
+            log[side] = {"px": hi - lo, "very_dark_px_kept": very_dark}
+    return out, log
+
+
+def remove_edge_lines(img: np.ndarray, thin_frac: float = 0.006, long_frac: float = 0.10) -> tuple[np.ndarray, list]:
+    """Entfernt dünne, lange Linien, die PARALLEL an einer Bildkante liegen und sie berühren
+    (Blattkante/Scannerkante). Linien quer zur Kante (z. B. angeschnittene Figuren) bleiben."""
+    h, w = img.shape
+    dark = img < 170
+    lab, stats, _, keep = components(dark, 1)
+    out, log = img.copy(), []
+    edge_tol = max(3, int(0.004 * min(h, w)))
+    for i in keep:
+        x, y, bw, bh, a = stats[i]
+        vert = bw <= thin_frac * w and bh >= long_frac * h and (x <= edge_tol or x + bw >= w - edge_tol)
+        horiz = bh <= thin_frac * h and bw >= long_frac * w and (y <= edge_tol or y + bh >= h - edge_tol)
+        if vert or horiz:
+            sel = lab[y:y + bh, x:x + bw] == i
+            out[y:y + bh, x:x + bw][sel] = 255
+            log.append([int(x), int(y), int(bw), int(bh)])
+    return out, log
+
+
+def erase_in_boxes(img: np.ndarray, boxes) -> tuple[np.ndarray, list]:
+    """Entfernt nur dunkle Komponenten, die VOLLSTÄNDIG im Kasten liegen.
+
+    Alles, was die Kastengrenze berührt (z. B. angrenzender Druck), bleibt.
+    So kann ein Kasten großzügig gesetzt werden, ohne historische Substanz zu
+    gefährden. Protokolliert Anzahl entfernter und geschützter Komponenten.
+    """
+    h, w = img.shape
+    out = img.copy()
+    dark = img < 200
+    lab, stats, _, keep = components(dark, 1)
+    log = []
+    for b in boxes:
+        X0, Y0, X1, Y1 = int(b[0] * w), int(b[1] * h), int(b[2] * w), int(b[3] * h)
+        removed = protected = 0
+        for i in keep:
+            x, y, bw, bh, a = stats[i]
+            if x >= X0 and y >= Y0 and x + bw <= X1 and y + bh <= Y1:
+                sel = lab[y:y + bh, x:x + bw] == i
+                out[y:y + bh, x:x + bw][sel] = 255
+                removed += 1
+            elif x < X1 and x + bw > X0 and y < Y1 and y + bh > Y0:
+                protected += 1
+        # helle Reste (Stempel-Halbtöne) im Kasten auf Papierweiß, aber nur wo keine geschützte Komponente liegt
+        region = out[Y0:Y1, X0:X1]
+        prot_mask = np.zeros(region.shape, bool)
+        for i in keep:
+            x, y, bw, bh, a = stats[i]
+            if not (x >= X0 and y >= Y0 and x + bw <= X1 and y + bh <= Y1) and x < X1 and x + bw > X0 and y < Y1 and y + bh > Y0:
+                prot_mask |= (lab[Y0:Y1, X0:X1] == i)
+        region[(region >= 200) & ~prot_mask] = 255
+        log.append({"box_px": [X0, Y0, X1, Y1], "removed_components": removed, "protected_components": protected})
+    return out, log
+
+
 def restore_page(gray: np.ndarray, rgb: np.ndarray | None, params: dict, px_per_mm_hint: float | None = None):
     p = {**DEFAULTS, **(params or {})}
     rec: dict = {"params": p}
@@ -148,6 +242,14 @@ def restore_page(gray: np.ndarray, rgb: np.ndarray | None, params: dict, px_per_
         out[kill] = 255
         rec["stamp_pixels_removed"] = int(kill.sum())
         rec["stamp_pixels_protected"] = int((sm_d & protect).sum())
+    if p["edge_band_clean"]:
+        out, blog = clean_edge_bands(out, p["edge_band_max_frac"], p["edge_band_median"])
+        rec["edge_bands"] = blog
+        out, llog = remove_edge_lines(out)
+        rec["edge_lines_removed"] = llog
+    if p["erase_boxes"]:
+        out, elog = erase_in_boxes(out, p["erase_boxes"])
+        rec["erase_boxes_log"] = elog
     if p["despeckle"]:
         out, log = despeckle(out, ppm, p)
         rec["despeckle_removed"] = log

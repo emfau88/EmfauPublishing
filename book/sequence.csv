@@ -1,0 +1,161 @@
+out_role,canvas,printed_label,disposition,note
+new_title,,,new_title,Neu gesetzter Titel der Ausgabe (nicht historisch)
+new_edition_note,,,new_edition_note,Editionshinweis (nicht historisch)
+historic,5,-,keep,Schmutztitel; handschriftl. Vorbesitzer-Signatur beibehalten (Eigentümerentscheidung offen)
+historic,6,-,keep,"Limitierungsvermerk 1889 (historisch, beibehalten; Eigentümerentscheidung offen)"
+historic,7,-,keep_blank,historische Leerseite (Rückseite Limitierungsvermerk-Blatt bzw. Vorsatz)
+historic,8,-,keep_plate,"Frontispiz Plate I, gegenüber Titel"
+historic,9,-,keep,Haupttitel; handschriftl. Signatur beibehalten (Eigentümerentscheidung offen)
+historic,10,-,blank,Titelrückseite: nur modernes Bibliotheksetikett + Signatur BVA.CA -> als Leerseite gesetzt
+historic,11,-,keep,
+historic,12,-,keep,
+historic,13,-,keep,
+historic,14,-,keep,
+historic,15,1,keep,
+historic,16,2,keep,
+historic,17,3,keep,
+historic,18,4,keep,
+historic,19,5,keep,
+historic,20,6,keep,
+historic,21,7,keep,
+historic,22,8,keep,
+historic,23,9,keep,
+historic,24,10,keep,
+historic,25,11,keep,
+historic,26,12,keep,
+historic,27,13,keep,
+historic,28,14,keep,
+historic,29,15,keep,
+historic,30,16,keep,
+historic,31,17,keep,
+historic,32,18,keep,
+historic,33,19,keep,
+historic,34,20,keep,
+historic,35,21,keep,
+historic,36,22,keep,
+historic,37,23,keep,
+historic,38,24,keep,
+historic,39,25,keep,
+historic,40,26,keep,
+historic,41,27,keep,
+historic,42,28,keep,
+historic,43,29,keep,
+historic,44,30,keep,
+historic,45,31,keep,
+historic,46,32,keep,
+historic,47,33,keep,
+historic,48,34,keep,
+historic,49,35,keep,
+historic,50,36,keep,
+historic,51,37,keep,
+historic,52,38,keep,
+historic,53,39,keep,
+historic,54,40,keep,
+historic,55,41,keep,
+historic,56,42,keep,
+historic,57,43,keep,
+historic,58,44,keep,
+historic,59,45,keep,
+historic,60,46,keep,
+historic,61,47,keep,
+historic,62,48,keep,
+historic,63,49,keep,
+historic,64,50,keep,
+historic,65,51,keep,
+historic,66,52,keep,
+historic,67,53,keep,
+historic,68,54,keep,
+historic,69,55,keep,
+historic,70,56,keep,
+historic,71,57,keep,
+historic,72,58,keep,
+historic,73,-,keep_blank,historische Leerrückseite einer Tafel
+historic,74,-,keep_plate,Tafel
+historic,75,59,keep,
+historic,76,60,keep,
+historic,77,-,keep_plate,Tafel
+historic,78,-,keep_blank,historische Leerrückseite einer Tafel
+historic,79,-,keep_blank,historische Leerrückseite einer Tafel
+historic,80,-,keep_plate,Tafel
+historic,81,61,keep,
+historic,82,62,keep,
+historic,83,-,keep_plate,Tafel
+historic,84,-,keep_blank,historische Leerrückseite einer Tafel
+historic,85,-,keep_blank,historische Leerrückseite einer Tafel
+historic,86,-,keep_plate,Tafel
+historic,87,63,keep,
+historic,88,64,keep,
+historic,89,-,keep_blank,historische Leerrückseite einer Tafel
+historic,90,-,keep_plate,Tafel
+historic,91,65,keep,
+historic,92,66,keep,
+historic,93,-,keep_plate,Tafel
+historic,94,-,keep_blank,historische Leerrückseite einer Tafel
+historic,95,-,keep_blank,historische Leerrückseite einer Tafel
+historic,96,-,keep_plate,Tafel
+historic,97,67,keep,
+historic,98,68,keep,
+historic,99,-,keep_plate,Tafel
+historic,100,-,keep_blank,historische Leerrückseite einer Tafel
+historic,101,-,keep_blank,historische Leerrückseite einer Tafel
+historic,102,-,keep_plate,Tafel
+historic,103,69,keep,
+historic,104,70,keep,
+historic,105,-,keep_plate,Tafel
+historic,106,-,keep_blank,historische Leerrückseite einer Tafel
+historic,107,71,keep,
+historic,108,72,keep,
+historic,109,73,keep,
+historic,110,74,keep,
+historic,111,75,keep,
+historic,112,76,keep,
+historic,113,77,keep,
+historic,114,78,keep,
+historic,115,79,keep,
+historic,116,80,keep,
+historic,117,81,keep,
+historic,118,82,keep,
+historic,119,83,keep,
+historic,120,84,keep,
+historic,121,85,keep,
+historic,122,86,keep,
+historic,123,-,keep_plate,Tafel
+historic,124,-,keep_blank,historische Leerrückseite einer Tafel
+historic,125,-,keep_blank,historische Leerrückseite einer Tafel
+historic,126,-,keep_plate,Tafel
+historic,127,87,keep,
+historic,128,88,keep,
+historic,129,89,keep,
+historic,130,90,keep,
+historic,131,91,keep,
+historic,132,92,keep,
+historic,133,93,keep,
+historic,134,94,keep,
+historic,135,95,keep,
+historic,136,96,keep,
+historic,137,97,keep,
+historic,138,98,keep,
+historic,139,99,keep,
+historic,140,100,keep,
+historic,141,101,keep,
+historic,142,102,keep,
+historic,143,103,keep,
+historic,144,104,keep,
+historic,145,105,keep,
+historic,146,106,keep,
+historic,147,107,keep,
+historic,148,108,keep,
+historic,149,109,keep,
+historic,150,110,keep,
+historic,151,111,keep,
+historic,152,112,keep,
+historic,153,113,keep,
+historic,154,114,keep,S.114: Wellcome-Bibliotheksstempel entfernt (erase_boxes)
+historic,155,-,keep_plate,Tafel
+historic,156,-,keep_blank,historische Leerrückseite einer Tafel
+historic,157,115,keep,
+historic,158,-,keep,Directions to binder (historisch)
+historic,159,-,keep,List of subscribers (historisch)
+historic,160,-,keep,Verlagsanzeigen George Redway (historisch)
+historic,161,-,keep,Verlagsanzeigen George Redway (historisch)
+historic,162,-,keep,Verlagsanzeigen George Redway (historisch)

@@ -11,7 +11,7 @@ source = "Wellcome Collection b24884431 (work xhh2qvud), Public Domain Mark"
 [paths]
 root = "../../.."
 original_images = "inputs/wellcome-iiif-b24884431"
-previous_restored_pdf = "inputs/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
+previous_restored_pdf = "inputs/found/Key_of_Solomon_Lulu_7x10_Facsimile.pdf"
 sequence = "book/sequence.csv"
 work = "local-artifacts/book"
 
@@ -29,7 +29,7 @@ crop_pad_mm = 2.0
 encoding = "jpeg"
 jpeg_quality = 92
 min_dpi = 300
-output_name = "interior-candidate.pdf"
+output_name = "interior-print-ready.pdf"
 page_count_constraints = { min = 24, max = 800, multiple_of = 2 }
 
 [restore.defaults]
@@ -41,3 +41,30 @@ despeckle = false
 # canvases = "160"
 # remove_stamps = true
 # reason = "Bibliotheksstempel ohne Überlappung mit Druck"
+
+[[restore.overrides]]
+canvases = "154"
+erase_boxes = [[0.08, 0.72, 0.62, 0.97]]
+reason = "Stempel 'Wellcome Library for the History and Understanding of Medicine' (20. Jh., nicht Teil der Ausgabe 1889). Nur vollständig im Kasten liegende Komponenten werden entfernt; die Zeile '(HERE ENDETH ...)' liegt oberhalb (y≈0.68)."
+
+# Neu gesetzte Seiten. Verlagsangabe: Betreiber Emfau Works (Tatsache), KEINE Verlagsmarke bis Freigabe durch Agent 01/Eigentümer.
+[frontmatter]
+title = "THE KEY OF SOLOMON\nTHE KING"
+subtitle = "(Clavicula Salomonis)"
+responsibility = "Now first translated and edited from ancient manuscripts\nin the British Museum by\nS. LIDDELL MACGREGOR MATHERS"
+edition_statement = "A facsimile of the first edition\nLondon: George Redway, 1889"
+imprint = "Emfau Works"
+note_heading = "ABOUT THIS EDITION"
+note_body = """This volume reproduces, page for page, the first edition of The Key of Solomon the King (Clavicula Salomonis), translated and edited by S. Liddell MacGregor Mathers and published by George Redway, London, in 1889.
+
+Source. The page images are taken from the copy held by the Wellcome Collection, London (catalogue record b24884431), made available by the Wellcome Collection under the Public Domain Mark. They were obtained at the full resolution of the Wellcome Collection's image service.
+
+What was done. Each page was digitally cleaned for black-and-white printing: the discolouration of the paper, foxing, show-through and the shadow near the binding were reduced, and the tonal range of the printed image was adjusted. Pages were straightened where necessary and set on a uniform page. The text, the Hebrew characters and the figures of the pentacles have not been retouched, redrawn, sharpened, enlarged or reconstructed. Imperfections of the 1889 printing and of the source copy are reproduced as they appear.
+
+Omissions. A library stamp added to the source copy after publication (page 114) and a library label and shelfmark on the reverse of the title page have been removed. The binding, the endpapers and the blank leaves at the end of the source copy are not reproduced. A handwritten signature of a former owner on the half-title and the title page has been retained. The limitation notice refers to the edition of 1889, not to this reprint.
+
+Plates. The plates were printed on separate leaves, several of them on tinted paper, with blank reverses. The blank reverses are retained so that every plate keeps its original position in the book.
+
+The page numbers printed in the text are those of 1889. This page and the preceding title page are new.
+
+Published by Emfau Works, Germany."""

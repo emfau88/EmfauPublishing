@@ -93,3 +93,59 @@ def confidence(score: float | None, both_blank: bool) -> str:
     if score >= 0.55:
         return "medium"
     return "low"
+
+
+def verify_pair(orig: np.ndarray, other: np.ndarray, work_h: int = 1400) -> dict:
+    """Geometrische Verifikation einer Zuordnung.
+
+    Registriert das Original per ORB-Merkmalen + RANSAC (Ähnlichkeitstransformation)
+    auf die andere Fassung und misst danach:
+      ncc          – Korrelation der Tintenbilder nach Registrierung (Inhaltsgleichheit)
+      scale        – Maßstab Original -> andere Fassung
+      ink_lost     – Anteil der Original-Tinte, die außerhalb der anderen Fassung landet
+                     (= abgeschnittener Inhalt), bzw. dort fehlt
+      ink_missing  – Anteil Original-Tinte, an deren Position die andere Fassung hell ist
+    """
+    def prep(g):
+        s = work_h / g.shape[0]
+        g2 = cv2.resize(g, (int(g.shape[1] * s), work_h), interpolation=cv2.INTER_AREA)
+        bg = estimate_background(g2)
+        n = np.clip(g2.astype(np.float32) / bg, 0, 1)
+        return g2, n, s
+
+    go, no, so = prep(orig)
+    gt, nt, st = prep(other)
+    orb = cv2.ORB_create(6000)
+    ko, do = orb.detectAndCompute(go, None)
+    kt, dt = orb.detectAndCompute(gt, None)
+    res = {"ncc": None, "scale": None, "ink_lost": None, "ink_missing": None, "inliers": 0}
+    if do is None or dt is None or len(ko) < 20 or len(kt) < 20:
+        return res
+    bf = cv2.BFMatcher(cv2.NORM_HAMMING)
+    raw = bf.knnMatch(do, dt, k=2)
+    good = [m for m, n2 in (p for p in raw if len(p) == 2) if m.distance < 0.75 * n2.distance]
+    if len(good) < 15:
+        return res
+    src = np.float32([ko[m.queryIdx].pt for m in good])
+    dst = np.float32([kt[m.trainIdx].pt for m in good])
+    M, inl = cv2.estimateAffinePartial2D(src, dst, method=cv2.RANSAC, ransacReprojThreshold=4.0)
+    if M is None:
+        return res
+    res["inliers"] = int(inl.sum())
+    H, W = nt.shape
+    warped = cv2.warpAffine(1 - no, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    ink_o = (1 - no) > 0.28
+    total = float(ink_o.sum())
+    # Original-Tinte, die außerhalb des Zielbildes landet
+    ones = np.ones_like(no)
+    inside = cv2.warpAffine(ones * ink_o, M, (W, H), flags=cv2.INTER_NEAREST, borderValue=0).sum()
+    res["ink_lost"] = round(1 - float(inside) / total, 4) if total else 0.0
+    ink_w = warped > 0.28
+    if ink_w.sum():
+        tgt_dark = cv2.dilate(((1 - nt) > 0.18).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        res["ink_missing"] = round(float((ink_w & ~tgt_dark).sum() / ink_w.sum()), 4)
+    a = warped - warped.mean()
+    b = (1 - nt) - (1 - nt).mean()
+    res["ncc"] = round(float((a * b).sum() / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9)), 4)
+    res["scale"] = round(float(np.hypot(M[0, 0], M[0, 1])) * so / st, 4)
+    return res

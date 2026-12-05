@@ -32,6 +32,7 @@ from emfau_pipeline import layout as lay  # noqa: E402
 from emfau_pipeline import match as mt  # noqa: E402
 from emfau_pipeline import restore as rs  # noqa: E402
 from emfau_pipeline import visual as vz  # noqa: E402
+from emfau_pipeline import frontmatter as fmx  # noqa: E402
 from emfau_pipeline.common import dump_json, load_config, read_gray, read_rgb, sha256  # noqa: E402
 from emfau_pipeline.extract import pdf_page_image, spectral_resolution_ratio  # noqa: E402
 from emfau_pipeline.inventory import write_inventory  # noqa: E402
@@ -80,7 +81,9 @@ def cmd_inventory(ctx: Ctx, a):
         src.setdefault(extra.name, extra)
     res = write_inventory(src, ctx.work / "inventory.json")
     for k, v in res.items():
-        if "page_count" in v:
+        if "error" in v:
+            print(f"{k}: NICHT LESBAR ({v['error']}), {v['bytes']:,} B, sha256 {v['sha256'][:16]}…")
+        elif "page_count" in v:
             print(f"{k}: {v['page_count']} Seiten, {v['bytes']:,} B, sha256 {v['sha256'][:16]}…, "
                   f"Größen {v['distinct_page_sizes_in']}, eff. DPI min/med/max "
                   f"{v.get('eff_dpi_min')}/{v.get('eff_dpi_median')}/{v.get('eff_dpi_max')}")
@@ -218,6 +221,37 @@ def cmd_match(ctx: Ctx, a):
     print("Mapping:", out)
 
 
+# ---------------------------------------------------------------- verify
+def _verify_one(args):
+    img, pdf, rp = args
+    g = read_gray(Path(img))
+    o, _ = pdf_page_image(fitz.open(pdf), rp - 1)
+    return mt.verify_pair(g, o)
+
+
+def cmd_verify(ctx: Ctx, a):
+    """Geometrische Verifikation jeder automatisch gefundenen Zuordnung."""
+    rp = ctx.restored_pdf()
+    files = ctx.orig_files()
+    rows = list(csv.DictReader(open(ctx.work / "page-mapping-auto.csv", encoding="utf-8")))
+    jobs, idx = [], []
+    for k, r in enumerate(rows):
+        if r["source_pdf_page"] and r["restored_pdf_page"] and r["source_class_auto"] != "blank":
+            jobs.append((str(files[int(r["source_pdf_page"]) - 1]), str(rp), int(r["restored_pdf_page"])))
+            idx.append(k)
+    with ProcessPoolExecutor(a.jobs) as ex:
+        res = list(ex.map(_verify_one, jobs))
+    for k, v in zip(idx, res):
+        rows[k].update({f"v_{kk}": vv for kk, vv in v.items()})
+    keys = list(rows[0].keys()) + [f"v_{k}" for k in ("ncc", "scale", "ink_lost", "ink_missing", "inliers")]
+    keys = list(dict.fromkeys(keys))
+    with open(ctx.work / "page-mapping-verified.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keys, restval="")
+        w.writeheader()
+        w.writerows(rows)
+    print("verifiziert:", len(res), "Paare")
+
+
 # ---------------------------------------------------------------- restore
 def _restore_one(args):
     path, params, out_png, out_json = args
@@ -283,7 +317,7 @@ def cmd_build(ctx: Ctx, a):
             if entry["bbox"] is None:
                 entry["class"] = "blank"
         pages.append(entry)
-    plan = lay.plan_scale([p for p in pages if p["bbox"]], geo)
+    plan = lay.plan_scale([p for p in pages if p["bbox"] and not p.get("center_vertical")], geo)
     doc = fitz.open()
     log = []
     pad_mm = ctx.cfg["print"].get("crop_pad_mm", 2.0)
@@ -292,6 +326,11 @@ def cmd_build(ctx: Ctx, a):
         page = lay.new_page(doc, geo)
         rec = {"out_page": k + 1, "recto": recto, "canvas": p["canvas"], "disposition": p["seq"]["disposition"],
                "class": p["class"]}
+        disp = p["seq"]["disposition"]
+        if disp == "new_title":
+            fmx.title_page(page, geo, ctx.cfg["frontmatter"], recto)
+        elif disp == "new_edition_note":
+            fmx.edition_note_page(page, geo, ctx.cfg["frontmatter"], recto)
         if p["bbox"]:
             img = np.asarray(Image.open(p["img"]))
             x0, y0, x1, y1 = p["bbox"]
@@ -332,7 +371,7 @@ def main():
     ap.add_argument("--config", required=True, type=Path)
     ap.add_argument("--jobs", type=int, default=4)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("inventory", "analyze", "contact", "match", "build"):
+    for name in ("inventory", "analyze", "contact", "match", "verify", "build"):
         sub.add_parser(name)
     r = sub.add_parser("restore")
     r.add_argument("--pages")

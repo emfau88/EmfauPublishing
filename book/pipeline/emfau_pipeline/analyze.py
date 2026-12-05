@@ -66,18 +66,42 @@ def components(mask: np.ndarray, min_area: int = 1):
     return lab, stats, cent, keep
 
 
-def content_bbox(mask: np.ndarray, min_area: int, edge_margin: int) -> tuple[int, int, int, int] | None:
-    """Robuster Inhaltsrahmen: Komponenten >= min_area, die nicht am Bildrand kleben."""
+def content_bbox(mask: np.ndarray, min_area: int, edge_margin: int, band_min_area: int | None = None,
+                 report: dict | None = None) -> tuple[int, int, int, int] | None:
+    """Inhaltsrahmen, der keinen Inhalt abschneidet.
+
+    - Schmale, lange Komponenten am Bildrand (Bundschatten, Schnittkanten) werden ignoriert.
+    - Im Randstreifen (edge_margin) zählen nur Komponenten >= band_min_area (kein Staub).
+    - Kompakte Komponenten, die den Bildrand berühren, sind INHALT, den der Scan selbst
+      beschneidet: sie zählen mit und werden in report["touches_scan_edge"] gemeldet.
+    """
     h, w = mask.shape
+    band_min_area = band_min_area or min_area * 16
     _, stats, _, keep = components(mask, min_area)
-    boxes = []
+    boxes, touching, skipped = [], [], 0
     for i in keep:
         x, y, bw, bh, a = stats[i]
-        if x <= edge_margin or y <= edge_margin or x + bw >= w - edge_margin or y + bh >= h - edge_margin:
-            continue  # Schatten/Kanten am Rand
-        if bw > 0.97 * w or bh > 0.97 * h:
+        touches = x <= 1 or y <= 1 or x + bw >= w - 1 or y + bh >= h - 1
+        in_band = x < edge_margin or y < edge_margin or x + bw > w - edge_margin or y + bh > h - edge_margin
+        fill = a / max(1, bw * bh)
+        if touches and ((bw < 0.06 * w and bh > 0.15 * h) or (bh < 0.06 * h and bw > 0.15 * w)
+                        or (fill > 0.6 and (bw < 0.06 * w or bh < 0.06 * h))):
+            skipped += 1
+            continue  # Schattenstreifen / Kante
+        if touches and (a < band_min_area or min(bw, bh) < 0.012 * min(w, h)):
+            skipped += 1
+            continue  # Staubkrümel/Haarlinie an der Schnittkante
+        if bw > 0.97 * w and bh > 0.97 * h:
+            skipped += 1
             continue
+        if in_band and not touches and a < band_min_area:
+            continue  # Staub im Rand
+        if touches:
+            touching.append([int(x), int(y), int(bw), int(bh), int(a)])
         boxes.append((x, y, x + bw, y + bh))
+    if report is not None:
+        report["touches_scan_edge"] = touching
+        report["edge_artifacts_skipped"] = skipped
     if not boxes:
         return None
     b = np.array(boxes)
@@ -125,7 +149,8 @@ def analyze_page(gray: np.ndarray, rgb: np.ndarray | None = None, px_per_mm: flo
     coverage = float(ink_in.mean())
     faint = faint_mask(pg, bg) & inner
     faint_cov = float(faint.mean())
-    bbox = content_bbox(ink_in, min_area, edge_margin=m)
+    rep: dict = {}
+    bbox = content_bbox(ink, min_area, edge_margin=m, band_min_area=int((1.0 * ppm) ** 2), report=rep)
     if coverage < 0.0008 and len(big) < 3:
         cls = "blank_showthrough" if faint_cov > 0.01 else "blank"
     elif bbox and (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]) < 0.08 * ph * pw:
@@ -140,6 +165,8 @@ def analyze_page(gray: np.ndarray, rgb: np.ndarray | None = None, px_per_mm: flo
         "n_components": len(keep),
         "n_large_components": len(big),
         "content_bbox_in_paper": list(bbox) if bbox else None,
+        "content_touches_scan_edge": rep.get("touches_scan_edge", []),
+        "edge_artifacts_skipped": rep.get("edge_artifacts_skipped", 0),
         "class": cls,
         "paper_level_p50": float(np.median(bg)),
         "ink_level_p05": float(np.percentile(pg[ink_in], 5)) if ink_in.any() else None,

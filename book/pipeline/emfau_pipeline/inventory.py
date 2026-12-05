@@ -108,6 +108,10 @@ def write_inventory(sources: dict[str, Path], out_json: Path) -> dict:
         if p.is_dir():
             res[name] = inventory_image_dir(p)
         elif p.suffix.lower() == ".pdf":
-            res[name] = inventory_pdf(p)
+            try:
+                res[name] = inventory_pdf(p)
+            except Exception as e:  # beschädigte/abgeschnittene PDFs dokumentieren statt abbrechen
+                res[name] = {"path": str(p), "bytes": p.stat().st_size, "sha256": sha256(p),
+                             "error": f"{type(e).__name__}: {e}", "readable": False}
     dump_json(out_json, res)
     return res
