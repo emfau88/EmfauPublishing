@@ -14,12 +14,13 @@ Stand: 05.12.2026, 16:40 Uhr (MEZ). Ziel: ein physisches, verkaufsfähiges Buch,
 |---|---|---|---|
 | 01 Website & Marke | Runde 1 fertig, Kauf-CTA gesperrt | Statische Site in `website/`, 18 Unit-Tests grün (hier nachgeprüft), 44 E2E laut Test-Report, Markenkonzepte, Design-System, Rechtsentwürfe | Echte Buchassets, Produktseite verkaufsstärker (vor allem mobil), Ursache der zwei leeren Vorschaubilder im mobilen Screenshot, Markenrecherche Rushlight |
 | 02 Lulu & Commerce | Runde 1 fertig, wartet auf Dich | Druckspezifikation (7x10 Casewrap, 60# Creme, Std B&W), Kostenmodell, Preisvorschlag 39,95 USD / 34,95 EUR / 29,99 GBP, Kanalempfehlung Lulu Bookstore, Lulu-Setup-Anleitung, Steuer-Checkliste | Echte Seitenzahl (Kalkulation basiert vorläufig auf 166 S. = Anzahl IIIF-Scans, nicht Druckseiten), MwSt-Verhalten im Lulu-Checkout, Freigabe Preis/Kanal |
-| 03 Restaurierung & Buch | Arbeitet, kritischer Pfad | Pipeline in `book/pipeline/` (Inventar, Analyse, Seitenabgleich, Restaurierung, Satz, Preflight), 7 Tests grün (hier nachgeprüft) | Vollauflösungs-Scans (Download über Deinen PC läuft), Seitenzuordnung, Vollständigkeitsnachweis, Restaurierungsprotokoll, Druck-PDF, Vorher-Nachher, Preflight-Bericht, Cover, Handoff |
+| 03 Restaurierung & Buch | Arbeitet, kritischer Pfad | Pipeline in `book/pipeline/` (Inventar, Analyse, Seitenabgleich, Restaurierung, Satz, Preflight), portable Pfade, 9 Tests grün (hier nachgeprüft) | Vollauflösungs-Scans (Download über Deinen PC läuft), Seitenzuordnung, Vollständigkeitsnachweis, Restaurierungsprotokoll, Druck-PDF, Vorher-Nachher, Preflight-Bericht, Cover, Handoff |
 
-## Konkrete technische Mängel (Agent 03)
+## Technische Mängel Agent 03 (Stand Commit `a917d2f`)
 
-1. **Absolute Cloud-Pfade** in `book/pipeline/config/key-of-solomon-1889.toml` (Zeilen 11, 12, 14: `/home/user/work/...`). Auf Deinem PC läuft das so nicht. Pfade müssen relativ zum Repo oder per Umgebungsvariable/CLI-Argument setzbar sein.
-2. **Schriftprüfung im Preflight ist kaputt**, nicht nur ungenau. `preflight.py` Zeile 38 speichert `f[1]` aus PyMuPDFs `get_fonts()`. Das ist die Dateiendung (`ttf`, `cff`, `n/a`), nicht der Fonttyp. Zeile 64 vergleicht diese Endung dann mit Typnamen wie `TrueType`. Ergebnis: jede Schrift, auch eine korrekt eingebettete, gilt als "nicht eingebettet". Der Check schlägt bei jeder PDF mit Text fehl und ist damit wertlos. Hier nachgestellt: eingebettete TTF liefert `(…, 'ttf', 'Type0', …)`. Korrekt ist: nicht eingebettet genau dann, wenn die Endung `n/a` ist.
+1. **Absolute Cloud-Pfade: behoben.** Pfade sind jetzt relativ zur Projektwurzel, überschreibbar per `EMFAU_PROJECT_ROOT`.
+2. **Schriftprüfung: im Kern behoben.** Der Preflight extrahiert jetzt das Fontprogramm aus der PDF (leer oder `n/a` = nicht eingebettet), mit Tests. 9/9 Tests grün, hier nachgeprüft.
+   Ein Rest bleibt: `preflight.py` Zeile 38 speichert weiter `f[1]` (Dateiendung) als „Typ“. Die Sonderregel `ftype == "Type3"` greift deshalb nie, und Type3-Schriften würden fälschlich als fehlend gemeldet. Für ein Bild-Faksimile ist das praktisch irrelevant, die Korrektur auf `f[2]` ist aber eine Zeile.
 
 ## Blocker
 
@@ -40,7 +41,7 @@ Stand: 05.12.2026, 16:40 Uhr (MEZ). Ziel: ein physisches, verkaufsfähiges Buch,
 
 ## Nächste Schritte, priorisiert
 
-1. Agent 03: Pfade portabel machen, Font-Check korrigieren (beides klein, sofort).
+1. Agent 03: Type3-Rest im Font-Check (eine Zeile).
 2. Agent 03: Scans vollständig laden, Seitenzuordnung und Vollständigkeit gegen den Katalog belegen (viii + 114 S., xv Tafeln).
 3. Agent 03: Restaurierung laufen lassen, Druck-PDF 7x10 erzeugen, Preflight-Bericht, Vorher-Nachher-Bilder von mindestens 10 repräsentativen Seiten, Cover-PDF mit Rückenbreite für die echte Seitenzahl, Handoff mit Produktdaten.
 4. Agent 02: Kosten, Margen und Lulu-Konfiguration mit echter Seitenzahl aktualisieren, Lulu-Projekt-Einrichtung vorbereiten (nicht veröffentlichen), Probebestellung vorbereiten.
@@ -55,7 +56,7 @@ Die drei Arbeitsbranches sind **voneinander unabhängige Historien** (je ein Roo
 
 | Bereich | Branch | Commit | Sicherungs-Tag (nur im Bundle) |
 |---|---|---|---|
-| 03 Buch (`book/`) | `claude/project-thread-2ftqib` (derzeit Standard-Branch des Repos) | `56ca980` | `backup/2026-12-05/agent03-book` |
+| 03 Buch (`book/`) | `claude/project-thread-2ftqib` (derzeit Standard-Branch des Repos) | `a917d2f` (r1-Sicherung: `56ca980`) | `backup/2026-12-05/agent03-book` |
 | 02 Commerce (`commerce/`) | `agent-02/commerce` | `2f1617f` | `backup/2026-12-05/agent02-commerce` |
 | 01 Website (`website/`) | `claude/project-thread-8vj1ll` | `748a5c1` | `backup/2026-12-05/agent01-website` |
 | Integration + dieser Status | `claude/project-thread-lfc3ys` | siehe Branch | – |
@@ -66,7 +67,7 @@ Es gibt keinen `main`. Standard-Branch ist zufällig der Branch von Agent 03.
 
 ### Integrationsstrategie
 
-1. Integrationsbranch `claude/project-thread-lfc3ys` = alle drei Branches per Merge-Commit zusammengeführt plus diese Datei. Keine Historie umgeschrieben, nichts gelöscht. Tests auf dem zusammengeführten Stand: Website 18/18, Buch 7/7.
+1. Integrationsbranch `claude/project-thread-lfc3ys` = alle drei Branches per Merge-Commit zusammengeführt plus diese Datei. Keine Historie umgeschrieben, nichts gelöscht. Tests auf dem zusammengeführten Stand: Website 18/18, Buch 9/9 (inkl. `a917d2f`).
 2. Nach Deiner Freigabe: `main` aus diesem Stand anlegen und in den Repo-Einstellungen als Standard-Branch setzen.
 3. Danach arbeitet jeder Agent auf einem Branch, der von `main` abzweigt, bleibt in seinem Verzeichnis und liefert per Pull Request. Gemergt wird nur mit Deiner Freigabe.
 4. Neuere Commits auf den alten Agent-Branches werden einfach erneut in `main` gemergt. Alte Branches erst löschen, wenn ihr Stand nachweislich in `main` ist. Die Tags bleiben als Sicherung.
