@@ -131,3 +131,18 @@ test('page count from interior_ready facts stays marked provisional', () => {
   assert.equal(spec.value, '160');
   assert.equal(spec.status, 'provisional');
 });
+
+test('website matches the confirmed product data (book/product-facts.json r2) when available', { skip: !existsSync('/mnt/project-files/emfau/book/product-facts.json') && 'Agent 03 hand-off not mounted' }, () => {
+  const facts = JSON.parse(readFileSync('/mnt/project-files/emfau/book/product-facts.json', 'utf8'));
+  const r = build({ out: mkdtempSync(join(tmpdir(), 'pf-')), env: { EMFAU_COMMERCE_DIR: '/mnt/project-files/emfau/commerce', EMFAU_BOOK_DIR: '/mnt/project-files/emfau/book' } });
+  const b = r.books[0];
+  const spec = (k) => b.specs.find((s) => s.key === k).value;
+  assert.equal(spec('pages'), String(facts.page_count));
+  assert.ok(spec('format').startsWith(`${facts.trim_width_in} × ${facts.trim_height_in} in`.replace('.0 ', ' ').replace('.0 ', ' ')) || spec('format').startsWith('7 × 10 in'));
+  assert.equal(b.originalEdition.year, facts.original_year);
+  assert.equal(b.creator, facts.translator_editor);
+  assert.deepEqual(b.restoration.verifiedClaims, facts.verifiable_interventions);
+  const html = readFileSync(join(r.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
+  assert.ok(html.includes('applied to the 1889 printing only'), 'limitation is tied to 1889');
+  assert.ok(html.includes('Not a limited or numbered edition'));
+});

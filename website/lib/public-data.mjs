@@ -56,6 +56,19 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
     pages.status = f.status === 'print_files_ready' ? 'confirmed' : 'provisional';
   }
 
+  // --- physical specs: book/product-facts.json is the single source once present
+  if (f && ['interior_ready', 'print_files_ready'].includes(f.status)) {
+    const st = f.status === 'print_files_ready' ? 'confirmed' : 'provisional';
+    const set = (key, value) => { const x = specs.find((y) => y.key === key); if (x && value) { x.value = value; x.status = st; } };
+    if (f.trim_width_in && f.trim_height_in) {
+      const mm = (v) => Math.round(v * 25.4);
+      set('format', `${f.trim_width_in} × ${f.trim_height_in} in (${mm(f.trim_width_in)} × ${mm(f.trim_height_in)} mm)`.replace(/\.0 /g, ' ').replace(/\.0 ×/g, ' ×'));
+    }
+    set('binding', { hardcover_casewrap: 'Hardcover, printed case wrap, matte' }[f.binding]);
+    if (typeof f.paper === 'string') set('paper', /cream/i.test(f.paper) ? `Cream, uncoated${/60#/.test(f.paper) ? ' (60#)' : ''}` : null);
+    if (typeof f.ink === 'string' && /^black_and_white/.test(f.ink)) set('printing', 'Black and white');
+  }
+
   // --- restoration claims: only Agent 03's verifiable_interventions are publishable statements
   const restoration = { ...book.restoration };
   if (Array.isArray(f?.verifiable_interventions) && f.verifiable_interventions.length) {

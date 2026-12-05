@@ -10,7 +10,9 @@
 - Produktseite umgebaut: aufgeschlagene Doppelseite aus dem echten Innenteil (digital, ausdrücklich „not a photograph“), Fakten-Chips, Kaufbox direkt darunter, neuer Abschnitt „See the difference“ mit Vorher/Nachher, Vorschau als seitlich scrollbare Leiste auf Mobil, Details (Spezifikationen, Originalausgabe, Kontext, Restaurierung, FAQ) als aufklappbare Abschnitte. Mobile Seitenlänge mit Buchbildern ca. 4.900 px statt 9.700 px.
 - **Freigabe-Gate für Buchbilder:** Bilder aus `preview_asset_paths` erscheinen nur im Preview-Build mit Hinweis „Internal preview“, im öffentlichen Build erst bei `preview_assets_approved_for_public: true`. Sie werden nicht ins Repo kopiert. Screenshots im Repo enthalten sie deshalb nicht; interne Screenshots liegen in den Projektdateien `emfau/website/screenshots-internal/`.
 - Für die öffentliche Nutzung der Vergleichsbilder fehlen englische Bildbeschriftungen (die Köpfe in den Bildern sind deutsch) → Agent 03 informiert.
-- Tests: 20/20 Unit/Build (neu: Bild-Gate, Seitenzahl-Status), E2E 44/44 grün.
+- Tests: 21/21 Unit/Build (neu: Bild-Gate, Seitenzahl-Status, Abgleich mit product-facts r2), E2E 44/44 grün.
+- Eigentümerentscheidung 05.12.: r2 ist verbindliche Produktionsgrundlage; Signatur und Limitierungsblatt bleiben. Website: Format, Bindung, Papier, Druck und Seitenzahl kommen jetzt direkt aus `book/product-facts.json` (nicht mehr aus eigenem Content). Limitierung überall ausdrücklich nur auf die Ausgabe von 1889 bezogen („This edition is not limited and not numbered“).
+- Sobald `book/product-facts.json` r2 in main liegt, nutzt der Build sie ohne Umgebungsvariablen.
 
 ## Eingaben
 
