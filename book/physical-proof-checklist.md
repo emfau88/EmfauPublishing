@@ -1,6 +1,6 @@
 # Checkliste Probedruck (1 Exemplar, vor jeder Verkaufsfreigabe)
 
-Exemplar gegen `interior-print-ready.pdf` (SHA-256 e2395303…) prüfen. Jeden Punkt mit OK / Mangel + Seitenzahl notieren.
+Exemplar gegen `interior-print-ready.pdf` (SHA-256 a2e482ab…, r2) prüfen. Jeden Punkt mit OK / Mangel + Seitenzahl notieren.
 
 ## Bindung und Format
 - [ ] Format 7 × 10 in, Casewrap fest, Buchblock gerade
@@ -18,7 +18,7 @@ Exemplar gegen `interior-print-ready.pdf` (SHA-256 e2395303…) prüfen. Jeden P
 
 ## Gestaltung
 - [ ] Titel und Editionshinweis (S. 1–2): Schrift sauber, Text korrekt
-- [ ] Größenverhältnis Tafel zu Text akzeptabel (I-010, 86–92 %)
+- [ ] Größenverhältnis Tafel zu Text akzeptabel (I-010, Tafeln 78–83 % des Textmaßstabs)
 - [ ] Signatur auf Schmutztitel/Titel: gewünscht? (I-009)
 
 ## Cover (sobald vorhanden)

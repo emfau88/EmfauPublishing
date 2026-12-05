@@ -150,3 +150,18 @@ def test_preflight_font_embedding(tmp_path, embed):
     res = preflight(_pdf_with_font(tmp_path, embed), {"trim_w_in": 7, "trim_h_in": 10, "bleed_in": 0.125})
     chk = [c for c in res["checks"] if c["check"].startswith("alle Schriften")][0]
     assert chk["result"] == ("PASS" if embed else "FAIL")
+
+
+def test_strict_bbox_ignores_edge_lines_and_specks_keeps_signature_mark():
+    import numpy as np
+    from emfau_pipeline.layout import strict_ink_bbox
+    img = np.full((3000, 2000), 255, np.uint8)
+    img[300:2600, 300:1700] = 255
+    for y in range(300, 2600, 60):          # Textzeilen
+        img[y:y + 25, 300:1700] = 0
+    img[100:2900, 10:15] = 0                 # Scankantenlinie nahe am Rand
+    img[1500:1504, 1850:1854] = 0            # isolierter Krümel seitlich
+    img[2680:2710, 1500:1520] = 0            # Bogensignatur unter dem Text
+    x0, y0, x1, y1 = strict_ink_bbox(img, None)
+    assert (x0, x1) == (300, 1700)
+    assert y1 == 2710

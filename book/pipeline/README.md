@@ -26,7 +26,7 @@ python run.py --config ... preflight
 Seitenfolge und Disposition jeder Seite steuert `book/sequence.csv` (`keep`, `keep_plate`, `keep_blank`, `blank`, `omit`, `new_title`, `new_edition_note`). Seitenbezogene Eingriffe nur über `[[restore.overrides]]` in der Config, damit alles nachvollziehbar bleibt.
 
 ## Tests
-`python -m pytest -q tests` (9 Tests: Schräglage, Tintenerhalt, Despeckle, Stempel, Leerseiten, Alignment, Bundsteg, Font-Einbettung).
+`python -m pytest -q tests` (10 Tests: Schräglage, Tintenerhalt, Despeckle, Stempel, Leerseiten, Alignment, Bundsteg, Font-Einbettung, Textrahmen).
 
 ## Für ein neues Buch
 Neue Config + neue sequence.csv. Keine Codeänderung nötig, solange es SW-Text mit Tafeln ist.

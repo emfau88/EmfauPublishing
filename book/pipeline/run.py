@@ -311,13 +311,24 @@ def cmd_build(ctx: Ctx, a):
         if c and r["disposition"] in ("keep", "keep_plate"):
             rec = json.loads((od / f"C{c:03d}.json").read_text())
             aa = rec["analysis_after"]
-            entry.update({"class": aa["class"], "bbox": aa["content_bbox_in_paper"],
+            bbox = aa["content_bbox_in_paper"]
+            if bbox and c in ctx.cfg["print"].get("full_bbox_canvases", []):
+                # Vorspann: auch schwache Bleistift-/Tintenspuren (Signatur, Signaturnummer) vollständig mitnehmen
+                fb = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox, 200, 12, 0)
+                bbox = (min(bbox[0], fb[0]), min(bbox[1], fb[1]), max(bbox[2], fb[2]), max(bbox[3], fb[3]))
+            elif bbox and r["disposition"] == "keep" and ctx.cfg["print"].get("text_bbox", "analysis") == "strict":
+                bbox = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox,
+                                           ctx.cfg["print"].get("strict_ink_level", 128),
+                                           ctx.cfg["print"].get("strict_min_px", 12))
+            entry.update({"class": aa["class"], "bbox": bbox,
                           "paper_h": aa["img_px"][1], "img": od / f"C{c:03d}.png",
                           "center_vertical": r["disposition"] == "keep_plate"})
             if entry["bbox"] is None:
                 entry["class"] = "blank"
         pages.append(entry)
-    plan = lay.plan_scale([p for p in pages if p["bbox"] and not p.get("center_vertical")], geo)
+    plan = lay.plan_scale([p for p in pages if p["bbox"] and not p.get("center_vertical")], geo,
+                          ctx.cfg["print"].get("scale_percentile", 95.0),
+                          ctx.cfg["print"].get("crop_pad_mm", 2.0) / 25.4)
     doc = fitz.open()
     log = []
     pad_mm = ctx.cfg["print"].get("crop_pad_mm", 2.0)
@@ -341,6 +352,7 @@ def cmd_build(ctx: Ctx, a):
             outside = img.copy()
             outside[Y0:Y1, X0:X1] = 255
             rec["ink_outside_crop_px"] = int((outside < 128).sum())
+            rec["faint_outside_crop_px"] = int((outside < 200).sum())
             pl = lay.place({"bbox": (X0, Y0, X1, Y1), "paper_h": p["paper_h"], "class": p["class"],
                             "center_vertical": p["center_vertical"]}, plan, geo, recto)
             lay.add_image(page, pl["rect_in"], lay.encode(crop, ctx.cfg["print"].get("encoding", "jpeg"),

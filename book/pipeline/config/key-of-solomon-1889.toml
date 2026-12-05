@@ -17,6 +17,9 @@ work = "local-artifacts/book"
 
 [print]
 spec_revision = "2026-12-05.r1"
+text_bbox = "strict"          # Textseiten: Rahmen nur aus klarer Tinte (Krümel blähen sonst den Maßstab auf)
+full_bbox_canvases = [5, 6, 7, 9]  # Vorspann: Signatur und Bleistift-Signaturnummer sind schwach und dürfen nicht weggeschnitten werden (I-009)
+scale_percentile = 75.0       # Satzmaßstab nach 75. Perzentil; breitere Ausreißer werden einzeln eingepasst (fit_reduction)
 trim_w_in = 7.0
 trim_h_in = 10.0
 bleed_in = 0.125

@@ -6,7 +6,7 @@ Stand 2026-12-05, Agent 03. Belege: `book/page-mapping.csv` (175 Zeilen), `book/
 
 **Die bisherige Druckfassung war nicht druckfähig.** Sie ist inhaltlich vollständig für den Hauptteil, aber sie hätte 14 Seiten als dunkle grau-schwarze Flächen gedruckt, verletzt das Lulu-Seitenformat (kein Beschnitt) und den Sicherheitsrand bei Tafeln, wirft 20 % der verfügbaren Scanauflösung weg und lässt einen Bibliotheksstempel sowie Bundschatten stehen. Für ein Produkt mit Premiumpreis wäre das ein Reklamationsfall gewesen.
 
-**Die neue Fassung** (`local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, SHA-256 `e2395303…c4ad`) ist aus den unveränderten Vollauflösungs-Scans der Wellcome Collection reproduzierbar neu erzeugt, besteht den lokalen Preflight und behebt alle oben genannten Mängel. Sie ist **kein freigegebenes Produkt**: Cover, Lulu-Validator, Probedruck und vier Eigentümerentscheidungen fehlen (siehe unten).
+**Die neue Fassung** (`local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, SHA-256 `a2e482ab…69a1`) ist aus den unveränderten Vollauflösungs-Scans der Wellcome Collection reproduzierbar neu erzeugt, besteht den lokalen Preflight und behebt alle oben genannten Mängel. Sie ist **kein freigegebenes Produkt**: Cover, Lulu-Validator, Probedruck und vier Eigentümerentscheidungen fehlen (siehe unten).
 
 ## Quelle und Edition
 
@@ -48,8 +48,8 @@ Die Seiten 71, 76, 77, 82, 83, 87, 92, 93, 98, 99, 104, 122, 123, 154 der alten 
 |---|---|---|
 | Seitengröße | 7,00 x 10,00 in (kein Beschnitt) | 7,25 x 10,25 in, TrimBox 7 x 10 |
 | Bildpixel je Textseite | 1756 x 2534 (heruntergerechnet) | native Scanpixel, auf Inhaltsrahmen zugeschnitten |
-| effektive Auflösung | 270 dpi | 369–465 dpi |
-| Reproduktionsgröße (Papierhöhe der Vorlage) | 9,38 in | 8,60 in (ca. 8 % kleiner) |
+| effektive Auflösung | 270 dpi | Text 338–402, Tafeln 423–465 dpi |
+| Reproduktionsgröße (Papierhöhe der Vorlage) | 9,38 in | 9,38 in (gleich groß, r2) |
 | Bundsteg Text | ca. 0,85–0,9 in | 1,0 in (Lulu-Empfehlung) |
 | Tafeln im Sicherheitsrand | teils bis 0,3 in an der Kante | alle innerhalb 0,5 in |
 | Leerseiten | 14 dunkle Flecken | Papierweiß |
@@ -61,6 +61,6 @@ Hinweis zur Auflösung: Der höhere dpi-Wert ist kein künstlicher Gewinn. Er en
 
 1. **I-008 Tafelvollständigkeit (P1):** Auf Tafeln I, X, XIV, XV berührt Inhalt die Scankante. Ob ein schmaler Streifen fehlt, lässt sich mit einem Exemplar nicht entscheiden. Die alte Fassung hat dasselbe Problem. Abhilfe: Vergleich mit einem zweiten Digitalisat derselben Ausgabe.
 2. **I-009 Eigentümerentscheidung:** Vorbesitzer-Signatur (Schmutztitel, Titel) und Limitierungsvermerk derzeit beibehalten.
-3. **I-010 Eigentümerentscheidung:** Tafeln werden auf 86–92 % des Textmaßstabs verkleinert, damit sie in die Sicherheitszone passen.
+3. **I-010 Eigentümerentscheidung:** Tafeln werden auf 78–83 % des Textmaßstabs (absolut so groß wie in der alten Fassung minus Sicherheitsrand) verkleinert, damit sie in die Sicherheitszone passen.
 4. **I-013 Cover blockiert:** Lulu-Template für 160 Seiten nötig.
 5. Lulu-Upload-Validator und physischer Probedruck (I-011).

@@ -12,7 +12,7 @@ Jede Änderung gegenüber den Quellbildern (`inputs/wellcome-iiif-b24884431/`). 
 | Tonwertkurve | Weißpunkt 90. Perzentil Papier, Schwarzpunkt 2. Perzentil Tinte, weiches Knie ab 0,86 | siehe DEFAULTS | sattes Schwarz, reines Papierweiß | feine Linien und Vokalpunkte im Detail geprüft (C074, C096, C155) |
 | Randstreifen | Spalten/Zeilen am Rand mit Median < 232 | max. 8 % | nur Grauwerte ≥ 110 auf Weiß; dunkle Linien bleiben | auf C074 zuerst Ring angeschnitten, deshalb auf „nur Grauschleier“ umgestellt |
 | Kantenlinien | dünne Linien parallel an der Bildkante | dünn ≤ 0,6 %, lang ≥ 10 % | 18 Seiten, Liste in JSON (`edge_lines_removed`) | Linien quer zur Kante bleiben |
-| Zuschnitt + Satz | Inhaltsrahmen + 2 mm, Skalierung über Papierhöhe, einheitlicher Maßstab | K = 8,597 in | gleichbleibende Schriftgröße, Bund 1,0 in | Tafeln 86–92 % (I-010); Prüfung `ink_outside_crop_px` im build-log |
+| Zuschnitt + Satz | Inhaltsrahmen + 2 mm, Skalierung über Papierhöhe, einheitlicher Maßstab | K = 9,384 in (r2; r1: 8,597) | gleichbleibende Schriftgröße, Bund 1,0 in | Tafeln 78–83 % des Textmaßstabs (I-010); Prüfung `ink_outside_crop_px` im build-log |
 | Kodierung | JPEG Graustufen, Qualität 92 | – | 106,7 MB | keine Neuabtastung |
 
 Nicht angewendet: Staubentfernung (`despeckle=false`), Schärfung, Hochskalierung, KI-Verfahren, Retusche von Text, Hebräisch oder Pentakeln.

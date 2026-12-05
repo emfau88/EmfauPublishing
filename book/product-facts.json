@@ -1,6 +1,6 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r1",
+  "revision": "2026-12-05.r2",
   "status": "interior_ready",
   "status_note": "Technischer Innenteil-Kandidat, lokaler Preflight PASS. KEINE Verkaufs- oder Produktionsfreigabe: Cover fehlt (Lulu-Template), Lulu-Validator und physischer Probedruck ausstehend, Eigentümerentscheidungen I-009/I-010 offen, Tafelvollständigkeit I-008 offen.",
   "bibliographic_title": "The Key of Solomon the King (Clavicula Salomonis). Now first translated and edited from ancient MSS. in the British Museum by S. Liddell MacGregor Mathers. London: George Redway, 1889.",
@@ -25,10 +25,10 @@
   "paper": "60# cream",
   "ink": "black_and_white (standard vs premium: Eigentümerentscheidung)",
   "edition_note": "Facsimile of the first edition, London: George Redway, 1889, from the Wellcome Collection copy (b24884431). Digitally cleaned for black-and-white print; text, Hebrew and pentacles not retouched or reconstructed. Library stamp (p. 114) and label (title verso) removed; former owner's signature retained. Two new leaves at front.",
-  "interior_sha256": "e239530371ff2fc03ffe29dfa02530ada88844684fdf5a4e046788248b02c4ad",
-  "interior_bytes": 106721421,
+  "interior_sha256": "a2e482ab5811f1b368fa75a1d3f37c4f667fac65689a137db944be1fbc9269a1",
+  "interior_bytes": 105849448,
   "interior_effective_dpi": {
-    "min": 369,
+    "min": 338,
     "max": 465
   },
   "cover_sha256": null,
@@ -53,9 +53,11 @@
     "Cover: Lulu-Template für 160 Seiten fehlt (I-013)",
     "Tafeln I, X, XIV, XV berühren Scankante: Vollständigkeit gegen zweites Exemplar prüfen (I-008)",
     "Vorbesitzer-Signatur und Limitierungsvermerk behalten? (I-009)",
-    "Tafelverkleinerung 86-92 % akzeptabel? (I-010)",
+    "Tafeln auf 78-83 % des Textmaßstabs (absolut gleich groß wie in r1) akzeptabel? (I-010)",
     "Lulu-Upload-Validator nicht ausgeführt",
     "Physischer Probedruck (Graustufen auf Creme, Bund, Lesbarkeit Fußnoten)",
     "Verlagsmarke: Impressum nennt vorläufig 'Emfau Works'"
-  ]
+  ],
+  "preview_sha256": "a9bccb52bcd14f78428e2a7fd951ea0b0fa75a2bf1038a3da675b3f463991d26",
+  "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild."
 }

@@ -1,7 +1,7 @@
 # Preflight-Bericht Innenteil
 
-Datei: `local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, 106 721 421 Bytes
-SHA-256: `e239530371ff2fc03ffe29dfa02530ada88844684fdf5a4e046788248b02c4ad`
+Datei: `local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, 105 849 448 Bytes
+SHA-256: `a2e482ab5811f1b368fa75a1d3f37c4f667fac65689a137db944be1fbc9269a1`
 Spezifikation: `commerce/print-spec.json` r1 (Lulu 0700X1000.BW.STD.CW.060UC444.MXX)
 Werkzeug: `python run.py preflight` (Ergebnis maschinenlesbar in `local-artifacts/book/preflight.json`)
 
@@ -10,7 +10,7 @@ Werkzeug: `python run.py preflight` (Ergebnis maschinenlesbar in `local-artifact
 | Einheitliche Seitengröße inkl. Beschnitt, keine Rotation | PASS | 7,250 × 10,250 in, TrimBox 7 × 10 in, BleedBox gesetzt |
 | Keine RGB/CMYK-Bilder im SW-Innenteil | PASS | alle Bilder DeviceGray |
 | Keine Transparenz (SMask) | PASS | – |
-| Effektive Bildauflösung ≥ 300 dpi | PASS | 369–465 dpi (native Scanpixel, keine Hochskalierung) |
+| Effektive Bildauflösung ≥ 300 dpi | PASS | Text 338–402, Tafeln 423–465 dpi (native Scanpixel, keine Hochskalierung) |
 | Alle Schriften eingebettet | PASS | 2 Fonts (EB Garamond), Fontprogramm tatsächlich extrahiert |
 | Seitenzahl 24–800, gerade | PASS | 160 |
 | Sicherheitsrand / Bundsteg | PASS (per Konstruktion) | Inhalt innerhalb innen 1,0 / außen 0,6 / oben 0,6 / unten 0,7 in; Seite 1 rechts |
