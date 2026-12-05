@@ -1,6 +1,6 @@
-# Produktmetadaten (kundenorientiert, Englisch) — Entwurf r1
+# Produktmetadaten (kundenorientiert, Englisch) — Entwurf r2
 
-Stand 05.12.2026 · Status: **DRAFT – nicht veröffentlichen.** Alle Aussagen zum Restaurierungsumfang hängen am Audit von Agent 03 (`book/product-facts.json`). Platzhalter in [ECKIGEN KLAMMERN].
+Stand 05.12.2026 · r2 abgeglichen mit `book/product-facts.json` r2 (Commit da14861, vom Eigentümer als verbindlich bestätigt) · Status: **DRAFT – nicht veröffentlichen.** Alle Aussagen zum Restaurierungsumfang hängen am Audit von Agent 03 (`book/product-facts.json`). Platzhalter in [ECKIGEN KLAMMERN].
 
 ## Bibliografische Daten (zu bestätigen am Titelblatt durch Agent 03)
 
@@ -14,21 +14,27 @@ Stand 05.12.2026 · Status: **DRAFT – nicht veröffentlichen.** Alle Aussagen 
 | Quelle des Scans | Wellcome Collection, b24884431 – Public Domain Mark | F |
 | Marketingtitel (vorläufig) | The Key of Solomon — The Restored 1889 Archive Edition | Vorschlag Masterplan; „Restored“ nur nach Audit |
 | Sprache | English | F |
-| Format | Hardcover (printed case), 7 × 10 in, [PAGE_COUNT] pages, cream paper, black & white | aus print-spec |
+| Format | Hardcover (printed case), 7 × 10 in, 160 pages, cream paper, black & white | aus print-spec |
 | ISBN | none (Lulu Bookstore only) | Entscheidung r1 |
 | Imprint | [VERLAGSNAME nach Freigabe] | O |
 
 **Autorenfeld bei Lulu:** „S. Liddell MacGregor Mathers“ als *Translator/Editor*. Kein Feld für den legendären „King Solomon“ als Autor ausfüllen (vermeidet irreführende Zuschreibung). Emfau/Verlag nicht als Autor.
 
-## Editionsvermerk (für Impressumseite und Shop)
+## Editionsvermerk (für Impressumseite und Shop) — Quelle: product-facts r2 `edition_note`
 
-> This edition reproduces in facsimile the first edition published by George Redway, London, in 1889, from the digitised copy held by Wellcome Collection (Public Domain Mark). [IF AUDIT CONFIRMS:] Scan artefacts such as library stamps and digitisation marks have been reduced; the historical text, plates and pentacles have not been altered, re-drawn or modernised. A record of every intervention is kept by the publisher. Page [n] of the original is reproduced as found [ONLY IF APPLICABLE].
+> Facsimile of the first edition, London: George Redway, 1889, from the Wellcome Collection copy (b24884431). Digitally cleaned for black-and-white print; text, Hebrew and pentacles not retouched or reconstructed. Library stamp (p. 114) and label (title verso) removed; former owner's signature retained.
 
-Quellenangabe (Wellcome empfiehlt sie, rechtlich nicht zwingend bei PDM): „Source: Wellcome Collection. Public Domain Mark.“
+**Pflichtzusatz Limitierung (Eigentümerentscheidung 05.12.2026):**
+
+> The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.
+
+Dieser Satz muss im Shoptext und auf der Impressumseite stehen (Agent 03 für das Buch, Agent 01 für die Website). Ohne ihn wäre der mitreproduzierte Limitierungsvermerk irreführend.
+
+Quellenangabe: „Source: Wellcome Collection. Public Domain Mark.“
 
 ## Kurzbeschreibung (≤ 350 Zeichen)
 
-A facsimile hardcover of the 1889 first edition of The Key of Solomon the King, translated and edited by S. L. MacGregor Mathers from manuscripts in the British Museum. Reproduced near original size (7 × 10 in) on cream paper, with all [xv] plates of pentacles and sigils.
+A facsimile hardcover of the 1889 first edition of The Key of Solomon the King, translated and edited by S. L. MacGregor Mathers from manuscripts in the British Museum. Reproduced near original size (7 × 10 in) on cream paper, with its plates of pentacles and sigils.
 
 ## Langbeschreibung
 
@@ -39,9 +45,9 @@ This edition reproduces that first printing page by page in facsimile, from the 
 What this edition is: a faithful reproduction of the 1889 book, including Mathers' introduction, notes and plates.
 What it is not: a new translation, a modernised text or an annotated study edition.
 
-[ONLY AFTER AUDIT: Description of restoration scope with concrete, verifiable statements, e.g. "Library stamps removed on N pages; no text retouched."]
+The scans have been cleaned for black-and-white printing: paper discolouration, foxing, show-through and gutter shadow were reduced, and a library stamp and label were removed. No text, Hebrew lettering or pentacle has been retouched or reconstructed, and the native scan resolution was kept. The former owner's signature and the original limitation notice are retained as part of the book's history. The limitation applies only to the 1889 edition; this facsimile is not limited.
 
-Specifications: Hardcover, printed case, matte finish · 7 × 10 in (178 × 254 mm) · [PAGE_COUNT] pages · cream paper · black and white.
+Specifications: Hardcover, printed case, matte finish · 7 × 10 in (178 × 254 mm) · 160 pages · cream paper · black and white.
 
 ## Schlagwörter (Lulu „Schlagwörter“)
 
