@@ -1,74 +1,90 @@
 # Projektstatus Emfau Publishing
 
-Stand: 05.12.2026, 21:40 Uhr (MEZ). Nächster Meilenstein: **physisches Probeexemplar** von "The Key of Solomon" (1889).
+Stand: 05.12.2026, 22:50 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist pausiert.
 
 ## Kurzfassung
 
-- **Druckdateien fertig und vom Eigentümer freigegeben.** Innenteil r2.2 (160 S.) und Cover (gestalterische Freigabe 05.12., inkl. „A classic of Western esotericism“ und „landmark“). Keine weiteren Design- oder Restaurierungsschleifen.
-- Alles Relevante liegt in `main`, Tests sind grün, die Hashes sind überall konsistent.
-- **Offen sind nur noch drei Punkte:** (1) endgültige Verlagsmarke, (2) technische Validierung durch Lulu beim Upload, (3) physische Druckqualität am Probeexemplar.
+- **Das Buch ist live:** Lulu Bookstore, General Access, Projekt-ID `je456k7`. Der öffentliche Produktlink ist noch **nicht** ermittelt und getestet. Die Projekt-ID ist kein bestätigter Verkaufslink.
+- **Verkaufsstart vor dem Probeexemplar ist eine bewusste Eigentümerentscheidung (05.12.2026).** Eine physische Qualitätskontrolle hat **nicht** stattgefunden, und nirgends darf das Gegenteil behauptet werden.
+- **Druckqualität: Premium B&W** statt Standard (Eigentümerentscheidung).
+- Prioritäten: (1) physisches Probeexemplar und dokumentierte QK, (2) Verlagsmarke, Domain, Website, (3) Kundengewinnung vorbereiten.
 
-## Druckdateien (nicht in git, bewusst)
+## Bestätigte Produktdaten (Eigentümer, 05.12.2026)
 
-| Datei | SHA-256 | Größe | Geometrie |
-|---|---|---|---|
-| `interior-print-ready.pdf` | `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c` | 105.798.436 B | 160 S., 7,25 × 10,25 in inkl. Beschnitt |
-| `cover-print-ready.pdf` | `8aef4c36e3874ed1ba7dbaec1e97cf545780815cd3e4d2ba3af88c1dbe1efb7c` | 12.564.422 B | 16,375 × 11,75 in, Rücken 0,625 in, Schriften eingebettet |
+| Feld | Wert |
+|---|---|
+| Titel / Untertitel | The Key of Solomon the King / Clavicula Salomonis |
+| Edition | Restaurierte Faksimile-Ausgabe der Erstausgabe von 1889 (moderne Ausgabe nicht limitiert, nicht nummeriert) |
+| Übersetzer/Herausgeber | S. Liddell MacGregor Mathers |
+| Sprache, Umfang | Englisch, 160 Seiten |
+| Ausstattung | Executive 7 × 10 in, Hardcover Case Wrap, 60# Cream Uncoated, **Premium B&W**, Matte (Lulu-Paket `0700X1000.BW.PRE.CW.060UC444.MXX`) |
+| Rechte / ISBN | No Known Copyright (Public Domain) / keine |
+| Verlagsangabe in Buch und auf Cover | Emfau Works |
+| BISAC | Body, Mind & Spirit / Magick Studies · Occultism · Mysticism |
+| Audience / Explicit | General/Trade, Adult / No (Eigentümerentscheidung, Abgleich mit Lulu-Richtlinien offen) |
+| Vertrieb | Lulu Bookstore an, General Access an, Lulu Direct vorgemerkt (kein Shop verbunden), Global Distribution aus |
 
-Ablage:
-- **Upload-Paket (eingefroren):** Projektdateien `emfau/lulu-upload-r2.2/` mit beiden PDFs, `SHA256SUMS`, `lulu-owner-steps.md` und `physical-proof-checklist.md`.
-- **Arbeitsablage:** Projektdateien `emfau/book/`, auf dem PC `local-artifacts\book\agent03-cloud-r2\`.
+## Preise und Erlöse (von Lulu bestätigt, Premium B&W)
 
-Gleicher Cover-Hash in `book/product-facts.json`, `commerce/print-spec.json` und `commerce/lulu-owner-steps.md`. Nachgerechnet gegen die Datei: stimmt.
+| Währung | Preis | Druck | Erlös (vor Steuern, Werbung, weiteren Gebühren) |
+|---|---:|---:|---:|
+| USD | 39,95 | 19,06 | 16,71 |
+| EUR | 34,95 | 15,75 | 15,36 |
+| GBP | 29,99 | 15,83 | 11,33 |
+| CAD | 54,95 | 27,55 | 21,92 |
+| AUD | 59,95 | 31,94 | 22,41 |
 
-**Reproduzierbare Coverproduktion** liegt in `main`: `book/pipeline/tools/cover.py` und der `[cover]`-Abschnitt in `book/pipeline/config/key-of-solomon-1889.toml`. Alle Maße kommen aus dem Lulu-Template, die Texte aus Config und `product-facts.json`. Aufruf: `python tools/cover.py --config … --interior … --spine-in 0.625 --wrap-in 0.625 --out …`. Den Neuaufbau bis auf denselben Hash habe ich hier nicht nachgeprüft, weil die restaurierten Scans nur auf Deinem PC liegen.
+Hochgeladen: Innenteil `bdaa496f…b0d43c` und Cover `8aef4c36…1efb7c` (Paket `emfau/lulu-upload-r2.2/` in den Projektdateien). Lulu hat daraus `je456k7_DRAFT_print_interior.pdf` und `je456k7_DRAFT_print_cover.pdf` erzeugt und dabei Bilder auf 300 PPI reduziert. Seitenzahl und Geometrie bleiben erhalten (externe Prüfung).
 
-## Stand je Bereich
+## Abgleich mit `main` (Stand `cd1b201`): veraltet, wird von den Agenten nachgezogen
 
-| Bereich | Status | Offen |
+| Datei | Steht dort | Richtig ist |
 |---|---|---|
-| 03 Buch | Innenteil und Cover fertig. Tafelkanten X, XIV, XV gegen ein zweites Exemplar geprüft (de Laurence 1914, BYU-Scan): kein Verlust. Tafel I ist dort nicht enthalten, also nicht gegengeprüft. | Lulu-Prüfmeldungen einarbeiten, falls welche kommen. `print_spec_revision` in `product-facts.json` steht noch auf r1 (ohne Auswirkung). |
-| 02 Commerce | r3: Cover-Template 160 S. beschafft, Anleitung `commerce/lulu-owner-steps.md`, Std/Premium-Vergleich | Wartet auf Deinen Upload und die Probedruck-Freigabe |
-| 01 Website | r2 in `main`, Kauf gesperrt. PR 7 (Slots für echte Produktfotos) liegt offen und ist bewusst **nicht** gemergt, weil die Freigabe fehlt. | Fotos erst nach dem Probeexemplar, Verlagsmarke, Rechtstexte |
+| `commerce/sales-config.json` | Paket `…BW.STD…`, Std vs. Premium offen, Status nicht live | Premium, live, Preise/Erlöse laut Tabelle (Agent 02) |
+| `commerce/print-spec.json`, `cost-model.csv`, `pricing-analysis.md` | Standard als Basis | Premium als Basis (Agent 02) |
+| `book/product-facts.json` | `ink`: Std/Premium offen | Premium (Agent 03) |
+| Website (liest `product-facts.json`) | Druckart offen, Kauf gesperrt | Druckart Premium; Kauflink erst nach Verifizierung und Deiner Freigabe (Agent 01) |
+| Website / `brand-decision.md` | Arbeitstitel Rushlight Editions | **zurückgestellt** (mögliche Verwechslung mit Rushlight Press); Kandidaten Emfau Editions, Emfau Press, Emfau Publishing (Agent 01) |
 
-## Integrationstests auf `main` (05.12.2026, Commit `3ca08ae`)
+## Risiken, die ich nicht kleinreden will
 
-Buch `pytest` 12/12 · Website Unit/Build 21/21 · Website E2E 44/44 · Kostenmodell reproduziert identisch · JSON-Dateien gültig · Seitenzahl 160, Revision r2.2, Innenteil- und Cover-Hash konsistent.
+1. **Verkauf ohne Probeexemplar.** Ist am Druck etwas falsch (Graustufen auf Creme, Tafelränder, Cover-Gold als Ocker, Rücken), betrifft es jede bis dahin verkaufte Kopie. Das Probeexemplar sollte heute bestellt werden, falls noch nicht geschehen. Bis zur Abnahme sollte keine Werbung laufen.
+2. **Inhaltskennzeichnung „Explicit: No“** bei historischen Passagen über Tieropfer. Stuft Lulu das anders ein, droht eine Sperrung des Listings. Agent 02 prüft die Richtlinie.
+3. **Keine Steuerformulare bei Lulu.** Ob Lulu deshalb Auszahlungen zurückhält oder Quellensteuer einbehält, ist ungeprüft. Agent 02 klärt das anhand der Lulu-Primärquellen, Du entscheidest mit Steuerberater.
+4. **Altseite** emfau88.github.io/keyofsolomon mit Whop-Checkout: zuletzt am Vormittag des 05.12. live gesehen. Zwei Verkaufsstellen mit unterschiedlichen Versprechen sind ein Rechts- und Vertrauensrisiko.
+5. **Verlagsname im Buch** ist „Emfau Works“. Wird die Marke später „Emfau Editions“, passen Buch und Website nicht zusammen. Das ist hinnehmbar, sollte aber bewusst entschieden werden.
+
+## Zuständigkeiten (laut Eigentümer, 05.12.2026)
+
+| Bereich | Aufgaben |
+|---|---|
+| 02 Commerce | Produkt- und Wirtschaftlichkeitsdaten auf Premium/Live, Produktlink verifizieren, echte Kundenpreise inkl. Versand und Steuern prüfen, Steuer-, Rechts- und Plattformfragen (inkl. 2. und 3. oben), einfaches Verkaufsreporting |
+| 01 Website & Marke | Namen und Domains prüfen (Emfau Editions/Press/Publishing, emfaueditions.com), bestätigte Buchdaten, Coverbilder und später den Kauflink einbinden, verkaufsorientierte englische Website, Cloudflare-Hosting vorbereiten, SEO, Social-Vorschauen, datenschutzgerechte Messung, Kampagnen-Landingpage. PR 7 (Foto-Slots) ist weiter offen und nicht freigegeben. |
+| 03 Buch | Nur noch: Druckdateien und Produktionsnachweise sichern, Prüfliste für das physische Exemplar (`book/physical-proof-checklist.md` existiert, ggf. um Premium und Lulu-300-PPI ergänzen), `product-facts.json` auf Premium. |
 
 ## Deine Entscheidungen
 
-1. **Probedruck freigeben.** Empfehlung von Agent 02: Standard **und** Premium S/W in einer Sendung, Priority nach DE, **ca. 45 EUR** insgesamt (Druck 29,34 EUR plus Versand plus ggf. USt; die genaue Summe zeigt der Warenkorb). Ohne physischen Vergleich wäre die Wahl geraten. Premium kostet rund 1,9 USD mehr pro verkauftem Buch.
-2. **Verlagsmarke** (Arbeitstitel Rushlight Editions) erst nach Markenrecherche. Im Lulu-Entwurf das Imprint vorerst leer lassen.
-3. **Preis** 39,95 USD / 34,95 EUR / 29,99 GBP und Kanal Lulu Bookstore: erst nach Abnahme des Probeexemplars nötig.
-4. **Tafelmaßstab (I-010):** am Probeexemplar entscheiden.
-5. **Altseite** emfau88.github.io/keyofsolomon mit Whop-Checkout stoppen, falls noch nicht geschehen. Seit dem Vormittag des 05.12. nicht erneut geprüft.
+1. Probeexemplar bestellen (falls noch nicht geschehen) und bis zur Abnahme keine Werbung schalten.
+2. Verlagsmarke wählen, nachdem Agent 01 Namen und Domain geprüft hat. Keine Registrierung ohne Dich.
+3. Altseite und Whop-Produkt abschalten.
+4. Kennzeichnung „Explicit: No“ nach der Prüfung durch Agent 02 bestätigen oder ändern.
+5. Steuerformular bei Lulu nach der Klärung durch Agent 02 und mit Steuerberater.
+6. Website-Veröffentlichung und Kauflink: erst nach verifiziertem Link und Deiner ausdrücklichen Freigabe.
 
-## Deine Schritte im Lulu-Konto
+## Verbindliche Einschränkungen
 
-Ausführlich in `commerce/lulu-owner-steps.md`. Kurzform:
-1. Hashes der beiden PDFs prüfen (`Get-FileHash … -Algorithm SHA256`).
-2. lulu.com → Erstellen → Gedrucktes Buch → Lulu-Buchshop. Titel, Sprache, Kategorie eintragen. Public Domain, **keine ISBN**, Mathers als Übersetzer/Herausgeber.
-3. Innenteil hochladen, Format **7 x 10 in · Hardcover Case Wrap · Standard B&W · 60# Cream · Matte**.
-4. Prüfmeldungen von Lulu wörtlich notieren und an Agent 03 geben.
-5. Template herunterladen, Rücken muss 0,625 in sein. Dann `cover-print-ready.pdf` hochladen und die Vorschau prüfen.
-6. Speichern, Zugriff **Privat**, **nicht veröffentlichen**.
-7. Nach Deiner Freigabe: Probedruck bestellen (siehe Entscheidung 1) und nach `book/physical-proof-checklist.md` prüfen.
-
-Zugangs-, Steuer- und Zahlungsdaten gibst nur Du ein.
+Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (kein Shopify, kein WooCommerce). Keine Domainregistrierung, keine Website-Veröffentlichung und keine Werbeausgaben ohne Freigabe. Keine Behauptung einer bestandenen physischen QK. Keine vollständigen Druck-PDFs öffentlich über die Website. Keine persönlichen Steuer-, Adress-, Zahlungs- oder Zugangsdaten im Repository. Änderungen kontrolliert per PR in `main`.
 
 ## Git-Stand
 
-**`main` ist die verbindliche Entwicklungsgrundlage.** Neue Branches zweigen von `main` ab, PRs zielen auf `main`. Der GitHub-Standard-Branch steht weiter auf `claude/project-thread-2ftqib`. Die Umstellung ist gescheitert (Proxy 403 / Auto-Modus-Block / `Could not change the default branch`) und wird nicht weiter verfolgt.
+**`main` ist die verbindliche Entwicklungsgrundlage** (GitHub-Standard-Branch steht weiter auf `claude/project-thread-2ftqib`, Umstellung gescheitert und zurückgestellt).
 
-| PR | Inhalt | Merge-Commit |
+| PR | Inhalt | Status |
 |---|---|---|
-| #1 | Integration r1 + Status | `06e6d3f` |
-| #4 | Buch r2.2 | `2370514` |
-| #3 | Commerce r2 (160 S.) | `8adc561` |
-| #2 | Website r2 | `cdadb3e` |
-| #6 | Status | `f0cca7e` |
-| #8 | Buch: finales Cover, Cover-Werkzeug, Tafelkanten | `d121301` |
-| #5 | Commerce r3: Cover-Template, Eigentümer-Anleitung | `3ca08ae` |
-| #7 | Website: Foto-Slots | **offen, nicht freigegeben** |
+| #1, #6, #9 | Integration und Status | gemergt |
+| #4, #8 | Buch r2.2, Cover und Cover-Werkzeug | gemergt |
+| #3, #5 | Commerce r2/r3 | gemergt |
+| #2 | Website r2 | gemergt |
+| #7 | Website: Foto-Slots | offen, nicht freigegeben |
 
-Alle Merges konfliktfrei. Kein Branch gelöscht, kein Force-Push. Große PDFs nicht im Repo. r1-Sicherung als Git-Bundle: `emfau/backup/emfaupublishing-2026-12-05.bundle`.
+Letzte Integrationstests auf `main` (`3ca08ae`): Buch 12/12, Website 21/21 plus E2E 44/44. Kein Branch gelöscht, kein Force-Push. Neue PRs der Agenten integriere ich nach grünen Tests.
