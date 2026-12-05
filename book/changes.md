@@ -1,4 +1,4 @@
-# Änderungsprotokoll der neuen Fassung (Revision 2026-12-05.r2.1)
+# Änderungsprotokoll der neuen Fassung (Revision 2026-12-05.r2.2)
 
 Jede Änderung gegenüber den Quellbildern (`inputs/wellcome-iiif-b24884431/`). Parameter: `book/pipeline/config/key-of-solomon-1889.toml` und `emfau_pipeline/restore.py` (DEFAULTS). Pro Seite protokolliert in `local-artifacts/book/restored/C###.json`.
 
@@ -39,3 +39,4 @@ Nicht angewendet: Staubentfernung (`despeckle=false`), Schärfung, Hochskalierun
 - r1: erster Stand (Text zu klein, siehe I-014).
 - r2: Satzspiegel korrigiert (strict_ink_bbox, 75. Perzentil), Vorspann mit vollem Rahmen (Signatur und Bleistiftnummer vollständig).
 - r2.1: Editionshinweis S. 2 ergänzt: „The limitation notice on page 4 (“Only 500 copies produced”) refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.“ Alle Scanseiten bildidentisch zu r2.
+- r2.2: externes Review. Tafeln: Restschatten im äußeren Randband per Flachfeld aufgehellt (`edge_shadow_flatten`, nur Hintergrund 168–250, Striche proportional; Strichränder im früheren Schatten ca. 1 px heller). Papierkanten-Linien auf C008, C080, C096, C102, C126 per `crop_inset_px` bzw. `erase_boxes` entfernt; ein Schnittschutz (`components_cut_by`) bricht ab, wenn Druck angeschnitten würde. Nachweis: print-verification-report.md.

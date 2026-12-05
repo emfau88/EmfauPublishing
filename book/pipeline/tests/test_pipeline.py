@@ -165,3 +165,24 @@ def test_strict_bbox_ignores_edge_lines_and_specks_keeps_signature_mark():
     x0, y0, x1, y1 = strict_ink_bbox(img, None)
     assert (x0, x1) == (300, 1700)
     assert y1 == 2710
+
+
+def test_edge_shadow_flatten_keeps_lines_and_whitens_shadow():
+    import numpy as np
+    from emfau_pipeline.restore import flatten_edge_shadow
+    img = np.full((1000, 800), 255, np.uint8)
+    img[:, 760:800] = 190                      # Bundschatten am rechten Rand
+    img[200:800, 770:773] = 20                 # dunkle senkrechte Linie im Schatten (kurz genug fürs Median)
+    img[100:900, 790:792] = 120                # lange dunkle Kantenlinie: Hintergrund < 168 -> unverändert?
+    out, log = flatten_edge_shadow(img, 0.06, 150)
+    assert out[50, 765] >= 250                 # Schatten weg
+    assert out[500, 771] < 60                  # Strich bleibt dunkel
+
+
+def test_components_cut_by_detects_cut_print():
+    import numpy as np
+    from emfau_pipeline.layout import components_cut_by
+    img = np.full((500, 500), 255, np.uint8)
+    img[200:260, 380:440] = 0                  # Druck
+    assert components_cut_by(img, (0, 0, 400, 500))            # angeschnitten
+    assert not components_cut_by(img, (0, 0, 460, 500))        # vollständig drin

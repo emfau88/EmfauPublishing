@@ -95,7 +95,7 @@ def confidence(score: float | None, both_blank: bool) -> str:
     return "low"
 
 
-def verify_pair(orig: np.ndarray, other: np.ndarray, work_h: int = 1400) -> dict:
+def verify_pair(orig: np.ndarray, other: np.ndarray, work_h: int = 1400, printed: bool = False) -> dict:
     """Geometrische Verifikation einer Zuordnung.
 
     Registriert das Original per ORB-Merkmalen + RANSAC (Ähnlichkeitstransformation)
@@ -148,4 +148,27 @@ def verify_pair(orig: np.ndarray, other: np.ndarray, work_h: int = 1400) -> dict
     b = (1 - nt) - (1 - nt).mean()
     res["ncc"] = round(float((a * b).sum() / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9)), 4)
     res["scale"] = round(float(np.hypot(M[0, 0], M[0, 1])) * so / st, 4)
+    if printed:
+        # Nur klar gedruckte Tinte des Originals (dunkel, nicht am Scanrand, nicht winzig):
+        # Scanhintergrund, Bundschatten und Papierkanten zählen hier nicht als Inhalt.
+        pm = ((no < 0.5).astype(np.uint8))
+        n, lab, sts, _ = cv2.connectedComponentsWithStats(pm, 8)
+        h0, w0 = pm.shape
+        okc = np.zeros(n, bool)
+        for i in range(1, n):
+            x, y, bw, bh, a = sts[i]
+            okc[i] = a >= 6 and x > 2 and y > 2 and x + bw < w0 - 2 and y + bh < h0 - 2
+        pr = okc[lab]
+        ys, xs = np.nonzero(pr)
+        if len(xs) == 0:
+            res["printed_lost"] = res["printed_missing"] = 0.0
+        else:
+            # Punktweise abbilden (flächentreu gezählt, unabhängig vom Maßstab)
+            tx = M[0, 0] * xs + M[0, 1] * ys + M[0, 2]
+            ty = M[1, 0] * xs + M[1, 1] * ys + M[1, 2]
+            inside = (tx >= 0) & (ty >= 0) & (tx < W) & (ty < H)
+            res["printed_lost"] = round(1 - float(inside.mean()), 5)
+            tgt = cv2.dilate(((1 - nt) > 0.18).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+            hit = tgt[ty[inside].astype(int), tx[inside].astype(int)]
+            res["printed_missing"] = round(1 - float(hit.mean()), 5) if hit.size else 0.0
     return res

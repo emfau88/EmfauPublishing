@@ -17,7 +17,9 @@ work = "local-artifacts/book"
 
 [print]
 spec_revision = "2026-12-05.r1"
+revision = "2026-12-05.r2.2"
 text_bbox = "strict"          # Textseiten: Rahmen nur aus klarer Tinte (Krümel blähen sonst den Maßstab auf)
+plate_bbox = "trim_edge_lines"  # Tafeln: dünne Scankantenlinien am Rand nicht mit abbilden (Review S. 6, 72, 94, 121)
 full_bbox_canvases = [5, 6, 7, 9]  # Vorspann: Signatur und Bleistift-Signaturnummer sind schwach und dürfen nicht weggeschnitten werden (I-009)
 scale_percentile = 75.0       # Satzmaßstab nach 75. Perzentil; breitere Ausreißer werden einzeln eingepasst (fit_reduction)
 trim_w_in = 7.0
@@ -44,6 +46,42 @@ despeckle = false
 # canvases = "160"
 # remove_stamps = true
 # reason = "Bibliotheksstempel ohne Überlappung mit Druck"
+
+[[restore.overrides]]
+canvases = "8,74,77,80,83,86,90,93,96,99,102,105,123,126,155"
+edge_shadow_flatten = true
+reason = "Tafeln: Restschatten an Bund/Scankante (externes Review S. 6, 72, 94, 121). Flachfeld nur im äußeren Randband, nur heller Grauschleier (Hintergrund 150-250), Striche bleiben proportional."
+
+# Papierkanten-Linien, die bis an den Scanrand reichen (Review S. 6, 78, 94, 100, 124). Streifen einzeln
+# gesichtet: enthalten nur Papierkante/Nachbarblatt, keinen Druck. Tafel XIII (C123) links bewusst NICHT
+# beschnitten: dort berührt das Messer (Fig. 61) die Scankante.
+[[restore.overrides]]
+canvases = "8"
+crop_inset_px = [0, 12, 19, 6]
+erase_boxes = [[0.988, 0.0, 1.0, 1.0], [0.0, 0.9935, 1.0, 1.0]]
+reason = "Tafel I: Kantenlinien oben, rechts, unten. Rest der rechten/unteren Linie per Kasten (nur vollständig enthaltene Komponenten; das g von consecrating ragt hinein und bleibt geschützt)"
+
+[[restore.overrides]]
+canvases = "80"
+crop_inset_px = [0, 0, 14, 0]
+erase_boxes = [[0.984, 0.0, 1.0, 1.0]]
+reason = "Kantenlinie rechts"
+
+[[restore.overrides]]
+canvases = "96"
+crop_inset_px = [0, 0, 21, 0]
+reason = "Schattenkeil am rechten Scanrand (nur bis 1 px vor dem Kreis von Fig. 39, Rest des Keils bleibt)"
+
+[[restore.overrides]]
+canvases = "102"
+crop_inset_px = [0, 0, 9, 0]
+reason = "Kantenlinie rechts"
+
+[[restore.overrides]]
+canvases = "126"
+crop_inset_px = [0, 0, 45, 0]
+erase_boxes = [[0.0, 0.9895, 1.0, 1.0]]
+reason = "Tafel XIV: Schattenstreifen rechts. Kantenlinie unten per Kasten (Fig. 81 ragt in den Kasten und bleibt geschützt)"
 
 [[restore.overrides]]
 canvases = "154"

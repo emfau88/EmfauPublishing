@@ -6,7 +6,7 @@ Stand 2026-12-05, Agent 03. Belege: `book/page-mapping.csv` (175 Zeilen), `book/
 
 **Die bisherige Druckfassung war nicht druckfähig.** Sie ist inhaltlich vollständig für den Hauptteil, aber sie hätte 14 Seiten als dunkle grau-schwarze Flächen gedruckt, verletzt das Lulu-Seitenformat (kein Beschnitt) und den Sicherheitsrand bei Tafeln, wirft 20 % der verfügbaren Scanauflösung weg und lässt einen Bibliotheksstempel sowie Bundschatten stehen. Für ein Produkt mit Premiumpreis wäre das ein Reklamationsfall gewesen.
 
-**Die neue Fassung** (`local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, SHA-256 `de8ba214…8380`) ist aus den unveränderten Vollauflösungs-Scans der Wellcome Collection reproduzierbar neu erzeugt, besteht den lokalen Preflight und behebt alle oben genannten Mängel. Sie ist **kein freigegebenes Produkt**: Cover, Lulu-Validator, Probedruck und vier Eigentümerentscheidungen fehlen (siehe unten).
+**Die neue Fassung** (`local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, SHA-256 `bdaa496f…d43c`) ist aus den unveränderten Vollauflösungs-Scans der Wellcome Collection reproduzierbar neu erzeugt, besteht den lokalen Preflight und behebt alle oben genannten Mängel. Sie ist **kein freigegebenes Produkt**: Cover, Lulu-Validator, Probedruck und vier Eigentümerentscheidungen fehlen (siehe unten).
 
 ## Quelle und Edition
 

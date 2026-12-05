@@ -58,7 +58,7 @@ def geometry_from_config(cfg: dict) -> Geometry:
 
 
 def strict_ink_bbox(img: np.ndarray, fallback, level: int = 128, min_px: int = 12,
-                    speck_px: int = 80, speck_gap_frac: float = 0.04):
+                    speck_px: int = 80, speck_gap_frac: float = 0.04, drop_border_touching: bool = True):
     """Inhaltsrahmen nur aus klar gedruckter Tinte (dunkler als level, Komponente >= min_px).
 
     Für Textseiten: Krümel, Stockflecken-Reste und Schattenstreifen am Rand blähen den
@@ -70,12 +70,28 @@ def strict_ink_bbox(img: np.ndarray, fallback, level: int = 128, min_px: int = 1
     import cv2
     H, W = img.shape[:2]
     m = (img < level).astype(np.uint8)
-    n, _, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    ids = np.arange(1, n)[st[1:, 4] >= min_px]
     s = st[1:][st[1:, 4] >= min_px]
     if len(s) == 0:
         return fallback
     x1s, y1s = s[:, 0] + s[:, 2], s[:, 1] + s[:, 3]
     border = (s[:, 0] <= 2) | (s[:, 1] <= 2) | (x1s >= W - 2) | (y1s >= H - 2)
+    if not drop_border_touching:  # Tafeln: Inhalt kann die Scankante berühren (I-008) und bleibt,
+        # außer gerade Papierkantenlinien: randparallel, lang, schmal, Mittellinie ohne Krümmung
+        border[:] = False
+        for i, (x, y, bw, bh, _) in enumerate(s):
+            touch = x <= 2 or y <= 2 or x + bw >= W - 2 or y + bh >= H - 2
+            vert = bh >= 5 * bw
+            if not touch or max(bw, bh) < 0.08 * (H if vert else W) or min(bw, bh) > 0.015 * min(W, H):
+                continue
+            ys_, xs_ = np.nonzero(lab[y:y + bh, x:x + bw] == ids[i])
+            along, across = (ys_, xs_) if vert else (xs_, ys_)
+            bins = np.linspace(along.min(), along.max() + 1, 9)
+            centers = [across[(along >= b0) & (along < b1)].mean() for b0, b1 in zip(bins[:-1], bins[1:])
+                       if ((along >= b0) & (along < b1)).any()]
+            if len(centers) >= 4 and (max(centers) - min(centers)) <= 0.004 * min(W, H):
+                border[i] = True
     e = 0.02 * min(W, H)  # dünne Scankanten-Fragmente (gestrichelte Linien) nahe am Rand
     lo, hi = np.minimum(s[:, 2], s[:, 3]), np.maximum(s[:, 2], s[:, 3])
     thin = (lo <= 0.004 * min(W, H)) & (hi >= 4 * lo)
@@ -93,6 +109,25 @@ def strict_ink_bbox(img: np.ndarray, fallback, level: int = 128, min_px: int = 1
         keep = big | near
         s, x1s, y1s = s[keep], x1s[keep], y1s[keep]
     return (int(s[:, 0].min()), int(s[:, 1].min()), int(x1s.max()), int(y1s.max()))
+
+
+def components_cut_by(img: np.ndarray, bbox, level: int = 128, min_px: int = 150):
+    """Sicherung für manuelle Zuschnitte: Druck-Komponenten, die die Rahmenkante kreuzen
+    (teils innen, teils außen). Komponenten, die den Scanrand berühren (Papierkanten-Linien, oft mit
+    Nachbarlinien verschmolzen), zählen nicht; die Streifen sind deshalb zusätzlich von Hand gesichtet."""
+    import cv2
+    x0, y0, x1, y1 = bbox
+    H, W = img.shape[:2]
+    n, _, st, _ = cv2.connectedComponentsWithStats((img < level).astype(np.uint8), 8)
+    out = []
+    for x, y, w, h, a in st[1:]:
+        if a < min_px or x <= 2 or y <= 2 or x + w >= W - 2 or y + h >= H - 2:
+            continue
+        inside = x < x1 and x + w > x0 and y < y1 and y + h > y0
+        fully = x >= x0 and y >= y0 and x + w <= x1 and y + h <= y1
+        if inside and not fully:
+            out.append((int(x), int(y), int(w), int(h), int(a)))
+    return out
 
 
 def plan_scale(pages: list[dict], geo: Geometry, pct: float = 95.0, pad_in: float = 0.0) -> dict:

@@ -1,6 +1,6 @@
 # HANDOFF — Agent 03 (Restaurierung & Druckproduktion)
 
-**Status: PARTIAL.** Innenteil r2.1 ist vom Eigentümer als verbindliche Produktionsgrundlage bestätigt (05.12.2026), SHA-256 `de8ba2148647f82a62e248b2ddcf0c49e49e2d7120b16b6415596d0592718380`, lokaler Preflight PASS. Keine Produktionsfreigabe: Cover, Lulu-Validator und Probedruck fehlen.
+**Status: PARTIAL.** Innenteil r2.2 (= bestätigte Basis r2 + Limitierungsklarstellung r2.1 + Review-Korrekturen der Tafelränder r2.2), SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, lokaler Preflight PASS. Keine Produktionsfreigabe: Cover, Lulu-Validator und Probedruck fehlen.
 
 ## Eingaben
 Wellcome-IIIF-Vollauflösung b24884431 (166 Canvases) als Master; alte Druckfassung (109,5 MB) nur zum Audit; Lulu-Spezifikation `commerce/print-spec.json` r1.
@@ -24,7 +24,8 @@ Nicht in git (`local-artifacts/book/`, auch in Projektdateien `emfau/book/`): in
 - Ohne physischen Probedruck ist keine Aussage über Graustufen auf Creme-Papier belastbar.
 
 ## Tests / Prüfungen
-`pytest`: 10/10 grün. `run.py preflight`: alle 8 Prüfungen PASS. Font-Check extrahiert das Fontprogramm tatsächlich.
+Nachweis Vollständigkeit/Reihenfolge/DPI/Beschnitt/Bund/Lulu: `print-verification-report.md` (`tools/verify_interior.py`).
+`pytest`: 12/12 grün. `run.py preflight`: alle 8 Prüfungen PASS. Font-Check extrahiert das Fontprogramm tatsächlich.
 
 ## Offene Risiken
 1. Druckfähiges Cover fehlt (I-013; nur Vorderseiten-Entwurf auf deinem Rechner), blockiert den Lulu-Upload.

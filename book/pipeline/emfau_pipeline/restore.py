@@ -41,9 +41,47 @@ DEFAULTS = {
     "edge_band_max_frac": 0.08, # max. Breite des Streifens relativ zur Seitenbreite/-höhe
     "edge_band_median": 232,    # Spalte/Zeile gilt als Schatten, wenn ihr Median dunkler ist
     "erase_boxes": [],          # [[x0,y0,x1,y1], ...] relativ (0..1) zur zugeschnittenen Seite
+    "crop_inset_px": None,      # [l, t, r, b] Pixel; nur für den Satz (run.py build), Restaurierung unberührt
+    "edge_shadow_flatten": False,  # Restschatten im Randband per Flachfeld aufhellen (Tinte bleibt proportional)
+    "edge_shadow_band_frac": 0.06,
+    "edge_shadow_block_mm": 20.0,  # Blocklänge entlang des Randes für den Median
     "stamp_protect_v": 70,      # Farbscan-Helligkeit darunter = schwarzer Druck, bleibt
     "stamp_protect_sat": 50,    # unbunte dunkle Pixel = schwarzer Druck, bleibt
 }
+
+
+def _band_background(strip: np.ndarray, block: int) -> np.ndarray:
+    """Hintergrund eines Randstreifens entlang seiner Länge (Achse 0): Median je Spalte in Blöcken.
+    Striche sind entlang des Bundes kurz und fallen aus dem Median; ein langer, durchgehender
+    dunkler Strich bleibt dunkel (Hintergrund < 150) und wird deshalb nicht verändert."""
+    n = strip.shape[0]
+    nb = max(1, n // block)
+    meds = np.stack([np.median(strip[i * n // nb:(i + 1) * n // nb], axis=0) for i in range(nb)])
+    bg = cv2.resize(meds.astype(np.float32), (strip.shape[1], n), interpolation=cv2.INTER_LINEAR)
+    return cv2.GaussianBlur(bg, (0, 0), 1.5)
+
+
+def flatten_edge_shadow(gray: np.ndarray, band_frac: float, block_px: int) -> tuple[np.ndarray, dict]:
+    """Restschatten (Bund, Scankante) im äußeren Randband aufhellen, ohne Striche zu verändern.
+
+    Hintergrund je Randstreifen = spaltenweiser Median in Blöcken entlang des Randes.
+    Danach g' = g · 255 / Hintergrund, nur wo der Hintergrund heller Grauschleier ist (168-250).
+    Kantenglättung bleibt proportional erhalten. Nichts wird gezeichnet oder entfernt."""
+    h, w = gray.shape
+    bx, by = int(w * band_frac), int(h * band_frac)
+    bg = np.full(gray.shape, 255.0, np.float32)
+    bg[:, :bx] = np.minimum(bg[:, :bx], _band_background(gray[:, :bx], block_px))
+    bg[:, w - bx:] = np.minimum(bg[:, w - bx:], _band_background(gray[:, w - bx:], block_px))
+    bg[:by, :] = np.minimum(bg[:by, :], _band_background(gray[:by, :].T, block_px).T)
+    bg[h - by:, :] = np.minimum(bg[h - by:, :], _band_background(gray[h - by:, :].T, block_px).T)
+    sel = (bg < 250) & (bg >= 168)  # nur heller Grauschleier (gemessen 170-230); dunklerer Hintergrund = Druck, bleibt
+    out = gray.astype(np.float32)
+    out[sel] = np.clip(out[sel] * 255.0 / bg[sel], 0, 255)
+    res = out.astype(np.uint8)
+    band = bg < 255
+    return res, {"px_adjusted": int(sel.sum()), "min_background": float(bg[sel].min()) if sel.any() else None,
+                 "ink_px_band_before": int(((gray < 128) & band).sum()),
+                 "ink_px_band_after": int(((res < 128) & band).sum())}
 
 
 def measure_skew(gray: np.ndarray, max_deg: float, step: float) -> float:
@@ -247,6 +285,10 @@ def restore_page(gray: np.ndarray, rgb: np.ndarray | None, params: dict, px_per_
         rec["edge_bands"] = blog
         out, llog = remove_edge_lines(out)
         rec["edge_lines_removed"] = llog
+    if p["edge_shadow_flatten"]:
+        ppm = out.shape[0] / 260.0  # Papierhöhe der Ausgabe 1889 ca. 26 cm (Wellcome: 26 cm)
+        out, slog = flatten_edge_shadow(out, p["edge_shadow_band_frac"], int(p["edge_shadow_block_mm"] * ppm))
+        rec["edge_shadow"] = slog
     if p["erase_boxes"]:
         out, elog = erase_in_boxes(out, p["erase_boxes"])
         rec["erase_boxes_log"] = elog

@@ -316,10 +316,21 @@ def cmd_build(ctx: Ctx, a):
                 # Vorspann: auch schwache Bleistift-/Tintenspuren (Signatur, Signaturnummer) vollständig mitnehmen
                 fb = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox, 200, 12, 0)
                 bbox = (min(bbox[0], fb[0]), min(bbox[1], fb[1]), max(bbox[2], fb[2]), max(bbox[3], fb[3]))
+            elif bbox and r["disposition"] == "keep_plate" and ctx.cfg["print"].get("plate_bbox", "analysis") == "trim_edge_lines":
+                # Tafeln: auch schwache Linien zählen (Stufe 200), nur dünne Scankantenlinien am Rand fallen heraus
+                bbox = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox, 200, 12, 0,
+                                           drop_border_touching=False)
             elif bbox and r["disposition"] == "keep" and ctx.cfg["print"].get("text_bbox", "analysis") == "strict":
                 bbox = lay.strict_ink_bbox(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox,
                                            ctx.cfg["print"].get("strict_ink_level", 128),
                                            ctx.cfg["print"].get("strict_min_px", 12))
+            ins = page_params(ctx.cfg, c).get("crop_inset_px")
+            if bbox and ins:  # dokumentierte Randstreifen (nur Papierkanten-Linien) aus dem Zuschnitt nehmen
+                iw, ih = aa["img_px"]
+                bbox = (max(bbox[0], ins[0]), max(bbox[1], ins[1]), min(bbox[2], iw - ins[2]), min(bbox[3], ih - ins[3]))
+                cut = lay.components_cut_by(np.asarray(Image.open(od / f"C{c:03d}.png")), bbox)
+                if cut:
+                    raise SystemExit(f"C{c:03d}: crop_inset_px schneidet Druck an: {cut[:3]}")
             entry.update({"class": aa["class"], "bbox": bbox,
                           "paper_h": aa["img_px"][1], "img": od / f"C{c:03d}.png",
                           "center_vertical": r["disposition"] == "keep_plate"})
@@ -361,7 +372,7 @@ def cmd_build(ctx: Ctx, a):
         log.append(rec)
     out = ctx.work / ctx.cfg["print"].get("output_name", "interior-candidate.pdf")
     doc.set_metadata({"title": ctx.cfg["book"]["bibliographic_title"], "creator": "emfau_pipeline",
-                      "producer": f"PyMuPDF {fitz.VersionBind}", "subject": "PROVISIONAL interior candidate"})
+                      "producer": f"PyMuPDF {fitz.VersionBind}", "subject": f"Interior, revision {ctx.cfg['print'].get('revision', 'unversioned')}"})
     doc.save(out, garbage=4, deflate=True)
     dump_json(ctx.work / "build-log.json", {"plan": plan, "geometry": geo.__dict__, "pages": log})
     print(f"{out}: {len(pages)} Seiten, K={plan['K_in']:.3f} in, eff. DPI min "
