@@ -1,0 +1,230 @@
+import { esc } from './layout.mjs';
+
+const STATUS_TEXT = {
+  in_preparation: 'In preparation · not yet available to order',
+  available: 'Available · printed to order',
+};
+
+const TAG = { provisional: 'Provisional', pending: 'Pending', confirmed: 'Confirmed' };
+
+function statusPill(book) {
+  const cls = book.availability === 'available' ? ' status--available' : '';
+  return `<span class="status${cls}">${esc(STATUS_TEXT[book.availability] || book.availability)}</span>`;
+}
+
+export function buyBox(book) {
+  const p = book.purchase;
+  const price = book.price.display
+    ? `<div><div class="buy-price">${esc(book.price.display)}</div><div class="buy-price-label">${esc(book.price.label)}${book.price.status === 'confirmed' ? ' · plus shipping and any tax, set by Lulu at checkout' : ''}</div></div>`
+    : `<div><div class="buy-price">—</div><div class="buy-price-label">${esc(book.price.label)}</div></div>`;
+  const cta = p.enabled
+    ? `<a class="btn" href="${esc(p.url)}" rel="noopener" data-track="outbound_lulu" data-product="${esc(book.id)}">${esc(p.label)} <span aria-hidden="true">→</span></a>
+       <p class="buy-note">You will continue to Lulu, our print-on-demand partner, where payment, printing and delivery are handled.</p>`
+    : `<button class="btn" type="button" aria-disabled="true" disabled data-purchase-state="disabled" data-reasons="${esc(p.reasons.join(' '))}">${esc(p.label)}</button>
+       <p class="buy-note">Orders open only after a printed proof has been approved. Nothing can be bought on this site yet, and no payment is taken here.</p>`;
+  return `<aside class="buy" aria-label="Price and availability">${statusPill(book)}${price}${cta}<p class="buy-note"><a href="/ordering/">How ordering works</a></p></aside>`;
+}
+
+function record(rows) {
+  return `<dl class="record">${rows.filter((r) => r[1] != null && r[1] !== '').map(([k, v, tag]) => `<div><dt>${esc(k)}</dt><dd>${v}${tag ? ` <span class="tag tag--${tag}">${TAG[tag]}</span>` : ''}</dd></div>`).join('')}</dl>`;
+}
+
+// ---------------------------------------------------------------- home
+export function home(ctx, books) {
+  const first = books[0];
+  return `
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label label--rubric">An independent press for historical books</span>
+      <h1>Old books, <em>kept honest</em> and made to be read again.</h1>
+      <p class="lede">We reproduce significant historical books from identified source copies, change only what the scan damaged, and record every change. The result is a physical edition you can trust and keep.</p>
+      <p><a class="btn" href="/books/${esc(first.slug)}/">See the first edition</a> <a class="btn btn--ghost" href="/edition-standards/">Our edition standards</a></p>
+    </div>
+    <figure class="plate">
+      <img src="/assets/${esc(first.heroImage)}" alt="${esc(first.heroImageAlt)}" width="1083" height="1600" fetchpriority="high">
+      <figcaption>${esc(first.originalEdition.publisher)}, ${esc(first.originalEdition.place)}, ${esc(first.originalEdition.year)}. Title page from the source scan.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head"><span class="label">What we promise</span><h2>Three rules for every edition</h2></div>
+    <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
+      <div><h3>The source is named</h3><p class="muted">Every book states which physical copy it reproduces and where that copy is held, with a link you can check.</p></div>
+      <div><h3>The history is not rewritten</h3><p class="muted">No re-typesetting, no modernised spelling, no redrawn plates and no generated imagery. We clean the scan, not the book.</p></div>
+      <div><h3>Every change is on record</h3><p class="muted">Interventions are logged page by page and published with the edition, so you know exactly what you are holding.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="label">The list</span><h2>Catalogue</h2></div>
+    ${catalogueGrid(books)}
+  </div>
+</section>`;
+}
+
+function catalogueGrid(books) {
+  const cards = books.map((b) => `
+    <a class="card" href="/books/${esc(b.slug)}/">
+      <figure class="plate"><img src="/assets/${esc(b.heroImage)}" alt="" width="1083" height="1600" loading="lazy"></figure>
+      <div>
+        <span class="card-meta">${esc(b.originalEdition.year)} · ${esc(b.creator)}</span>
+        <h3>${esc(b.title)}</h3>
+        <p class="muted" style="margin:.4rem 0 .6rem">${esc(b.editionLine)}</p>
+        ${statusPill(b)}
+      </div>
+    </a>`).join('');
+  return `<div class="catalogue">${cards}
+    <div class="empty-slot"><p class="label">Further titles</p><p>New editions are announced here only when they are ready to order. We do not list books we have not made.</p></div>
+  </div>`;
+}
+
+export function catalogue(ctx, books) {
+  return `
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Catalogue</span><h1>The list</h1>
+    <p class="lede">${books.length === 1 ? 'One title is in preparation.' : `${books.length} titles.`} Every edition is printed to order from a documented historical source.</p></div>
+    ${catalogueGrid(books)}
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------- product
+export function product(ctx, b) {
+  const o = b.originalEdition;
+  const specRows = b.specs.map((s) => [s.label, s.value ? esc(s.value) : '<span class="muted">To be confirmed</span>', s.status]);
+  const gallery = b.preview.map((p) => `
+    <figure class="plate" style="margin:0">
+      <a href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="1100" height="1600"></a>
+      <figcaption>${esc(p.caption)} · ${p.kind === 'source_scan' ? 'source scan, 1889' : 'finished edition'}</figcaption>
+    </figure>`).join('');
+  const faq = b.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  const verified = b.restoration.verifiedClaims.length
+    ? `<ul>${b.restoration.verifiedClaims.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
+    : `<p class="callout">${esc(b.restoration.pendingNote)}</p>`;
+
+  return `
+<article>
+<section class="product-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/books/">Catalogue</a> / <span aria-current="page">${esc(b.title)}</span></nav>
+    <div class="product-grid">
+      <figure class="plate">
+        <img src="/assets/${esc(b.heroImage)}" alt="${esc(b.heroImageAlt)}" width="1083" height="1600" fetchpriority="high">
+        <figcaption>${esc(b.coverNote)}</figcaption>
+      </figure>
+      <div>
+        <span class="label label--rubric">${esc(b.editionLine)}</span>
+        <h1 class="product-title">${esc(b.title)}<span class="sub">${esc(b.subtitle)}</span></h1>
+        <p class="muted">${esc(b.creatorRole)}: ${esc(b.creator)} · ${esc(o.publisher)}, ${esc(o.place)}, ${esc(o.year)}</p>
+        <p class="lede">${esc(b.shortDescription)}</p>
+        ${buyBox(b)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="context">
+  <div class="wrap two-col">
+    <div><span class="label">Historical context</span><h2>The book behind the edition</h2></div>
+    <div>${b.context.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+  </div>
+</section>
+
+<section class="section" id="original">
+  <div class="wrap two-col">
+    <div>
+      <span class="label">The original edition</span>
+      <h2>${esc(o.place)}, ${esc(o.year)}</h2>
+      <p class="muted">The facts below come from the catalogue record of the source copy. They describe the 1889 book, not this reproduction.</p>
+    </div>
+    <div>
+      ${record([
+        ['Title', esc(o.title)],
+        ['Title page', o.statement ? `<em>${esc(o.statement)}</em>` : null],
+        ['Translator & editor', esc(o.editor)],
+        ['Publisher', `${esc(o.publisher)}, ${esc(o.place)}, ${esc(o.year)}`],
+        ['Extent', esc(o.extent)],
+        ['Print run', o.printRun ? esc(o.printRun) : null],
+        ['Source copy', esc(o.sourceCopy)],
+        ['Rights', esc(o.rights)],
+      ])}
+      <p class="sources">Sources: ${o.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a> (checked ${esc(s.checked)})`).join('; ')}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="what">
+  <div class="wrap two-col">
+    <div><span class="label">What this edition is</span><ul class="is-list">${b.whatItIs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><span class="label">What it is not</span><ul class="not-list">${b.whatItIsNot.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div>
+</section>
+
+<section class="section" id="preview">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Look inside</span><h2>Preview pages</h2><p class="muted">${esc(b.previewNote)}</p></div>
+    <div class="gallery">${gallery}</div>
+  </div>
+</section>
+
+<section class="section section--tint" id="restoration">
+  <div class="wrap two-col">
+    <div>
+      <span class="label">Restoration record</span>
+      <h2>${esc(b.restoration.statusLabel)}</h2>
+      <p class="muted">How we treat this book. The <a href="/edition-standards/">edition standards</a> apply to every title.</p>
+    </div>
+    <div>
+      <ol class="principles">${b.restoration.principles.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${verified}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="specifications">
+  <div class="wrap two-col">
+    <div><span class="label">Specifications</span><h2>The physical book</h2><p class="muted">Values marked provisional depend on the final page count and the printed proof. They will be confirmed before orders open.</p></div>
+    <div>${record(specRows)}</div>
+  </div>
+</section>
+
+<section class="section section--tint faq" id="questions">
+  <div class="wrap two-col">
+    <div><span class="label">Questions</span><h2>Before you decide</h2></div>
+    <div>${faq}</div>
+  </div>
+</section>
+</article>`;
+}
+
+export function productJsonLd(ctx, b) {
+  // Book schema without offers until purchase is enabled: no invented price or availability.
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    name: b.title,
+    alternateName: b.subtitle,
+    translator: { '@type': 'Person', name: b.creator },
+    inLanguage: 'en',
+    bookFormat: 'https://schema.org/Hardcover',
+    publisher: { '@type': 'Organization', name: ctx.config.brand.name },
+    isBasedOn: {
+      '@type': 'Book',
+      name: b.originalEdition.title,
+      datePublished: String(b.originalEdition.year),
+      publisher: { '@type': 'Organization', name: b.originalEdition.publisher },
+      sameAs: b.originalEdition.sources.map((s) => s.url),
+    },
+  };
+  if (b.purchase.enabled && b.price.status === 'confirmed') {
+    const amount = Number(String(b.price.display).replace(/[^0-9.]/g, ''));
+    data.offers = { '@type': 'Offer', url: b.purchase.url, price: amount.toFixed(2), priceCurrency: b.pricing.currency, availability: 'https://schema.org/InStock' };
+  }
+  return data;
+}

@@ -1,0 +1,35 @@
+/* Minimal client script. No third-party code, no cookies, no network calls.
+   Analytics: events are only dispatched to a provider if one is configured
+   AND body[data-analytics="on"]. Otherwise they are kept in memory so tests
+   can assert them (window.__siteEvents). See analytics-plan.md. */
+(function () {
+  'use strict';
+  var events = (window.__siteEvents = []);
+  var enabled = document.body && document.body.getAttribute('data-analytics') === 'on';
+
+  function track(name, props) {
+    var evt = { name: name, props: props || {}, t: Date.now() };
+    events.push(evt);
+    if (!enabled) return;
+    // Provider hook, set by an approved provider snippet (none by default).
+    if (typeof window.__siteTrack === 'function') window.__siteTrack(name, props);
+  }
+
+  if (/^\/books\/[^/]+\/$/.test(location.pathname)) {
+    track('book_detail_view', { path: location.pathname });
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    track(el.getAttribute('data-track'), { product: el.getAttribute('data-product') || null });
+  });
+
+  // Close the mobile menu after choosing a link.
+  document.querySelectorAll('.nav details a').forEach(function (a) {
+    a.addEventListener('click', function () { var d = a.closest('details'); if (d && window.innerWidth < 768) d.open = false; });
+  });
+  // The menu is rendered open (works without JS); collapse it on small screens.
+  var d = document.querySelector('.nav details');
+  if (d && !window.matchMedia('(min-width: 48rem)').matches) d.open = false;
+})();

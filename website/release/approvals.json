@@ -1,0 +1,10 @@
+{
+  "$comment": "Owner-controlled release gate. Only the owner sets purchase_link_approved=true, after proof print and launch approval (Masterplan G3/G4). Revisions must match the hand-off files exactly, otherwise the buy button stays disabled.",
+  "key-of-solomon-1889": {
+    "purchase_link_approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "sales_config_revision": null,
+    "product_facts_revision": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "emfau-publishing-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static website for the Emfau Works publishing imprint (provisional brand: Rushlight Editions).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:preview": "node scripts/build.mjs --preview",
+    "serve": "node scripts/serve.mjs dist-preview 4173",
+    "serve:public": "node scripts/serve.mjs dist 4174",
+    "preview": "node scripts/build.mjs --preview && node scripts/serve.mjs dist-preview 4173",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "brand-assets": "python3 scripts/make_brand_assets.py"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

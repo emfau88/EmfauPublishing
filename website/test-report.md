@@ -1,0 +1,41 @@
+# Testbericht — Agent 01
+
+Datum: 05.12.2026 · Umgebung: Cloud-Container, Node 22.23.5, Playwright Chromium (vorinstalliert), axe-core 4.14.1.
+
+## Ausgeführte Befehle und Ergebnisse
+
+| Befehl | Ergebnis |
+|---|---|
+| `npm install` | 0 vulnerabilities |
+| `npm test` | **18/18 bestanden**, 0 übersprungen |
+| `EMFAU_COMMERCE_DIR=<Agent-02-Übergabe> npm run test:e2e` | **44 Seitenprüfungen (11 Routen × 360/390/768/1440 px), 0 Fehler**, 0 axe-Befunde jeder Schwere |
+| `npm run build` | 10 Seiten, 1,1 MB, Kauf gesperrt (Gründe im Log) |
+| `npm run build:preview` mit Agent-02-Daten | 11 Seiten, vorläufiger Preis 39,95 $ als „Provisional price, not confirmed“ |
+
+## Abgedeckt
+
+**Unit/Build (`tests/unit/`):**
+- Kauf-Adapter: ohne Übergaben gesperrt; mit echter Agent-02-r1-Konfiguration gesperrt; nur bei allen Gates aktiv; Revisionskonflikt, veraltete Eigentümerfreigabe, fehlende Freigabe trotz URL, `checkout_enabled=false`, nicht druckfertig, falsches Produkt sperren; URL-Validierung (nur https lulu.com-Produktseiten, kein http, keine Fremd-/Täuschungsdomain, kein `javascript:`); alter Whop-Link kann nie aktivieren.
+- Build: alle Pflichtrouten; interne Markenseite nicht öffentlich; keine PDFs, keine KI-Mockups, keine Strings wie whop/umami/„Available now“/„FREE U.S. SHIPPING“/Druckkosten/Hashes/Pfade im öffentlichen Build; kein vorläufiger Preis öffentlich; JSON-LD ohne `offers`; `noindex`, kein canonical, keine Sitemap ohne Domain; Fixture-Buch rendert mit demselben Template und nie öffentlich; Markenname-Tausch nur über Config (kein Rest „Rushlight“); freigegebener Testzustand aktiviert Lulu-Link und `offers`, interne Felder bleiben verborgen.
+
+**E2E (`tests/e2e/run-e2e.mjs`):** HTTP 200, keine Konsolenfehler, keine Anfragen an fremde Hosts, kein horizontales Scrollen, axe WCAG 2.0/2.1 A+AA, keine Links zu lulu.com/whop.com, erster Tab-Fokus = Skip-Link, gesperrter Kaufbutton `disabled` + `aria-disabled` + nicht per Tab erreichbar, Event `book_detail_view` erfasst, Mobilmenü startet geschlossen und öffnet.
+
+## Im Test gefundene und behobene Fehler
+
+1. `label-content-name-mismatch` auf allen Seiten (aria-label des Markenlinks wich vom sichtbaren Text ab) → aria-label entfernt.
+2. Kontrast 4,22:1 der Bildunterschriften auf Passepartout → Farbe `--ink-2` (6,9:1).
+3. Kontrast der Farbmuster-Beschriftung auf der internen Markenseite → Beschriftung unter die Muster.
+4. `node --test <ordner>` funktioniert in Node 22 nicht → Glob im npm-Script.
+
+## Nicht abgedeckt (ehrlich)
+
+- Keine Lighthouse-Messung durchgeführt, daher keine Performance-Werte. Indizien: 1,1 MB Gesamtbuild, keine Fremd-Requests, ein 1,6 KB Script, Schriften selbst gehostet und vorgeladen.
+- Nur Chromium, kein Safari/Firefox, keine echten Mobilgeräte.
+- Screenreader nicht manuell getestet (nur axe-Regeln).
+- Echter Lulu-Link nicht getestet (existiert noch nicht).
+- CSP-Header (`_headers`) nicht auf einem echten Host verifiziert, nur erzeugt.
+
+## Artefakte
+
+- Screenshots: `website/screenshots/` (home, catalogue, product, standards, brand-concepts je 390 und 1440 px; Mobilmenü offen 390 px).
+- Vollständiger Bericht je Seite und Breite: `local-artifacts/website/e2e-report.json` (nicht versioniert).

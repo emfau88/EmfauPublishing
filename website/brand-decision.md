@@ -1,0 +1,81 @@
+# Markenentscheidung (Entwurf) — Agent 01
+
+Stand: 05.12.2026 · Status: **wartet auf Entscheidung des Eigentümers** · Vorläufig auf der Website: **Rushlight Editions**
+
+> Dies ist eine **vorläufige Namensrecherche**, keine markenrechtliche Prüfung. Vor Anmeldung oder öffentlichem Auftritt ist eine verbindliche Identitäts- und Ähnlichkeitsrecherche (DPMA, EUIPO, WIPO, USPTO) durch eine Fachperson nötig. Domainstatus „frei“ heißt nur: laut Verisign-RDAP am 05.12.2026 nicht registriert. Premium-/Reservierungsstatus beim Registrar ist damit nicht geprüft.
+
+## 1. Anforderungen an den Namen
+
+International aussprechbar, vertrauenswürdig, bibliophil, **nicht** auf Solomon, Okkultismus oder ein Buch festgelegt, als Wortmarke unterscheidungskräftig (nicht beschreibend für „Bücher“), .com verfügbar.
+
+Bewusst verworfen: alles mit Solomon/Arcana/Occult/Grimoire (zu eng), „Redway“ (Name des Originalverlags, irreführend), „Emfau“ allein als Verlagsmarke (ohne Bedeutung, siehe unten als Fallback).
+
+## 2. Methode
+
+- **Domains:** 120 .com-Kandidaten per Verisign RDAP (`rdap.verisign.com/com/v1/domain/…`) am 05.12.2026 abgefragt. 404 = nicht registriert, 200 = registriert (mit Registrierdatum). Kalibriert mit google.com (registriert) und Zufallsdomain (404).
+- **Verlage/Firmen:** Websuche nach „<Name> Press / Editions / Publishing“.
+- **Marken:** EUIPO TMview (Klasse 16, Druckerzeugnisse). **Einschränkung:** Das TMview-Backend lieferte am 05.12.2026 wiederholt „Error while retrieving search results“. Belastbar ausgelesen wurden nur „lucerna“ und „recto“. Für alle anderen Namen ist die Markenprüfung **offen (BLOCKED)**. DPMAregister wurde nicht abgefragt.
+- **Preise:** Porkbun-Kostenrechner (Stand 05.12.2026, Quelle tldes.com): .com Erstjahr/Verlängerung Cloudflare 11,17 $/11,17 $, Porkbun 11,81 $/11,81 $, Namecheap 12,28 $/20,18 $, GoDaddy 13,19 $/23,19 $. Netto ohne USt. https://porkbun.com/about/domain-cost-calculator/com.txt
+
+## 3. Zehn Namen + Bewertungsmatrix
+
+Skala 1–5 (5 = am besten). „Suchkonkurrenz“: 5 = kaum Konkurrenz.
+
+| # | Name | Bedeutung | Aussprache | Merkbar | Vertrauen | Erweiterbar | Suchkonkurrenz | Domain (.com) | Konflikte | Summe |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Rushlight Editions** | Binsenlicht: kleines, beständiges Leselicht | 4 | 4 | 4 | 5 | 4 | rushlighteditions.com frei; rushlightpress.com reg. 24.11.2026 | kein Verlag gefunden; Justia-Hinweis auf US-Marke „Rushlight“ (Gaijin-Works LLC) unverifiziert | **34** |
+| 2 | **Reliquary Editions** | Reliquiar: Gefäß, das Kostbares bewahrt | 3 | 4 | 4 | 4 | 4 | reliquaryeditions.com frei; reliquarypress.com reg. 2009 | US-Verlag „Reliquary Press“ (2009, laut Duotrope vermutlich eingestellt) | **31** |
+| 3 | **Recto Editions** | rechte Buchseite | 5 | 4 | 3 | 5 | 2 | rectoeditions.com frei; rectopress.com reg. 06/2026 | beschreibend für Druckwerke; RECTO / RECTO VERSO-Marken Kl. 16 (FR, IN), viele „Recto/Verso“-Kunstbuchprojekte | **28** |
+| 4 | Lanthorn Editions | altes Wort für Laterne | 2 | 3 | 4 | 5 | 4 | lanthorneditions.com, lanthornpress.com frei | klingt wie „Lantern“: Lantern Books, Lantern Publishing existieren | 26 |
+| 5 | Rubric Editions | rot geschriebene Überschrift in Handschriften | 4 | 4 | 4 | 5 | 1 | rubriceditions.com frei; rubricpress.com reg. 2022 | „rubric“ dominiert als Bildungsbegriff in Suchmaschinen | 26 |
+| 6 | Folium Editions | lat. Blatt | 4 | 3 | 3 | 5 | 2 | foliumeditions.com frei | Python-Bibliothek „folium“, 38 Treffer TMview-Suche Kl. 16 (unvollständig ausgewertet) | 24 |
+| 7 | Quire & Ash | Lage (Bogen) + Asche | 2 | 4 | 3 | 3 | 4 | quireandash.com frei | „quire“ wird oft wie „choir“ missverstanden | 24 |
+| 8 | Secondlight Editions | zweites Licht für alte Bücher | 5 | 3 | 3 | 5 | 3 | secondlighteditions.com frei | generisch, schwache Marke | 24 |
+| 9 | Emfau Editions | Rechtsträger-Name | 3 | 2 | 3 | 5 | 5 | emfaueditions.com, emfaupress.com, emfaupublishing.com frei | keine gefunden | 23 |
+| 10 | Wick & Quire | Docht + Lage | 3 | 4 | 3 | 3 | 4 | wickandquire.com frei | wirkt eher wie Papeterie/Kerzenladen | 22 |
+
+**Verworfen wegen Konflikten (dokumentiert, damit niemand sie erneut prüft):**
+
+| Name | Grund |
+|---|---|
+| Clavis Editions/Press | **Clavis Publishing** (Hasselt/New York) ist ein etablierter Kinder- und Jugendbuchverlag. Identische Waren. |
+| Marginalia Editions | **Marginalian Editions** (Maria Popova mit McNally Editions, 2025) bringt „vergessene Bücher zurück“: fast identisches Konzept und Name. |
+| Lucerna Editions | TMview Kl. 16: 41 Marken „Lucerna“, u. a. eingetragen für einen portugiesischen Wissenschaftsverlag (2003). |
+| Incipit Editions | incipiteditions.com am 20.08.2026 registriert, incipitpress.com seit 2014. |
+| Lamplight | LampLight Magazine (Horror) und lamplightpress.com seit 2013. |
+| Candlewick | Candlewick Press ist ein großer US-Kinderbuchverlag. |
+| Palimpsest Press | existierender kanadischer Verlag, Domain seit 2007. |
+| Kept Editions / Kept Press | beide .com im Mai/Juli 2026 registriert. |
+
+## 4. Die drei Finalisten
+
+### Platz 1 — Rushlight Editions (Empfehlung)
+- **Warum:** Einziger Kandidat, der zugleich unterscheidungskräftig (für Bücher willkürlich, also als Marke stark), bedeutungsvoll und themenneutral ist. Die Geschichte dahinter ist ehrlich und bescheiden: kein „Luxus“, sondern ein Licht zum Lesen. Passt zu Philosophie, Religion, Wissenschaftsgeschichte und Esoterik gleichermaßen.
+- **Risiken:** Unbekanntes Wort für viele Nicht-Muttersprachler; „rush“ kann nach Eile klingen. rushlightpress.com wurde am 24.11.2026 von Unbekannt registriert (Beobachten: ein Wettbewerber mit gleichem Namen wäre ein Problem). Unverifizierter Hinweis auf eine US-Marke „Rushlight“ (Gaijin-Works LLC, Branche unbekannt).
+- **Domains:** rushlighteditions.com (frei) · Alternative rushlight-editions.com bzw. .de/.co.uk nach Bedarf (nicht geprüft).
+- **Visuell:** Konzept „Reading Room“ (implementiert, siehe `design-system.md`).
+
+### Platz 2 — Reliquary Editions
+- **Warum:** Stärkste Metapher für ein Faksimile.
+- **Risiken:** religiös-gotische Färbung grenzt ein; schwieriger auszusprechen; früherer US-Fiction-Verlag „Reliquary Press“.
+- **Domains:** reliquaryeditions.com (frei) · reliquary-editions.com (nicht geprüft).
+- **Visuell:** Konzept „Vault“: Knochenweiß, Grünspan, Bronze; Signet Rundbogen-Nische mit Raute.
+
+### Platz 3 — Recto Editions
+- **Warum:** kurz, international, elegant.
+- **Risiken:** beschreibend für Druckerzeugnisse → schwach bis nicht eintragungsfähig; bestehende RECTO-VERSO-Marken in Kl. 16; wirkt eher wie Designstudio.
+- **Domains:** rectoeditions.com (frei) · recto-editions.com (nicht geprüft).
+- **Visuell:** Konzept „Leaf“: Weiß, Schwarz, Tintenblau; Signet Doppelseite mit gefüllter Recto-Seite.
+
+Alle drei Konzepte als Signet, Wortmarke und Lockup (SVG): `website/src/assets/brand/<konzept>/`. Vergleichsseite in der lokalen Vorschau: `/internal/brand/` (nur Preview-Build). Screenshot: `website/screenshots/brand-concepts-1440.jpg`.
+
+## 5. Austauschbarkeit
+
+Name, Kurzname, Tagline und Konzept stehen nur in `website/site.config.json` (`brand.*`). Ein automatischer Test (`tests/unit/build.test.mjs`, „brand name comes from config only“) baut die Seite mit einem anderen Namen und prüft, dass „Rushlight“ danach nirgends mehr vorkommt. Das Favicon/Signet wird über `brand.concept` gewählt.
+
+## 6. Offene Freigaben (Eigentümer)
+
+1. Namenswahl (Rushlight / Reliquary / Recto / anderer).
+2. Vor jeder Registrierung: verbindliche Markenrecherche DPMA/EUIPO (TMview war instabil) und ggf. USPTO, weil der Absatzmarkt international ist.
+3. Domain kaufen (Empfehlung: Cloudflare Registrar zum Selbstkostenpreis, ca. 11,17 $/Jahr netto) — **nicht durch Agent 01**.
+4. Social-Handles prüfen und sichern (nicht geprüft, Plattformen verlangen Login).
