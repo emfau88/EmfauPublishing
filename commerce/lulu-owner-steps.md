@@ -1,11 +1,11 @@
 # Deine Schritte im Lulu-Konto — kompakt
 
-Stand 05.12.2026 · Innenteil **r2.2**: `interior-print-ready.pdf`, 160 Seiten, SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, 105.798.436 Bytes. Nur diese Datei hochladen. Zugangs-, Steuer- und Zahlungsdaten gibst nur du ein.
+Stand 05.12.2026 · Innenteil **r2.2**: `interior-print-ready.pdf`, 160 Seiten, SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, 105.798.436 Bytes. Cover: `cover-print-ready.pdf`, SHA-256 `b91367422fcc12037e9633ee094699402bfdcd0f5531dfd20330a1570c4877c5`, 1.197.105 Bytes (Ablage `/mnt/project-files/emfau/book/` bzw. lokal `local-artifacts\book\agent03-cloud-r2\`). Nur diese beiden Dateien hochladen. Zugangs-, Steuer- und Zahlungsdaten gibst nur du ein.
 
 ## A. Vorbereiten (5 Min., kostenlos)
 
-1. Innenteil herunterladen (Ablage `/mnt/project-files/emfau/book/` bzw. dein lokaler Ordner `local-artifacts/book/`) und prüfen. In PowerShell: `Get-FileHash .\interior-print-ready.pdf -Algorithm SHA256`. Der Hash muss exakt wie oben lauten.
-2. Optional, für Agent 03: Cover-Template für 160 Seiten aus Lulus öffentlichem Generator laden (kein Login nötig): [Template-PDF](https://api.lulu.com/cover/api/v1/template/?binding_type=CW&mode=full&interior_height=10&interior_width=7&num_pages=160&pages_per_inch=444&target=print&theme=lulu2). Speichern als `local-artifacts/commerce/lulu-cover-template-160p.pdf`. Erwarteter SHA-256: `c2506d79…488aa0b79`. Agent 03 hat die Maße bereits (Gesamt 16,375 × 11,75 in, Rücken 0,625 in) und kann das Cover ohne die Datei bauen.
+1. Innenteil und Cover prüfen. In PowerShell: `Get-FileHash .\interior-print-ready.pdf -Algorithm SHA256` und `Get-FileHash .\cover-print-ready.pdf -Algorithm SHA256`. Beide Hashes müssen exakt wie oben lauten.
+2. Optional, für Agent 03: Cover-Template für 160 Seiten aus Lulus öffentlichem Generator laden (kein Login nötig): [Template-PDF](https://api.lulu.com/cover/api/v1/template/?binding_type=CW&mode=full&interior_height=10&interior_width=7&num_pages=160&pages_per_inch=444&target=print&theme=lulu2). Speichern als `local-artifacts/commerce/lulu-cover-template-160p.pdf`. Lulu erzeugt die Datei bei jedem Abruf neu, daher ändert sich ihr Hash. Die Maße bleiben gleich (Gesamt 16,375 × 11,75 in, Rücken 0,625 in). Das Cover ist bereits danach gebaut, der Schritt ist nur zur Kontrolle.
 
 ## B. Entwurf anlegen (15 Min., kostenlos, nichts veröffentlichen)
 
@@ -15,7 +15,7 @@ Stand 05.12.2026 · Innenteil **r2.2**: `interior-print-ready.pdf`, 160 Seiten, 
 6. **Gestalten:** Innenteil-PDF hochladen → **Executive 7 x 10 in · Hardcover Case Wrap · Standard Black & White · 60# Cream Uncoated · Matte**.
 7. **Prüfmeldungen** von Lulu wörtlich notieren (Screenshot ohne persönliche Daten) → an mich bzw. Agent 03.
 8. Cover-Bereich → **Download Template** → kurz vergleichen: Rücken muss 0,625 in sein. Bei Abweichung gilt das Projekt-Template, dann bitte melden.
-9. Cover-PDF von Agent 03 hochladen → Vorschau prüfen (Rücken mittig, nichts Wichtiges im 0,625-in-Umschlag oder Gelenk).
+9. `cover-print-ready.pdf` hochladen → Vorschau prüfen (Rücken mittig, nichts Wichtiges im 0,625-in-Umschlag oder Gelenk).
 10. Projekt speichern, Zugriff **Privat**, **nicht** „Bestätigen und veröffentlichen“.
 
 ## C. Probedruck (kostet Geld, erst nach deiner Freigabe)
