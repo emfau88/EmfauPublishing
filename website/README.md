@@ -32,6 +32,8 @@ Der Build liest (nur zur Build-Zeit, nie im Browser):
 - `../commerce/sales-config.json` (Agent 02): Preis, Währung, Lulu-Link, `checkout_enabled`
 - `../book/product-facts.json` (Agent 03): Seitenzahl, Status, Revision
 
+Buchvorschau-Bilder aus `preview_asset_paths` werden nur im Preview-Build verwendet, öffentlich erst bei `preview_assets_approved_for_public: true`.
+
 Pfade in `site.config.json`, überschreibbar per `EMFAU_COMMERCE_DIR` / `EMFAU_BOOK_DIR`. Fehlen die Dateien, bleibt alles „pending“ und der Kaufbutton gesperrt. Das Build-Log nennt den Kaufstatus und alle Sperrgründe.
 
 ## Kaufbutton freischalten (erst nach Probedruck und Launch-Freigabe)
@@ -54,7 +56,7 @@ JSON-Datei nach dem Muster `content/books/key-of-solomon-1889.json` anlegen (`pu
 ## Tests
 
 ```bash
-npm test                    # 18 Unit-/Build-Tests (node:test)
+npm test                    # 20 Unit-/Build-Tests (node:test)
 npm run test:e2e            # Playwright + axe-core, 11 Routen × 4 Breiten, schreibt screenshots/
 ```
 

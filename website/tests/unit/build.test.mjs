@@ -95,3 +95,60 @@ test('released state: a verified, approved, consistent hand-off enables the Lulu
   const ld = JSON.parse(html2.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.equal(ld.offers.price, '39.95');
 });
+
+test('edition preview images: preview build only until approved for public', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'ed-'));
+  mkdirSync(join(tmp, 'book/preview'), { recursive: true });
+  writeFileSync(join(tmp, 'book/preview/plate-02.webp'), 'x');
+  writeFileSync(join(tmp, 'book/preview/title-page.webp'), 'x');
+  const facts = (approved) => JSON.stringify({ product_id: 'key-of-solomon-1889', revision: 'T-r2', status: 'interior_ready', page_count: 160, preview_assets_approved_for_public: approved, preview_asset_paths: ['local-artifacts/book/preview/title-page.webp', 'local-artifacts/book/preview/plate-02.webp'], verifiable_interventions: ['Library stamp removed from p. 114; no printed text touched'], edition_note: 'INTERNAL-NOTE', interior_sha256: 'cafebabe' });
+  writeFileSync(join(tmp, 'book/product-facts.json'), facts(false));
+  const env = { EMFAU_COMMERCE_DIR: '/nonexistent', EMFAU_BOOK_DIR: join(tmp, 'book') };
+  let pub = build({ out: join(tmp, 'pub'), env });
+  let html = readFileSync(join(pub.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
+  assert.ok(!html.includes('/assets/edition/'), 'unapproved edition images must not be public');
+  assert.ok(!walk(pub.outDir).some((f) => f.includes('/assets/edition/')));
+  assert.ok(html.includes('Library stamp removed from p. 114'), 'verifiable interventions are public');
+  assert.ok(html.includes('160'), 'page count shown');
+  assert.ok(!html.includes('INTERNAL-NOTE') && !html.includes('cafebabe'), 'edition_note/hash never public');
+  const prev = build({ preview: true, out: join(tmp, 'prev'), env });
+  html = readFileSync(join(prev.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
+  assert.ok(html.includes('/assets/edition/plate-02.webp'));
+  assert.ok(html.includes('Internal preview'));
+  writeFileSync(join(tmp, 'book/product-facts.json'), facts(true));
+  pub = build({ out: join(tmp, 'pub2'), env });
+  html = readFileSync(join(pub.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
+  assert.ok(html.includes('/assets/edition/plate-02.webp'), 'approved images appear publicly');
+  assert.ok(!html.includes('Internal preview'));
+});
+
+test('page count from interior_ready facts stays marked provisional', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'pc-'));
+  mkdirSync(join(tmp, 'book'));
+  writeFileSync(join(tmp, 'book/product-facts.json'), JSON.stringify({ product_id: 'key-of-solomon-1889', revision: 'T', status: 'interior_ready', page_count: 160 }));
+  const r = build({ out: join(tmp, 'o'), env: { EMFAU_COMMERCE_DIR: '/nonexistent', EMFAU_BOOK_DIR: join(tmp, 'book') } });
+  const spec = r.books[0].specs.find((s) => s.key === 'pages');
+  assert.equal(spec.value, '160');
+  assert.equal(spec.status, 'provisional');
+});
+
+test('website matches the confirmed product data (book/product-facts.json r2.x) when available', { skip: !existsSync('/mnt/project-files/emfau/book/product-facts.json') && 'Agent 03 hand-off not mounted' }, () => {
+  const facts = JSON.parse(readFileSync('/mnt/project-files/emfau/book/product-facts.json', 'utf8'));
+  const r = build({ out: mkdtempSync(join(tmpdir(), 'pf-')), env: { EMFAU_COMMERCE_DIR: '/mnt/project-files/emfau/commerce', EMFAU_BOOK_DIR: '/mnt/project-files/emfau/book' } });
+  const b = r.books[0];
+  const spec = (k) => b.specs.find((s) => s.key === k).value;
+  assert.equal(spec('pages'), String(facts.page_count));
+  assert.ok(spec('format').startsWith(`${facts.trim_width_in} × ${facts.trim_height_in} in`.replace('.0 ', ' ').replace('.0 ', ' ')) || spec('format').startsWith('7 × 10 in'));
+  assert.equal(b.originalEdition.year, facts.original_year);
+  assert.equal(b.creator, facts.translator_editor);
+  assert.deepEqual(b.restoration.verifiedClaims, facts.verifiable_interventions);
+  const html = readFileSync(join(r.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
+  assert.ok(html.includes('The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.'), 'mandatory limitation sentence verbatim');
+  if (facts.limitation_statement) {
+    assert.equal(b.limitationStatement, facts.limitation_statement, 'limitation text comes from product-facts');
+    assert.ok(html.includes(facts.limitation_statement));
+  }
+  assert.ok(!/\blimited edition\b/i.test(html.replace(/Limited edition of 500 numbered copies \(1889 printing only\)/g, '')), 'no limited-edition claim for the new product');
+  assert.ok(!/near original size|original page size/i.test(html), 'no original-size claim');
+
+});

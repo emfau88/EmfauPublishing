@@ -5,7 +5,8 @@
 import { resolvePurchase } from './purchase.mjs';
 
 export const SALES_PUBLIC_FIELDS = ['product_id', 'price_amount', 'currency', 'channel', 'lulu_product_url', 'checkout_enabled'];
-export const FACTS_PUBLIC_FIELDS = ['product_id', 'bibliographic_title', 'translator_editor', 'publisher_original', 'original_year', 'page_count', 'trim_width_in', 'trim_height_in', 'binding', 'paper', 'ink', 'edition_note', 'status'];
+export const FACTS_PUBLIC_FIELDS = ['product_id', 'revision', 'bibliographic_title', 'translator_editor', 'publisher_original', 'original_year', 'page_count', 'trim_width_in', 'trim_height_in', 'binding', 'paper', 'ink', 'status', 'verifiable_interventions', 'preview_assets_approved_for_public', 'preview_asset_paths', 'limitation_statement'];
+// edition_note is deliberately NOT public yet: it states owner decisions (signature, I-009) that are still open.
 
 export function pick(obj, fields) {
   if (!obj) return null;
@@ -51,7 +52,37 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
   const pages = specs.find((x) => x.key === 'pages');
   if (pages && f?.page_count && ['interior_ready', 'print_files_ready'].includes(f.status)) {
     pages.value = String(f.page_count);
-    pages.status = 'confirmed';
+    // interior_ready = technical candidate; only print_files_ready (after Lulu validation) counts as confirmed.
+    pages.status = f.status === 'print_files_ready' ? 'confirmed' : 'provisional';
+  }
+
+  // --- physical specs: book/product-facts.json is the single source once present
+  if (f && ['interior_ready', 'print_files_ready'].includes(f.status)) {
+    const st = f.status === 'print_files_ready' ? 'confirmed' : 'provisional';
+    const set = (key, value) => { const x = specs.find((y) => y.key === key); if (x && value) { x.value = value; x.status = st; } };
+    if (f.trim_width_in && f.trim_height_in) {
+      const mm = (v) => Math.round(v * 25.4);
+      set('format', `${f.trim_width_in} × ${f.trim_height_in} in (${mm(f.trim_width_in)} × ${mm(f.trim_height_in)} mm)`.replace(/\.0 /g, ' ').replace(/\.0 ×/g, ' ×'));
+    }
+    set('binding', { hardcover_casewrap: 'Hardcover, printed case wrap, matte' }[f.binding]);
+    if (typeof f.paper === 'string') set('paper', /cream/i.test(f.paper) ? `Cream, uncoated${/60#/.test(f.paper) ? ' (60#)' : ''}` : null);
+    if (typeof f.ink === 'string' && /^black_and_white/.test(f.ink)) set('printing', 'Black and white');
+  }
+
+  // --- restoration claims: only Agent 03's verifiable_interventions are publishable statements
+  const restoration = { ...book.restoration };
+  if (Array.isArray(f?.verifiable_interventions) && f.verifiable_interventions.length) {
+    restoration.verifiedClaims = f.verifiable_interventions;
+    restoration.claimsSource = `Restoration record ${f.revision || ''}`.trim();
+    if (f.status === 'interior_ready' || f.status === 'print_files_ready') restoration.statusLabel = 'Restoration complete, awaiting printed proof';
+  }
+
+  // --- edition preview images from the restored interior (Agent 03)
+  // Public build: only when the owner/Agent 03 approved them. Preview build: always, flagged as internal.
+  let editionPreview = null;
+  const approved = f?.preview_assets_approved_for_public === true;
+  if (Array.isArray(f?.preview_asset_paths) && f.preview_asset_paths.length && (approved || mode === 'preview')) {
+    editionPreview = { approved, paths: f.preview_asset_paths };
   }
 
   if (salesConfig && productFacts && salesConfig.product_facts_revision !== productFacts.revision) {
@@ -62,5 +93,12 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
 
   const availability = purchase.enabled ? 'available' : book.availability;
 
-  return { ...book, price, specs, purchase, availability, warnings };
+  // --- limitation wording: product-facts is the single source; content file is the fallback
+  let limitationStatement = book.limitationStatement || null;
+  if (typeof f?.limitation_statement === 'string' && f.limitation_statement.trim()) {
+    if (limitationStatement && limitationStatement !== f.limitation_statement) warnings.push('limitationStatement in content differs from product-facts; using product-facts');
+    limitationStatement = f.limitation_statement;
+  }
+
+  return { ...book, limitationStatement, price, specs, restoration, editionPreview, purchase, availability, warnings };
 }
