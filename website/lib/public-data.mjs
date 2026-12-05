@@ -5,7 +5,7 @@
 import { resolvePurchase } from './purchase.mjs';
 
 export const SALES_PUBLIC_FIELDS = ['product_id', 'price_amount', 'currency', 'channel', 'lulu_product_url', 'checkout_enabled'];
-export const FACTS_PUBLIC_FIELDS = ['product_id', 'revision', 'bibliographic_title', 'translator_editor', 'publisher_original', 'original_year', 'page_count', 'trim_width_in', 'trim_height_in', 'binding', 'paper', 'ink', 'status', 'verifiable_interventions', 'preview_assets_approved_for_public', 'preview_asset_paths'];
+export const FACTS_PUBLIC_FIELDS = ['product_id', 'revision', 'bibliographic_title', 'translator_editor', 'publisher_original', 'original_year', 'page_count', 'trim_width_in', 'trim_height_in', 'binding', 'paper', 'ink', 'status', 'verifiable_interventions', 'preview_assets_approved_for_public', 'preview_asset_paths', 'limitation_statement'];
 // edition_note is deliberately NOT public yet: it states owner decisions (signature, I-009) that are still open.
 
 export function pick(obj, fields) {
@@ -93,5 +93,12 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
 
   const availability = purchase.enabled ? 'available' : book.availability;
 
-  return { ...book, price, specs, restoration, editionPreview, purchase, availability, warnings };
+  // --- limitation wording: product-facts is the single source; content file is the fallback
+  let limitationStatement = book.limitationStatement || null;
+  if (typeof f?.limitation_statement === 'string' && f.limitation_statement.trim()) {
+    if (limitationStatement && limitationStatement !== f.limitation_statement) warnings.push('limitationStatement in content differs from product-facts; using product-facts');
+    limitationStatement = f.limitation_statement;
+  }
+
+  return { ...book, limitationStatement, price, specs, restoration, editionPreview, purchase, availability, warnings };
 }

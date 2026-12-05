@@ -132,7 +132,7 @@ test('page count from interior_ready facts stays marked provisional', () => {
   assert.equal(spec.status, 'provisional');
 });
 
-test('website matches the confirmed product data (book/product-facts.json r2) when available', { skip: !existsSync('/mnt/project-files/emfau/book/product-facts.json') && 'Agent 03 hand-off not mounted' }, () => {
+test('website matches the confirmed product data (book/product-facts.json r2.x) when available', { skip: !existsSync('/mnt/project-files/emfau/book/product-facts.json') && 'Agent 03 hand-off not mounted' }, () => {
   const facts = JSON.parse(readFileSync('/mnt/project-files/emfau/book/product-facts.json', 'utf8'));
   const r = build({ out: mkdtempSync(join(tmpdir(), 'pf-')), env: { EMFAU_COMMERCE_DIR: '/mnt/project-files/emfau/commerce', EMFAU_BOOK_DIR: '/mnt/project-files/emfau/book' } });
   const b = r.books[0];
@@ -144,6 +144,11 @@ test('website matches the confirmed product data (book/product-facts.json r2) wh
   assert.deepEqual(b.restoration.verifiedClaims, facts.verifiable_interventions);
   const html = readFileSync(join(r.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
   assert.ok(html.includes('The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.'), 'mandatory limitation sentence verbatim');
+  if (facts.limitation_statement) {
+    assert.equal(b.limitationStatement, facts.limitation_statement, 'limitation text comes from product-facts');
+    assert.ok(html.includes(facts.limitation_statement));
+  }
+  assert.ok(!/\blimited edition\b/i.test(html.replace(/Limited edition of 500 numbered copies \(1889 printing only\)/g, '')), 'no limited-edition claim for the new product');
   assert.ok(!/near original size|original page size/i.test(html), 'no original-size claim');
 
 });
