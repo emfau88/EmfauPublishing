@@ -4,6 +4,8 @@
 // stale or inconsistent input keeps it disabled and returns the reason.
 // This runs at build time; the browser never reads hand-off files.
 
+// Agent 02 marks checked commerce data as 'verified'; 'live' = verified and the listing is public at Lulu.
+export const VERIFIED_SALES_STATES = new Set(['verified', 'live']);
 export const ALLOWED_LULU_HOSTS = new Set(['www.lulu.com', 'lulu.com']);
 // print_files_ready: Lulu-validated files. published_lulu_bookstore: live in the Lulu Bookstore (owner decision).
 export const READY_FACT_STATES = new Set(['print_files_ready', 'published_lulu_bookstore']);
@@ -38,7 +40,7 @@ export function resolvePurchase({ productId, salesConfig, productFacts, approval
 
   if (salesConfig) {
     if (salesConfig.product_id !== productId) reasons.push('sales_config_wrong_product');
-    if (salesConfig.status !== 'verified') reasons.push('sales_config_not_verified');
+    if (!VERIFIED_SALES_STATES.has(salesConfig.status)) reasons.push('sales_config_not_verified');
     if (salesConfig.checkout_enabled !== true) reasons.push('checkout_not_enabled');
   }
   if (productFacts) {

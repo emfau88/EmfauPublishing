@@ -102,3 +102,32 @@ test('imprint and contact come from the build environment, not the repository', 
   assert.ok(read(plain, 'legal/imprint/index.html').includes('[Street and number]'));
   assert.throws(() => build({ out: out(), env: { ...emptyEnv, EMFAU_IMPRINT_JSON: '{"name":"x"}' } }), /EMFAU_IMPRINT_JSON invalid/);
 });
+
+test('Agent 02 live hand-off (status "live") + matching facts + owner approval enables the real Lulu link; without approval it stays locked', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'live-'));
+  mkdirSync(join(tmp, 'commerce')); mkdirSync(join(tmp, 'book'));
+  const url = 'https://www.lulu.com/shop/s-liddell-macgregor-mathers-and-s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html';
+  writeFileSync(join(tmp, 'commerce/sales-config.json'), JSON.stringify({ product_id: 'key-of-solomon-1889', revision: 'S-live', status: 'live', checkout_enabled: true, lulu_product_url: url, product_facts_revision: 'F-live', price_amount: { USD: 39.95, EUR: 34.95 }, currency: 'USD' }));
+  writeFileSync(join(tmp, 'book/product-facts.json'), JSON.stringify({ product_id: 'key-of-solomon-1889', revision: 'F-live', status: 'published_lulu_bookstore', page_count: 160, ink: 'premium_black_and_white' }));
+  const env = { EMFAU_COMMERCE_DIR: join(tmp, 'commerce'), EMFAU_BOOK_DIR: join(tmp, 'book') };
+  const locked = build({ out: out(), env });
+  assert.equal(locked.books[0].purchase.enabled, false);
+  assert.deepEqual(locked.books[0].purchase.reasons, ['owner_approval_missing']);
+  assert.ok(read(locked, 'books/key-of-solomon-1889/index.html').includes('$39.95'), 'live price is public');
+  writeFileSync(join(tmp, 'approvals.json'), JSON.stringify({ 'key-of-solomon-1889': { purchase_link_approved: true, approved_by: 'TEST', approved_at: '2026-12-05', sales_config_revision: 'S-live', product_facts_revision: 'F-live' } }));
+  const open = build({ out: out(), env, approvalsPath: join(tmp, 'approvals.json') });
+  assert.equal(open.books[0].purchase.enabled, true);
+  const html = read(open, 'go/key-of-solomon-1889/index.html');
+  assert.ok(html.includes(`href="${url}"`) && html.includes('data-track="outbound_lulu"'));
+});
+
+test('provisional sales-config: no price in the public build, labelled price only in preview', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'prov-'));
+  mkdirSync(join(tmp, 'commerce'));
+  writeFileSync(join(tmp, 'commerce/sales-config.json'), JSON.stringify({ product_id: 'key-of-solomon-1889', status: 'provisional', price_amount: { USD: 39.95 }, currency: 'USD' }));
+  const env = { EMFAU_COMMERCE_DIR: join(tmp, 'commerce'), EMFAU_BOOK_DIR: '/nonexistent' };
+  const pub = read(build({ out: out(), env }), 'books/key-of-solomon-1889/index.html');
+  assert.ok(!pub.includes('$39.95') && pub.includes('Price to be announced'));
+  const pre = read(build({ preview: true, out: out(), env }), 'books/key-of-solomon-1889/index.html');
+  assert.ok(pre.includes('$39.95') && pre.includes('Provisional price, not confirmed'));
+});

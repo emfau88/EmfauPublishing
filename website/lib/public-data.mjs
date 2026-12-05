@@ -2,7 +2,7 @@
 // Internal fields (print cost, revenue, hashes, paths, unresolved notes,
 // tax/seller notes) are never copied into the site.
 
-import { resolvePurchase } from './purchase.mjs';
+import { resolvePurchase, VERIFIED_SALES_STATES } from './purchase.mjs';
 
 export const SALES_PUBLIC_FIELDS = ['product_id', 'price_amount', 'currency', 'channel', 'lulu_product_url', 'checkout_enabled'];
 export const FACTS_PUBLIC_FIELDS = ['product_id', 'revision', 'bibliographic_title', 'translator_editor', 'publisher_original', 'original_year', 'page_count', 'trim_width_in', 'trim_height_in', 'binding', 'paper', 'ink', 'status', 'verifiable_interventions', 'preview_assets_approved_for_public', 'preview_asset_paths', 'limitation_statement'];
@@ -40,7 +40,7 @@ export function buildPublicBook(book, { salesConfig, productFacts, approvals, mo
   const amountRaw = s?.price_amount;
   const amount = typeof amountRaw === 'number' ? amountRaw : (amountRaw && typeof amountRaw === 'object' ? amountRaw[currency] : null);
   if (amount != null) {
-    if (salesConfig?.status === 'verified') {
+    if (VERIFIED_SALES_STATES.has(salesConfig?.status)) {
       price = { display: formatPrice(amount, currency), label: 'Price', status: 'confirmed', others: otherPrices(s.price_amount, currency) };
     } else if (mode === 'preview') {
       price = { display: formatPrice(amount, currency), label: 'Provisional price, not confirmed', status: 'provisional', others: otherPrices(s.price_amount, currency) };

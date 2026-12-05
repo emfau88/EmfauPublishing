@@ -31,7 +31,8 @@ test('public build contains no forbidden content', () => {
   assert.ok(!/href="https:\/\/(www\.)?lulu\.com/.test(html), 'no live Lulu link before release');
 });
 
-test('public build: no price shown while sales-config is provisional', { skip: !existsSync('/mnt/project-files/emfau/commerce/sales-config.json') && 'Agent 02 hand-off not mounted' }, () => {
+const mountedSales = existsSync('/mnt/project-files/emfau/commerce/sales-config.json') ? JSON.parse(readFileSync('/mnt/project-files/emfau/commerce/sales-config.json', 'utf8')) : null;
+test('public build: no price shown while sales-config is provisional', { skip: (!mountedSales && 'Agent 02 hand-off not mounted') || (['verified', 'live'].includes(mountedSales.status) && 'sales-config already verified (covered by the live hand-off test)') }, () => {
   const r = build({ out: mkdtempSync(join(tmpdir(), 'pub-')), env: { EMFAU_COMMERCE_DIR: '/mnt/project-files/emfau/commerce', EMFAU_BOOK_DIR: '/nonexistent' } });
   const html = readFileSync(join(r.outDir, 'books/key-of-solomon-1889/index.html'), 'utf8');
   assert.ok(!html.includes('$39.95'), 'provisional price must not appear publicly');
