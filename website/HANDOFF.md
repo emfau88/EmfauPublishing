@@ -133,3 +133,14 @@ Mit Agent-02-Daten: vorher `commerce/` neben `website/` legen (oder `EMFAU_COMME
 - Ein Test verbietet Aussagen über eine bestandene physische Prüfung und PDFs im Build.
 
 **Tests:** 35 Unit-Tests und 48 E2E-Prüfungen (12 Routen × 4 Breiten) sind grün.
+
+## r5: Freigaben des Eigentümers umgesetzt (05.12.2026, spät)
+- Marke **Emfau Editions** mit dem Claim "Preserving the past. Publishing for the present." Die Markenprüfung ist noch nicht abgeschlossen (brand-decision.md).
+- Innenteil- und Vorher-Nachher-Bilder sind vom Eigentümer freigegeben (release/approvals.json, `preview_images_*`) und liegen unter `src/assets/edition/`. Erzeugt werden sie mit `scripts/make_compare_assets.py`. Jedes Bild hat eine Quellen- und Rechtsangabe (Wellcome Collection, b24884431, Public Domain Mark). Bilder der Ausgabe sind als digitale Darstellung gekennzeichnet. Bewusst kein Tafel-Vergleich, weil die Tafeln 19 % kleiner gedruckt sind und eine Gegenüberstellung bei der Größe täuschen würde.
+- Die Tafel-Formulierung kommt aus `product-facts.approved_marketing_plate_claim`, sonst gilt der Inhaltstext.
+- ISBN, Finish und Herstellung kommen aus product-facts und sind dort bestätigt.
+- "Checked in print" heißt jetzt "Our print quality process" und beschreibt nur den Prozess, keine bestandene Prüfung.
+- Neuer Abschnitt "Publisher and product safety" (GPSR) auf der Produktseite und auf der Terms-Seite. Die Adresse kommt aus den Umgebungsvariablen.
+- `launch-checklist.md` listet Blocker, Entscheidungen, die Abschaltung der Whop-Altseite und die rechtlichen Restpunkte.
+- main mit PR 11–13 ist eingemergt. Bei public-data.mjs gilt die Website-Version, sie ist eine Obermenge von PR 13.
+- Tests: 36 Unit-Tests und 48 E2E-Prüfungen sind grün.

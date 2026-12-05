@@ -1,6 +1,6 @@
 {
   "summary": {
-    "date": "2026-12-05T22:20:32.962Z",
+    "date": "2026-12-05T22:25:25.328Z",
     "routes": 12,
     "viewports": [
       360,
@@ -9,7 +9,7 @@
       1440
     ],
     "checks": 48,
-    "failures": 4,
+    "failures": 0,
     "axeMinor": []
   },
   "results": [

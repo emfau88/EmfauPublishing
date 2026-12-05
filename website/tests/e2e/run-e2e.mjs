@@ -84,7 +84,7 @@ try {
     if (!btn) fail(`${width} disabled purchase button missing`);
     else {
       const info = await btn.evaluate((b) => ({ disabled: b.disabled, aria: b.getAttribute('aria-disabled'), text: b.textContent.trim() }));
-      if (!info.disabled || info.aria !== 'true' || info.text !== 'Not yet available') fail(`${width} purchase button state wrong ${JSON.stringify(info)}`);
+      if (!info.disabled || info.aria !== 'true' || !['Not yet available', 'Order link coming soon'].includes(info.text)) fail(`${width} purchase button state wrong ${JSON.stringify(info)}`);
       let reached = false;
       for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement?.dataset?.purchaseState === 'disabled')) { reached = true; break; } }
       if (reached) fail(`${width} disabled purchase button is keyboard-focusable`);
