@@ -40,3 +40,11 @@ Nicht angewendet: Staubentfernung (`despeckle=false`), Schärfung, Hochskalierun
 - r2: Satzspiegel korrigiert (strict_ink_bbox, 75. Perzentil), Vorspann mit vollem Rahmen (Signatur und Bleistiftnummer vollständig).
 - r2.1: Editionshinweis S. 2 ergänzt: „The limitation notice on page 4 (“Only 500 copies produced”) refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.“ Alle Scanseiten bildidentisch zu r2.
 - r2.2: externes Review. Tafeln: Restschatten im äußeren Randband per Flachfeld aufgehellt (`edge_shadow_flatten`, nur Hintergrund 168–250, Striche proportional; Strichränder im früheren Schatten ca. 1 px heller). Papierkanten-Linien auf C008, C080, C096, C102, C126 per `crop_inset_px` bzw. `erase_boxes` entfernt; ein Schnittschutz (`components_cut_by`) bricht ab, wenn Druck angeschnitten würde. Nachweis: print-verification-report.md.
+
+## 05.12.2026 – Cover und I-008
+- Cover nach Lulu-Template 160 S. gebaut (sha `32f6dfb8e590…399a`). cover.py nutzt jetzt die Casewrap-Deckelfläche 7,25 × 10,5 in und prüft Gesamtmaß gegen Wrap und Rücken; Goldrahmen von 0,41 auf 0,65 in nach innen (Versatz bis 0,125 in möglich).
+- I-008: Tafeln X, XIV, XV gegen de Laurence 1914 (S-07) verglichen, kein Verlust, kein Eingriff. Innenteil unverändert (sha `bdaa496f…d43c`).
+
+## 05.12.2026 – finales Cover
+- Gestaltung des Cover-Kits r1 übernommen (Titelhierarchie, Textur, Ornamente, Tafel IX Fig. 40, gegliederte Rückseite), Lulu-Maße und Sicherheitszonen beibehalten. sha `8aef4c36…fb7c`. Prüfversion mit Template-Linien und Vorschauen vorn/hinten/Rücken.
+- Rückseitentext: „identified“ gestrichen, Limitierungssatz aus product-facts, Zusatz „ohne Neuzeichnen“ (belegt durch edition_note).
