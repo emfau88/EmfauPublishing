@@ -1,6 +1,6 @@
 # Checkliste Probedruck (1 Exemplar, vor jeder Verkaufsfreigabe)
 
-Exemplar gegen `interior-print-ready.pdf` (SHA-256 a2e482ab…, r2) prüfen. Jeden Punkt mit OK / Mangel + Seitenzahl notieren.
+Exemplar gegen `interior-print-ready.pdf` (SHA-256 de8ba214…, r2) prüfen. Jeden Punkt mit OK / Mangel + Seitenzahl notieren.
 
 ## Bindung und Format
 - [ ] Format 7 × 10 in, Casewrap fest, Buchblock gerade

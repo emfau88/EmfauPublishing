@@ -1,8 +1,8 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r2",
+  "revision": "2026-12-05.r2.1",
   "status": "interior_ready",
-  "status_note": "Technischer Innenteil-Kandidat, lokaler Preflight PASS. KEINE Verkaufs- oder Produktionsfreigabe: Cover fehlt (Lulu-Template), Lulu-Validator und physischer Probedruck ausstehend, Eigentümerentscheidungen I-009/I-010 offen, Tafelvollständigkeit I-008 offen.",
+  "status_note": "Technischer Innenteil-Kandidat, lokaler Preflight PASS. KEINE Verkaufs- oder Produktionsfreigabe: Cover fehlt (Lulu-Template), Lulu-Validator und physischer Probedruck ausstehend, Eigentümerentscheidung I-010 offen, Tafelvollständigkeit I-008 offen.",
   "bibliographic_title": "The Key of Solomon the King (Clavicula Salomonis). Now first translated and edited from ancient MSS. in the British Museum by S. Liddell MacGregor Mathers. London: George Redway, 1889.",
   "marketing_title": null,
   "original_year": 1889,
@@ -24,9 +24,9 @@
   "binding": "hardcover_casewrap",
   "paper": "60# cream",
   "ink": "black_and_white (standard vs premium: Eigentümerentscheidung)",
-  "edition_note": "Facsimile of the first edition, London: George Redway, 1889, from the Wellcome Collection copy (b24884431). Digitally cleaned for black-and-white print; text, Hebrew and pentacles not retouched or reconstructed. Library stamp (p. 114) and label (title verso) removed; former owner's signature retained. Two new leaves at front.",
-  "interior_sha256": "a2e482ab5811f1b368fa75a1d3f37c4f667fac65689a137db944be1fbc9269a1",
-  "interior_bytes": 105849448,
+  "edition_note": "Facsimile of the first edition, London: George Redway, 1889, from the Wellcome Collection copy (b24884431). Digitally cleaned for black-and-white print; text, Hebrew and pentacles not retouched or reconstructed. Library stamp (p. 114) and label (title verso) removed; former owner's signature retained. The limitation notice reproduced in this facsimile refers solely to the original edition of 1889; this facsimile edition is not limited or numbered. Two new leaves at front.",
+  "interior_sha256": "de8ba2148647f82a62e248b2ddcf0c49e49e2d7120b16b6415596d0592718380",
+  "interior_bytes": 105849533,
   "interior_effective_dpi": {
     "min": 338,
     "max": 465
@@ -52,12 +52,13 @@
   "unresolved": [
     "Cover: Lulu-Template für 160 Seiten fehlt (I-013)",
     "Tafeln I, X, XIV, XV berühren Scankante: Vollständigkeit gegen zweites Exemplar prüfen (I-008)",
-    "Vorbesitzer-Signatur und Limitierungsvermerk behalten? (I-009)",
     "Tafeln auf 78-83 % des Textmaßstabs (absolut gleich groß wie in r1) akzeptabel? (I-010)",
     "Lulu-Upload-Validator nicht ausgeführt",
     "Physischer Probedruck (Graustufen auf Creme, Bund, Lesbarkeit Fußnoten)",
     "Verlagsmarke: Impressum nennt vorläufig 'Emfau Works'"
   ],
-  "preview_sha256": "a9bccb52bcd14f78428e2a7fd951ea0b0fa75a2bf1038a3da675b3f463991d26",
-  "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild."
+  "preview_sha256": "494bc90f174e47a8757bf45f933598089e3ae9f0dc852fc7eb7fb26ec88c36e0",
+  "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild. r2.1 (Eigentümerentscheidung 05.12.): Signatur und Limitierungsblatt bleiben; Editionshinweis S. 2 stellt klar, dass die Limitierung nur die Ausgabe von 1889 betrifft. Innenteil sonst bildidentisch zu r2.",
+  "limitation_statement": "The limitation notice reproduced in this facsimile refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.",
+  "single_source_of_truth": "Diese Datei ist die einzige verbindliche Quelle für Seitenzahl, Hash, Editionstext und belegbare Aussagen (Buch, Commerce, Website)."
 }

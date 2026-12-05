@@ -1,4 +1,4 @@
-# Änderungsprotokoll der neuen Fassung (Revision 2026-12-05.r1)
+# Änderungsprotokoll der neuen Fassung (Revision 2026-12-05.r2.1)
 
 Jede Änderung gegenüber den Quellbildern (`inputs/wellcome-iiif-b24884431/`). Parameter: `book/pipeline/config/key-of-solomon-1889.toml` und `emfau_pipeline/restore.py` (DEFAULTS). Pro Seite protokolliert in `local-artifacts/book/restored/C###.json`.
 
@@ -34,3 +34,8 @@ Nicht angewendet: Staubentfernung (`despeckle=false`), Schärfung, Hochskalierun
 - Handschriftliche Vorbesitzer-Signatur auf C5 und C9, Limitierungsvermerk C6 (I-009, Eigentümerentscheidung).
 - Alle 15 Tafel-Leerrückseiten (Tafelpositionen).
 - Druckfehler und Unregelmäßigkeiten von 1889.
+
+## Revisionen
+- r1: erster Stand (Text zu klein, siehe I-014).
+- r2: Satzspiegel korrigiert (strict_ink_bbox, 75. Perzentil), Vorspann mit vollem Rahmen (Signatur und Bleistiftnummer vollständig).
+- r2.1: Editionshinweis S. 2 ergänzt: „The limitation notice on page 4 (“Only 500 copies produced”) refers solely to the original edition of 1889. This facsimile edition is not limited or numbered.“ Alle Scanseiten bildidentisch zu r2.

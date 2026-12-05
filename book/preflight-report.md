@@ -1,7 +1,7 @@
 # Preflight-Bericht Innenteil
 
-Datei: `local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, 105 849 448 Bytes
-SHA-256: `a2e482ab5811f1b368fa75a1d3f37c4f667fac65689a137db944be1fbc9269a1`
+Datei: `local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, 105 849 533 Bytes
+SHA-256: `de8ba2148647f82a62e248b2ddcf0c49e49e2d7120b16b6415596d0592718380`
 Spezifikation: `commerce/print-spec.json` r1 (Lulu 0700X1000.BW.STD.CW.060UC444.MXX)
 Werkzeug: `python run.py preflight` (Ergebnis maschinenlesbar in `local-artifacts/book/preflight.json`)
 

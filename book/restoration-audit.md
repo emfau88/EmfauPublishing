@@ -6,7 +6,7 @@ Stand 2026-12-05, Agent 03. Belege: `book/page-mapping.csv` (175 Zeilen), `book/
 
 **Die bisherige Druckfassung war nicht druckfähig.** Sie ist inhaltlich vollständig für den Hauptteil, aber sie hätte 14 Seiten als dunkle grau-schwarze Flächen gedruckt, verletzt das Lulu-Seitenformat (kein Beschnitt) und den Sicherheitsrand bei Tafeln, wirft 20 % der verfügbaren Scanauflösung weg und lässt einen Bibliotheksstempel sowie Bundschatten stehen. Für ein Produkt mit Premiumpreis wäre das ein Reklamationsfall gewesen.
 
-**Die neue Fassung** (`local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, SHA-256 `a2e482ab…69a1`) ist aus den unveränderten Vollauflösungs-Scans der Wellcome Collection reproduzierbar neu erzeugt, besteht den lokalen Preflight und behebt alle oben genannten Mängel. Sie ist **kein freigegebenes Produkt**: Cover, Lulu-Validator, Probedruck und vier Eigentümerentscheidungen fehlen (siehe unten).
+**Die neue Fassung** (`local-artifacts/book/interior-print-ready.pdf`, 160 Seiten, SHA-256 `de8ba214…8380`) ist aus den unveränderten Vollauflösungs-Scans der Wellcome Collection reproduzierbar neu erzeugt, besteht den lokalen Preflight und behebt alle oben genannten Mängel. Sie ist **kein freigegebenes Produkt**: Cover, Lulu-Validator, Probedruck und vier Eigentümerentscheidungen fehlen (siehe unten).
 
 ## Quelle und Edition
 
@@ -60,7 +60,7 @@ Hinweis zur Auflösung: Der höhere dpi-Wert ist kein künstlicher Gewinn. Er en
 ## Offene Punkte vor einer Freigabe
 
 1. **I-008 Tafelvollständigkeit (P1):** Auf Tafeln I, X, XIV, XV berührt Inhalt die Scankante. Ob ein schmaler Streifen fehlt, lässt sich mit einem Exemplar nicht entscheiden. Die alte Fassung hat dasselbe Problem. Abhilfe: Vergleich mit einem zweiten Digitalisat derselben Ausgabe.
-2. **I-009 Eigentümerentscheidung:** Vorbesitzer-Signatur (Schmutztitel, Titel) und Limitierungsvermerk derzeit beibehalten.
+2. **I-009 entschieden (05.12.):** Vorbesitzer-Signatur (Schmutztitel, Titel) und Limitierungsvermerk bleiben; der Editionshinweis stellt klar, dass die Limitierung nur die Ausgabe von 1889 betrifft.
 3. **I-010 Eigentümerentscheidung:** Tafeln werden auf 78–83 % des Textmaßstabs (absolut so groß wie in der alten Fassung minus Sicherheitsrand) verkleinert, damit sie in die Sicherheitszone passen.
 4. **I-013 Cover blockiert:** Lulu-Template für 160 Seiten nötig.
 5. Lulu-Upload-Validator und physischer Probedruck (I-011).

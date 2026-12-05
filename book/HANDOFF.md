@@ -1,6 +1,6 @@
 # HANDOFF — Agent 03 (Restaurierung & Druckproduktion)
 
-**Status: PARTIAL / NEEDS OWNER APPROVAL.** Innenteil technisch druckfertig (lokaler Preflight PASS). Keine Produktionsfreigabe: Cover, Lulu-Validator und Probedruck fehlen.
+**Status: PARTIAL.** Innenteil r2.1 ist vom Eigentümer als verbindliche Produktionsgrundlage bestätigt (05.12.2026), SHA-256 `de8ba2148647f82a62e248b2ddcf0c49e49e2d7120b16b6415596d0592718380`, lokaler Preflight PASS. Keine Produktionsfreigabe: Cover, Lulu-Validator und Probedruck fehlen.
 
 ## Eingaben
 Wellcome-IIIF-Vollauflösung b24884431 (166 Canvases) als Master; alte Druckfassung (109,5 MB) nur zum Audit; Lulu-Spezifikation `commerce/print-spec.json` r1.
@@ -19,7 +19,7 @@ Nicht in git (`local-artifacts/book/`, auch in Projektdateien `emfau/book/`): in
 ## Unbequeme Wahrheiten
 - Die alte „druckfertige“ Fassung war nicht druckfähig: kein Beschnitt, 14 Flecken-Seiten, Stempel, 270 statt möglicher ~340 dpi, Tafeln im Lulu-Sicherheitsrand.
 - r1 (erster Push) hatte den Text ca. 9 % zu klein gesetzt; erst der Vergleich mit einem zweiten, unabhängig auf deinem Rechner entstandenen Build hat das gezeigt (I-014). r2 behebt das: gleiche Reproduktionsgröße wie die alte Fassung, Bund trotzdem 1,0 in.
-- Auf deinem Rechner liegt unter `local-artifacts/book/` und `book/` ein zweiter, unabhängiger Agent-03-Stand (Innenteil sha 2ee798f6…, Cover-Vorderseiten-Entwurf, eigene Doku). Ich habe ihn nicht überschrieben. Unterschiede: dort Bund nur 0,82 in, Limitierungsblatt weggelassen, Signatur wegretuschiert, Sichtprüfung erst ~16 Seiten. Brauchbar daraus: der Cover-Entwurf (echtes Pentakel aus Tafel II, nur umgefärbt). Verbindlich ist nur ein Stand: Empfehlung dieser hier (git, r2).
+- Auf deinem Rechner liegt unter `local-artifacts/book/` und `book/` ein zweiter, unabhängiger Agent-03-Stand (Innenteil sha 2ee798f6…, Cover-Vorderseiten-Entwurf, eigene Doku). Ich habe ihn nicht überschrieben. Unterschiede: dort Bund nur 0,82 in, Limitierungsblatt weggelassen, Signatur wegretuschiert, Sichtprüfung erst ~16 Seiten. Brauchbar daraus: der Cover-Entwurf (echtes Pentakel aus Tafel II, nur umgefärbt). Eigentümer hat am 05.12. diesen Stand (git) als verbindlich gewählt; der Gerät-Stand dient nur noch als Referenz für den Cover-Entwurf.
 - Tafeln I, X, XIV und XV berühren die Scankante. Ob am Exemplar etwas fehlt, ist mit einem Digitalisat nicht entscheidbar (I-008).
 - Ohne physischen Probedruck ist keine Aussage über Graustufen auf Creme-Papier belastbar.
 
@@ -31,8 +31,11 @@ Nicht in git (`local-artifacts/book/`, auch in Projektdateien `emfau/book/`): in
 2. Lulu-Validator kann beim Upload noch etwas bemängeln.
 3. Tafelkanten (I-008).
 
+## Entschieden (05.12.)
+- Innenteil r2 (git) verbindlich; Signatur und Limitierungsblatt bleiben, Editionshinweis S. 2 stellt klar, dass die Limitierung nur 1889 betrifft (I-009).
+- product-facts.json ist die einzige Datenquelle für Buch, Commerce und Website.
+
 ## Entscheidungen für dich
-- I-009: Vorbesitzer-Signatur und Limitierungsvermerk behalten oder entfernen? (Empfehlung: behalten, Provenienz ist Verkaufsargument für ein Faksimile.)
 - I-010: Tafeln auf 78–83 % des Textmaßstabs akzeptieren oder schmalere Ränder nur auf Tafelseiten? (Empfehlung: nach Probedruck entscheiden.)
 - I-008: Zweites Digitalisat suchen lassen? (Empfehlung: ja, kurz, nur für 4 Tafeln.)
 - Standard- oder Premium-SW-Druck (Agent 02 kalkuliert).
