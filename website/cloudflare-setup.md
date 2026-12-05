@@ -13,7 +13,7 @@ Ich habe keinen Zugang zu einem Cloudflare-Konto. Diese Schritte machst du selbs
 5. Zurück ins Pages-Projekt, **Settings → General → Enable access policy** ein zweites Mal wählen. Danach gibt es zwei Richtlinien: eine für `emfau-preview.pages.dev`, eine für `*.emfau-preview.pages.dev`.
 6. In beiden Richtlinien unter **Policies** nur deine E-Mail-Adresse zulassen (Include → Emails). Anmeldung per Einmalcode an diese Adresse.
 7. Test im privaten Browserfenster: `https://emfau-preview.pages.dev` muss die Cloudflare-Anmeldung zeigen, nicht die Seite.
-8. Erst jetzt den echten Stand hochladen: im Projekt **Create deployment**, den Ordner aus `website-v2-preview.zip` (Projektdateien, Ordner `emfau/website/`) oder ein frisches `dist/` hineinziehen.
+8. Erst jetzt den echten Stand hochladen: im Projekt **Create deployment**, den Ordner aus `website-v2-preview.zip` (Projektdateien, Ordner `emfau/website/v2/`, vorher entpacken) oder ein frisches `dist/` hineinziehen.
 9. Am Telefon dieselbe Adresse öffnen und mit dem Einmalcode anmelden.
 
 Schritte 3 bis 5 folgen der Cloudflare-Dokumentation „Pages → Known issues → Enable Access on your *.pages.dev domain“ (abgerufen 05.12.2026). Ich konnte sie mangels Konto nicht selbst durchklicken. Weicht die Oberfläche ab, nichts hochladen und Bescheid geben.

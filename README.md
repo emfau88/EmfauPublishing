@@ -11,9 +11,9 @@ First title: **The Key of Solomon the King (Clavicula Salomonis)**, translated a
 |---|---|
 | Lulu Bookstore | [The Key of Solomon the King](https://www.lulu.com/shop/s-liddell-macgregor-mathers-and-s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html) (URL may change after a contributor correction; stable part: `product-je456k7`) |
 | Project status | [PROJECT_STATUS.md](PROJECT_STATUS.md) |
-| Development preview | to follow |
+| Development preview | to follow (not set up yet). Local preview and phone testing: [website/README.md](website/README.md). Access-protected online preview: [website/cloudflare-setup.md](website/cloudflare-setup.md) |
 | Official website | to follow |
-| Publishing playbook | to follow |
+| Publishing playbook | [commerce/lulu-publishing-playbook.md](commerce/lulu-publishing-playbook.md) |
 
 ## Repository structure
 
