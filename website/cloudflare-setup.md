@@ -2,6 +2,28 @@
 
 Stand 05.12.2026. Es gibt kein Konto, kein Pages-Projekt, keine Domain und kein Deployment. Jeder der folgenden Schritte braucht deine Freigabe.
 
+## Entwicklungsvorschau mit Zugriffsschutz (ohne Domain, 0 €)
+
+Ich habe keinen Zugang zu einem Cloudflare-Konto. Diese Schritte machst du selbst, sie dauern etwa 15 Minuten. Reihenfolge einhalten: Der Schutz steht, bevor Inhalte hochgeladen werden.
+
+1. Konto anlegen: dash.cloudflare.com, kostenloser Tarif.
+2. **Workers & Pages → Create → Pages → Upload assets** (Direct Upload). Projektname zum Beispiel `emfau-preview`. Noch nichts Echtes hochladen: zuerst eine leere Datei `index.html` hochladen und „Deploy“ wählen. So existiert die Adresse `emfau-preview.pages.dev`, ohne dass Inhalte offen liegen.
+3. Im Projekt **Settings → General → Enable access policy** wählen. Cloudflare richtet dabei Zero Trust ein (kostenloser Tarif bis 50 Nutzer, es fragt einmal nach einem Team-Namen und einer Zahlungsart mit 0 €).
+4. Bei der neuen Richtlinie **Manage** wählen, unter **Access → Applications** das Projekt öffnen, **Configure**. Bei **Public hostname** im Feld Subdomain den Stern (`*`) löschen und speichern. Meldet Cloudflare einen Namenskonflikt, den Anwendungsnamen ändern.
+5. Zurück ins Pages-Projekt, **Settings → General → Enable access policy** ein zweites Mal wählen. Danach gibt es zwei Richtlinien: eine für `emfau-preview.pages.dev`, eine für `*.emfau-preview.pages.dev`.
+6. In beiden Richtlinien unter **Policies** nur deine E-Mail-Adresse zulassen (Include → Emails). Anmeldung per Einmalcode an diese Adresse.
+7. Test im privaten Browserfenster: `https://emfau-preview.pages.dev` muss die Cloudflare-Anmeldung zeigen, nicht die Seite.
+8. Erst jetzt den echten Stand hochladen: im Projekt **Create deployment**, den Ordner aus `website-v2-preview.zip` (Projektdateien, Ordner `emfau/website/`) oder ein frisches `dist/` hineinziehen.
+9. Am Telefon dieselbe Adresse öffnen und mit dem Einmalcode anmelden.
+
+Schritte 3 bis 5 folgen der Cloudflare-Dokumentation „Pages → Known issues → Enable Access on your *.pages.dev domain“ (abgerufen 05.12.2026). Ich konnte sie mangels Konto nicht selbst durchklicken. Weicht die Oberfläche ab, nichts hochladen und Bescheid geben.
+
+Zusätzlicher Schutz im Build, unabhängig von Access: `robots.txt` sperrt alles, jede Seite trägt `noindex, nofollow`, `_headers` setzt `X-Robots-Tag: noindex, nofollow`. Das hält Suchmaschinen fern, ist aber kein Zugriffsschutz. Den liefert nur Access.
+
+Hochgeladen wird der öffentliche Build (`dist/`). Er enthält keine internen Seiten, keine PDFs, keine Kalkulation und keine ungenehmigten Bilder (per Test abgesichert). Den Preview-Build (`dist-preview/`) nicht hochladen.
+
+Wichtig: Ein per Direct Upload angelegtes Projekt lässt sich später nicht auf Git-Anbindung umstellen. Für den späteren Launch legst du ein zweites Projekt an (Abschnitt „Schritte nach deiner Freigabe“).
+
 ## Warum Cloudflare
 - Kommerzielle Nutzung ist erlaubt. GitHub Pages schließt Online-Shops aus.
 - Pages kostet 0 €. Die Domain kostet beim Cloudflare Registrar den Einkaufspreis, für .com etwa 11 € pro Jahr.

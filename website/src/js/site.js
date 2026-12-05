@@ -39,15 +39,51 @@
     track(el.getAttribute('data-track'), withCampaign({ product: el.getAttribute('data-product') || null, path: location.pathname }));
   });
 
-  // Close the mobile menu after choosing a link.
-  document.querySelectorAll('.nav details a').forEach(function (a) {
-    a.addEventListener('click', function () { var d = a.closest('details'); if (d && window.innerWidth < 768) d.open = false; });
-  });
-  // The menu is rendered open (works without JS); collapse it on small screens.
+  // Mobile menu: rendered open (works without JS), collapsed on small screens.
+  var wide = window.matchMedia('(min-width: 54rem)');
   var d = document.querySelector('.nav details');
-  if (d && !window.matchMedia('(min-width: 48rem)').matches) d.open = false;
+  if (d && !wide.matches) d.open = false;
+  document.querySelectorAll('.nav details a').forEach(function (a) {
+    a.addEventListener('click', function () { if (d && !wide.matches) d.open = false; });
+  });
   // Detail folds marked data-open-wide start open on wide screens only.
   if (window.matchMedia('(min-width: 56rem)').matches) {
     document.querySelectorAll('details[data-open-wide]').forEach(function (x) { x.open = true; });
+  }
+
+  // Gallery: thumbnails put that page on the stage. Without JS each thumbnail is a plain link to its image.
+  document.querySelectorAll('[data-gallery]').forEach(function (g) {
+    var first = g.querySelector('[data-gallery-item="0"]');
+    var pane = g.querySelector('[data-gallery-item="page"]');
+    var thumbs = g.querySelectorAll('[data-gallery-thumb]');
+    if (!first || !pane) return;
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        var n = t.getAttribute('data-gallery-thumb');
+        var page = n !== '0';
+        if (page) {
+          var img = pane.querySelector('img');
+          img.src = t.getAttribute('href');
+          img.alt = t.getAttribute('data-alt') || '';
+          pane.querySelector('a').href = t.getAttribute('href');
+          pane.querySelector('figcaption').textContent = t.getAttribute('data-caption') || '';
+        }
+        first.hidden = page;
+        pane.hidden = !page;
+        thumbs.forEach(function (o) { if (o === t) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
+        track('gallery_view', { view: n, path: location.pathname });
+      });
+    });
+  });
+
+  // Order bar: visible while the main buy box is out of view, so price and action are always one tap away.
+  var bar = document.querySelector('[data-buybar]');
+  var box = document.getElementById('buy');
+  if (bar && box && 'IntersectionObserver' in window) {
+    bar.hidden = false;
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle('is-on', !entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(box);
   }
 })();

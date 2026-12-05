@@ -1,8 +1,8 @@
 {
   "name": "emfau-publishing-website",
   "private": true,
-  "version": "0.1.0",
-  "description": "Static website for the Emfau Works publishing imprint (provisional brand: Rushlight Editions).",
+  "version": "0.2.0",
+  "description": "Static website for the Emfau Works publishing imprint (preferred brand: Emfau Editions, set in site.config.json).",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -17,7 +17,10 @@
     "test:e2e": "node tests/e2e/run-e2e.mjs",
     "brand-assets": "python3 scripts/make_brand_assets.py",
     "deploy:cf": "npm run build && npx wrangler@4 pages deploy dist --project-name emfau-editions --branch main",
-    "cover-assets": "python3 scripts/make_cover_assets.py"
+    "cover-assets": "python3 scripts/make_cover_assets.py",
+    "shots": "node tools/shots.mjs",
+    "perf": "node tools/perf.mjs",
+    "edition-derivatives": "python3 tools/make_edition_derivatives.py"
   },
   "devDependencies": {
     "axe-core": "4.14.1"

@@ -1,76 +1,34 @@
-# Designsystem — Konzept „Reading Room“ (Rushlight Editions, vorläufig)
+# Designsystem V2 (05.12.2026)
 
-Stand 05.12.2026. Tokens in `src/styles/main.css` (`:root`). Marken-SVGs reproduzierbar mit `npm run brand-assets`.
+Umgesetzt in `src/styles/main.css` und `src/templates/`. Modell: Claude Fable 5.2 (`claude-fable-5-2`), Standard-Thinking der Projektumgebung. V1 (Opus 5.5) liegt als `website-baseline-v1` und in `screenshots/v1/`.
 
-## Haltung
+## Leitidee: das Buch als Gegenstand, die Seite als Blatt
+V1 erklärte die Restaurierung. V2 zeigt zuerst den Gegenstand, nennt sofort Preis und Handlung und liefert danach die Belege. Reihenfolge auf jeder Verkaufsseite: Objekt, Preis und eine Handlung, Unterschied zu anderen Ausgaben, Blick ins Buch, Vorher/Nachher, Ablauf der Bestellung, Akte (Spezifikationen, Quelle, Restaurierung, FAQ).
 
-Ein Lesesaal, kein Antiquitätenladen. Warmes Papier, Eisengallustinte, **eine** rote Akzentfarbe aus der mittelalterlichen Rubrizierung. Bibliografische Angaben werden gesetzt wie eine Katalogkarte (Monospace, klare Zeilen), weil Belegbarkeit das Produkt ist. Echte Scans sind die Bilder; Dekoration entsteht aus Typografie und Rahmen, nicht aus Ornamenten.
+## Entscheidungen und Gründe
+| Entscheidung | Grund |
+|---|---|
+| Eine Schriftfamilie (EB Garamond), IBM Plex Mono entfernt | Die Mono-Etiketten ließen die Seite wie ein Archivsystem wirken. Etiketten sind jetzt gesperrte Versalien derselben Schrift, wie auf einem Titelblatt. Zwei Schriftdateien weniger. |
+| Farben: Papier, Tinte, Rubrikrot, dazu Tuchgrün (`--baize`) | Schwarz und Gold gehört dem Einband, nicht der Marke. Grünes Tuch ist die Unterlage eines Lesesaaltischs und trägt Philosophie, Religion und Geschichte genauso wie Esoterik. Rubrikrot bleibt der einzige Akzent und markiert jetzt die Kaufhandlung. |
+| Buch als Objekt (`.book`) | CSS-Mock-up aus der echten Cover-Datei: Buchblock in der wirklichen Rückenbreite (0,625 in auf 7,25 in), Gelenk, Schatten. Immer mit dem Hinweis „shown digitally. Not a photograph“. Wird automatisch durch ein freigegebenes Foto ersetzt. |
+| Seiten als Blätter (`.sheet`) | Innenseiten liegen als cremefarbene Blätter auf Papier oder Tuch. Der Papierton ist eine Darstellung (Hinweis im Text), gedruckt wird auf Creme. |
+| Kaufbox direkt unter dem Titel, feste Bestellleiste | Preis und Handlung sind ohne Scrollen sichtbar (Landingpage) oder einen Fingertipp entfernt (Produktseite mobil). Die Leiste erscheint nur, wenn die Kaufbox nicht im Bild ist. |
+| „Why this edition“ vor den Details | Beantwortet den Unterschied zu günstigen Nachdrucken mit vier prüfbaren Punkten und sagt offen, für wen ein Scan oder Taschenbuch reicht. |
+| Vorher/Nachher als zwei Blätter | Die freigegebenen Vergleichsbilder werden in Scan und Ausgabe zerlegt (nur Zuschnitt), damit sie auf dem Telefon lesbar bleiben. Kein Schieberegler: Die beiden Fassungen sind nicht deckungsgleich skaliert, ein Regler würde eine Genauigkeit vortäuschen. |
+| Startseiten-Hero mit dem Claim der Marke | „Preserving the past. Publishing for the present.“ als H1, dahinter Fig. 40 aus Tafel IX (das Cover-Motiv) als Strichzeichnung. |
+| Fotoplätze | Sieben geplante Positionen aus `content/photos/*.json`. Leere Plätze erscheinen nur im Preview-Build als beschriftete Rahmen, öffentlich nie. |
 
-**Verboten:** Gold/Goldverläufe, Pentagramme/Sigillen als Deko, Kerzen-Stimmungsbilder, KI-Mockups, Parallax/Scroll-Animationen, Countdown/Knappheit, Fake-Bewertungen.
-
-## Logo und Signet
-
-- **Signet:** eine Binsenkerze (rote Flamme, schmaler Stiel) über einem offenen Buch. Monolinie 2,6 px auf 64er Raster. Datei `src/assets/brand/rushlight/signet.svg`.
-- **Wortmarke:** RUSHLIGHT in EB Garamond 500, Versalien, Laufweite +12 %; EDITIONS in IBM Plex Mono, Laufweite +42 %, Rubrikrot. Als Pfade: `wordmark.svg`, `lockup.svg` (Signet links).
-- **Favicon:** vereinfachte, gefüllte Variante auf Papiergrund (`favicon.svg`), bei 16 px lesbar.
-- **Schutzraum:** mindestens die Flammenhöhe rundum. Mindestgröße Signet 16 px, Lockup 120 px Breite.
-- **Nicht:** einfärben in Gold, verzerren, Schatten, Signet ohne Flamme.
-
-## Farben
-
-| Token | Hex | Verwendung | Kontrast auf Paper |
-|---|---|---|---|
-| `--paper` | #f4efe6 | Grund | – |
-| `--paper-2` | #ebe4d6 | Wechselsektionen | – |
-| `--paper-3` | #e2d9c7 | Bild-Passepartout | – |
-| `--ink` | #1c1a17 | Text, Primärbutton | 15,2:1 |
-| `--ink-2` | #4a443b | Sekundärtext, Bildunterschriften | 8,4:1 |
-| `--ink-3` | #6b6356 | Labels (nur auf Paper/Paper-2) | 5,2:1 (4,7 auf Paper-2) |
-| `--rubric` | #8e2a1e | Akzent, Labels, Flamme | 7,3:1 |
-| `--night` | #191714 | Vorschau-Banner, sparsam | – |
-| `--focus` | #1f4f8f | Fokusring | – |
-
-Kontraste mit axe-core automatisiert geprüft (WCAG AA). `--ink-3` nicht auf `--paper-3` verwenden (4,2:1, im Test gefunden und behoben).
-
-## Typografie
-
-- **EB Garamond** (OFL) für alles Lesbare: Body 18–19 px, Zeilenhöhe 1,6, Mediävalziffern (`onum`). Überschriften 500, leicht negative Laufweite.
-- **IBM Plex Mono** (OFL) für Labels, Navigation, Metadaten, Buttons: 11–13 px, Versalien, Laufweite +10–14 %.
-- Maximale Zeilenlänge `--measure: 36rem` (~65 Zeichen).
-
-## Layout
-
-- Container 72rem, Rand `clamp(1.15rem, 4vw, 2.5rem)`. Abstände-Skala `--s1`…`--s6` (0,5–6 rem).
-- Raster: einspaltig mobil; ab 56rem Zweispalter (Label/Überschrift links, Inhalt rechts) für Produktabschnitte.
-- Sektionen wechseln Paper / Paper-2 mit Haarlinie, keine harten Farbwechsel.
+## Tokens
+Farben: `--paper #f6f1e7`, `--paper-2 #ede5d6`, `--sheet #fbf7ee`, `--ink #1b1915`, `--ink-2 #49433a`, `--ink-3 #655d50`, `--rubric #8a2a1c`, `--baize #1d2a24`. Kontraste: Fließtext 15,6:1, `--ink-3` auf Papier 5,9:1, Weiß auf Rubrik 8,6:1, Text auf Tuch 12,9:1.
+Schrift: EB Garamond 400, 400 kursiv, 500. Fließtext 19/20 px, Zeilenabstand 1,55. H1 bis 80 px, H2 bis 52 px, Etiketten 12,8 px mit 0,17 em Sperrung.
+Raster: 76 rem, Spaltenwechsel bei 56 rem, Navigation klappt unter 54 rem ein.
 
 ## Komponenten
+`.book`, `.sheet`, `.buy` (Kaufbox), `.buybar` (Bestellleiste), `.gallery` mit `.thumbs`, `.checks`, `.reasons`, `.ba-pair`, `.steps` und `.who`, `.strip`, `.slot`, `.fold`, `.record`, `.qa`, `.factline`.
 
-- **Plate:** Scan auf weißem Grund in Passepartout (`paper-3`) mit Haarlinie und Museums-Bildunterschrift (Mono). Für jedes Buchbild.
-- **Record:** Katalogkarte (dl) mit Status-Tag je Wert: Confirmed (grün), Provisional (ocker), Pending (grau). Unbestätigtes ist immer sichtbar markiert.
-- **Status-Pill:** „In preparation · not yet available to order“ / „Available · printed to order“.
-- **Buy box:** Preis oder „Price to be announced“, Button, Erklärung. Gesperrter Zustand: gestrichelter Rahmen, `disabled` + `aria-disabled`, nicht fokussierbar.
-- **Principles:** römisch nummerierte Liste in Rubrikrot.
-- **Draft box:** gestrichelter roter Rahmen für Rechtstext-Entwürfe.
-
-## Bildsprache
-
-1. Echte Seiten aus dem Scan oder der fertigen Ausgabe, frontal, unverfälscht.
-2. Später: echte Fotos des Probedrucks bei Tageslicht auf neutralem Grund (Leinen, Holz), Hand erlaubt, keine Kerzen, keine Requisiten.
-3. Vorher/Nachher-Ausschnitte von Tafeln als Beleg.
-4. Keine generierten Bilder. Mockups nur, wenn deutlich als „Illustration“ gekennzeichnet und aus der echten Coverdatei erzeugt.
-
-## Mobile
-
-Mobile first, getestet bei 360/390/768/1440 px ohne horizontales Scrollen. Menü als `<details>` (funktioniert ohne JS, per JS auf Mobil eingeklappt). Touch-Ziele ≥ 44 px (Buttons 48 px hoch).
-
-## Richtlinien für Buchcover (für Agent 03 und künftige Titel)
-
-Gilt für Lulu-Casewrap (bedruckter, matter Einband, kein Prägen).
-
-- **Grund:** eine ruhige Vollfarbe pro Titel aus einer festen Reihenpalette (z. B. Tinte #1c1a17, Ochsenblut #5e1f17, Grünspan #2b3a34, Indigo #22304a, Leinen #d9cfbd). Keine Fotos, keine Verläufe, **kein Goldimitat** (gedrucktes Gold wirkt auf POD billig).
-- **Vorderseite:** Titel in EB Garamond, zentriert oder auf festem oberem Drittel; Jahr und Herausgeber in Plex Mono klein darunter. Optional **ein** Element aus dem Buch selbst (z. B. eine Tafel als feine Linienzeichnung in Papierfarbe), nie generierte Symbole.
-- **Rücken:** Titel quer (ab 81 Seiten Rückentext möglich laut Agent 02), Signet unten, Reihennummer oben (Mono). Rücken-Layout bei allen Titeln identisch, damit die Reihe im Regal erkennbar ist.
-- **Rückseite:** Editionsvermerk (Quelle, Jahr, was verändert wurde), 80–120 Wörter Beschreibung, Signet + Verlagsname, **kein** Barcode (keine ISBN im Bookstore).
-- **Technik:** exakt nach Lulu-Projekt-Template, 0,125 in Beschnitt, 0,75 in Sicherheitsabstand + 0,75 in Umschlag, Text ≥ 0,125 in vom Rückenfalz (Werte aus `commerce/print-spec.json`).
-- **Innen:** Impressumseite mit Verlagsname, Anschrift (GPSR), Quelle und Restaurierungsvermerk.
+## Regeln, die bleiben
+- Kein erfundenes Bild, keine Bewertung, keine Verknappung, kein „limited“ für das neue Produkt.
+- Tafel-Aussage nur aus `product-facts.approved_marketing_plate_claim`.
+- Tafeln stehen in etwa vier Fünfteln des Textmaßstabs. Nie „near original size“.
+- Cover und Innenseiten sind digitale Darstellungen und so beschriftet.
+- Markenname nur aus `site.config.json`.

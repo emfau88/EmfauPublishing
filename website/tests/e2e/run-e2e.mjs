@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // End-to-end checks with the pre-installed Playwright Chromium + axe-core.
-// Builds the preview site, serves it, and checks every route at 360/390/768/1440 px:
+// Builds the preview site, serves it, and checks every route at 360/390/768/1024/1440 px:
 //  - HTTP 200, no console errors, no failed requests to other hosts
 //  - no horizontal scrolling
 //  - axe-core: no serious/critical violations (WCAG 2.1 A/AA rules)
@@ -29,7 +29,7 @@ const routes = res.pages;
 const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), res.outDir, String(PORT)], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 600));
 
-const VIEWPORTS = [360, 390, 768, 1440];
+const VIEWPORTS = [360, 390, 768, 1024, 1440];
 const SHOT_ROUTES = { '/': 'home', '/books/': 'catalogue', '/books/key-of-solomon-1889/': 'product', '/edition-standards/': 'standards', '/internal/brand/': 'brand-concepts', '/go/key-of-solomon-1889/': 'landing' };
 const results = [];
 let failures = 0;
@@ -67,7 +67,7 @@ try {
       // Scroll through the page so lazy images load, then assert every image decoded.
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
       await page.waitForLoadState('networkidle');
-      const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')));
+      const broken = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') !== null && (!i.complete || i.naturalWidth === 0)).map((i) => i.getAttribute('src')));
       if (broken.length) fail(`${width} ${route} images not loaded: ${broken.join(', ')}`);
       r.imagesNotLoaded = broken;
       if (SHOT_ROUTES[route] && (width === 390 || width === 1440)) {
@@ -91,6 +91,34 @@ try {
     }
     const events = await page.evaluate(() => window.__siteEvents.map((e) => e.name));
     if (!events.includes('book_detail_view')) fail(`${width} book_detail_view event not recorded`);
+
+    // Gallery: a thumbnail switches the stage to that page.
+    await page.goto(BASE + '/books/key-of-solomon-1889/', { waitUntil: 'networkidle' });
+    await page.click('[data-gallery-thumb="2"]');
+    await page.waitForFunction(() => { const i = document.querySelector('[data-gallery-item="page"] img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).catch(() => fail(`${width} gallery page image did not load`));
+    const gal = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-gallery-item]')].filter((x) => !x.hidden).map((x) => x.dataset.galleryItem), current: document.querySelector('[data-gallery-thumb][aria-current="true"]')?.dataset.galleryThumb, path: location.pathname }));
+    if (gal.shown.join() !== 'page' || gal.current !== '2' || gal.path !== '/books/key-of-solomon-1889/') fail(`${width} gallery switch ${JSON.stringify(gal)}`);
+
+    // Order bar: hidden while the buy box is in view, shown once it is scrolled away. Price is on it.
+    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/']) {
+      await page.goto(BASE + route, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.getElementById('buy').scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(350);
+      const offAtBox = await page.evaluate(() => !document.querySelector('[data-buybar]').classList.contains('is-on'));
+      await page.evaluate(() => window.scrollTo(0, document.getElementById('buy').getBoundingClientRect().bottom + window.scrollY + 400));
+      await page.waitForTimeout(350);
+      const bar = await page.evaluate(() => { const b = document.querySelector('[data-buybar]'); const r = b.getBoundingClientRect(); return { on: b.classList.contains('is-on'), inView: r.bottom <= innerHeight + 1 && r.top < innerHeight, text: b.textContent }; });
+      if (!offAtBox || !bar.on || !bar.inView || !/\$39\.95/.test(bar.text)) fail(`${width} ${route} order bar (hidden at buy box: ${offAtBox}, ${JSON.stringify(bar)})`);
+    }
+
+    // First screen: the campaign page shows the price without scrolling; home shows its main action.
+    await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
+    await page.goto(BASE + '/go/key-of-solomon-1889/', { waitUntil: 'networkidle' });
+    const priceBottom = await page.evaluate(() => document.querySelector('#buy .buy-price').getBoundingClientRect().bottom);
+    if (priceBottom > (width < 600 ? 844 : 900)) fail(`${width} landing: price below the first screen (${Math.round(priceBottom)}px)`);
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const ctaBottom = await page.evaluate(() => document.querySelector('.hero .btn').getBoundingClientRect().bottom);
+    if (ctaBottom > (width < 600 ? 844 : 900)) fail(`${width} home: main action below the first screen (${Math.round(ctaBottom)}px)`);
 
     // Mobile menu works.
     if (width < 768) {

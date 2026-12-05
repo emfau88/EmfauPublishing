@@ -60,20 +60,27 @@ export function standards(ctx) {
 }
 
 export function ordering(ctx, books, shipping) {
+  const live = (books || []).filter((b) => b.availability === 'available');
+  const pending = (books || []).filter((b) => b.availability === 'link_pending');
+  const state = live.length
+    ? `<p class="callout">${live.map((b) => `<a href="/books/${esc(b.slug)}/">${esc(b.title)}</a>`).join(', ')} can be ordered now. The order button is on the book page.</p>`
+    : pending.length
+      ? `<p class="callout">${pending.map((b) => `<a href="/books/${esc(b.slug)}/">${esc(b.title)}</a>`).join(', ')} is printed and sold to order through the Lulu Bookstore. The direct link appears on the book page once we have checked it.</p>`
+      : '<p class="callout">No title can be ordered yet. This page explains how ordering will work once an edition has been approved for sale.</p>';
   const ship = shipping?.length
     ? `<div class="table-wrap"><table><thead><tr><th>Destination</th><th>Standard mail, from</th><th>Typical time</th></tr></thead><tbody>${shipping.map((s) => `<tr><td>${esc(s.country)}</td><td>${esc(s.amount)}</td><td>${esc(s.days)} days</td></tr>`).join('')}</tbody></table></div>
        <p class="muted"><small>Indicative rates for one copy as quoted by Lulu on ${esc(shipping[0].date)}, before tax. Lulu sets the final shipping price and options at checkout.</small></p>`
     : '<p class="muted">Shipping rates will be listed here once confirmed.</p>';
   return page('Ordering & shipping', 'How ordering works', `
-  <p class="callout">No title can be ordered yet. This page explains how ordering will work once an edition has been approved for sale.</p>
+  ${state}
   <h2>Where you buy</h2>
-  <p>Our books are sold through the Lulu bookstore. When you choose “Buy on Lulu” on a book page, you leave this website and continue on lulu.com. Checkout, payment, printing, delivery and customer service for the order are handled by Lulu, under Lulu’s terms. We never see or store your payment details.</p>
+  <p>Our books are sold through the Lulu bookstore. When you choose the order button on a book page, you leave this website and continue on lulu.com. Checkout, payment, printing, delivery and customer service for the order are handled by Lulu, under Lulu’s terms. We never see or store your payment details.</p>
   <h2>Printing and delivery</h2>
   <p>Each copy is printed and bound after you order. Production usually takes a few working days, then the book ships from Lulu’s print partner nearest to you. Delivery times depend on the destination and the shipping method you choose at checkout.</p>
   <h2>Shipping costs</h2>
   ${ship}
   <h2>Taxes</h2>
-  <p>Lulu calculates and collects applicable sales tax or VAT at checkout. <span class="placeholder">[Confirm with Lulu test basket whether EU VAT is added to or included in the list price.]</span></p>
+  <p>Lulu calculates and collects any sales tax or VAT and shows the total before you pay. According to Lulu’s help pages, prices shown to customers in the European Union and the United Kingdom include VAT, and sales tax in the United States is added at checkout depending on the destination. We have not yet confirmed this with an order of our own.</p>
   <h2>Problems with an order</h2>
   <p>If a copy arrives damaged or misprinted, contact Lulu’s support through your order. You are also welcome to write to us at ${contactLine(ctx.config)} and we will help.</p>
   <h2>Why not order here directly?</h2>

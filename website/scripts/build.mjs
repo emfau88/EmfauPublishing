@@ -84,12 +84,24 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     const pb = buildPublicBook(b, { salesConfig: sc, productFacts: pf, approvals, mode });
     for (const w of pb.warnings) log.push(`[${b.id}] ${w}`);
     pb.editionImages = [];
+    pb.editionExtras = [];
     if (pb.editionPreview) {
       for (const img of pb.editionPreview.images) {
         const from = join(ROOT, 'src/assets/edition', img.file);
         if (!existsSync(from)) { log.push(`[${b.id}] edition image missing: ${img.file}`); continue; }
-        pb.editionImages.push({ name: img.file, src: `edition/${img.file}`, from, meta: img });
+        pb.editionImages.push({ name: img.file, src: `edition/${img.file}`, from, meta: img, small: null });
+        // Crops of the same approved image (scan half / edition half), shown stacked on phones.
+        for (const part of [img.parts?.scan, img.parts?.edition].filter(Boolean)) pb.editionExtras.push(part);
       }
+      // Small versions for the gallery thumbnails.
+      pb.editionThumbs = {};
+      for (const img of pb.editionImages) {
+        if (existsSync(join(ROOT, 'src/assets/edition', `thumb-${img.name}`))) { pb.editionThumbs[img.name] = `thumb-${img.name}`; pb.editionExtras.push(`thumb-${img.name}`); }
+        if (existsSync(join(ROOT, 'src/assets/edition', `w640-${img.name}`))) { img.small = `edition/w640-${img.name}`; pb.editionExtras.push(`w640-${img.name}`); }
+      }
+      // Detail crop of an approved plate, used as line art (home page).
+      if (b.motif) pb.editionExtras.push(b.motif.small);
+      pb.editionExtras = pb.editionExtras.filter((f) => existsSync(join(ROOT, 'src/assets/edition', f)));
       log.push(`[${b.id}] edition images: ${pb.editionImages.length} (${pb.editionPreview.approved ? 'approved for public' : 'NOT approved, preview build only'})`);
     }
     // Real photographs of the printed copy (empty until the proof exists).
@@ -98,6 +110,8 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     const ph = resolvePhotos(loadPhotoManifest(photosRoot, b.id), { photosDir, mode, currentRevision: pf?.revision || null });
     for (const w of ph.warnings) log.push(`[${b.id}] ${w}`);
     pb.photos = ph.photos;
+    // Planned photo positions that are still empty (rendered as labelled frames in the preview build only).
+    pb.photoSlotsOpen = (loadPhotoManifest(photosRoot, b.id)?.slots || []).filter((x) => !x.file && x.role !== 'og').map((x) => ({ id: x.id, shot: x.shot }));
     pb.heroPhoto = ph.photos.find((x) => x.role === 'hero') || null;
     pb.galleryPhotos = ph.photos.filter((x) => x.role === 'gallery');
     const og = ph.photos.find((x) => x.role === 'og' && !x.internal) || (pb.heroPhoto && !pb.heroPhoto.internal ? pb.heroPhoto : null);
@@ -107,11 +121,19 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     return pb;
   });
 
+  const shipping = (salesConfig?.shipping_examples || [])
+    .filter((s) => s.method === 'Mail')
+    .map((s) => ({ country: { US: 'United States', DE: 'Germany', GB: 'United Kingdom', AT: 'Austria', FR: 'France' }[s.country] || s.country, amount: `${s.amount.toFixed(2)} ${s.currency}`, days: s.days, date: (salesConfig.checked_at || '').slice(0, 10) }));
+  ctx.shipping = shipping;
+  const lead = books.find((x) => !x.fixture);
+  ctx.navCta = lead ? { href: `/books/${lead.slug}/`, label: 'See the book' } : null;
+
   const pages = [];
   const add = (path, opts) => pages.push({ path, html: layout(ctx, { path, ...opts }) });
   const ogDefault = books[0] ? books[0].ogImagePath : null;
 
-  add('/', { title: config.brand.name, description: config.brand.description, body: P.home(ctx, books), ogImage: ogDefault });
+  const coverPreload = (b) => (b?.cover && !b.heroPhoto ? { href: `/assets/${b.cover.front}`, srcset: `/assets/${b.cover.front540} 540w, /assets/${b.cover.front} ${b.cover.width}w`, sizes: '(min-width: 56rem) 24rem, 58vw' } : null);
+  add('/', { title: config.brand.name, description: config.brand.description, body: P.home(ctx, books), ogImage: ogDefault, preloadImage: coverPreload(books[0]) });
   add('/books/', { title: 'Catalogue', description: `Editions published by ${config.brand.name}.`, body: P.catalogue(ctx, books), ogImage: ogDefault });
   for (const b of books) {
     add(`/books/${b.slug}/`, {
@@ -122,6 +144,8 @@ export function build({ preview = false, fixtures = false, out, env = process.en
       ogImageAlt: b.cover?.alt,
       jsonLd: P.productJsonLd(ctx, b),
       noindex: !!b.fixture,
+      after: ' ',
+      preloadImage: coverPreload(b),
     });
   }
 
@@ -135,12 +159,10 @@ export function build({ preview = false, fixtures = false, out, env = process.en
       ogImageAlt: b.cover?.alt,
       noindex: true,
       bare: true,
+      after: ' ',
+      preloadImage: coverPreload(b),
     });
   }
-
-  const shipping = (salesConfig?.shipping_examples || [])
-    .filter((s) => s.method === 'Mail')
-    .map((s) => ({ country: { US: 'United States', DE: 'Germany', GB: 'United Kingdom' }[s.country] || s.country, amount: `${s.amount.toFixed(2)} ${s.currency}`, days: s.days, date: (salesConfig.checked_at || '').slice(0, 10) }));
 
   add('/about/', { title: 'About', description: `About ${config.brand.name}.`, body: I.about(ctx) });
   add('/edition-standards/', { title: 'Edition standards', description: 'How we reproduce historical books: one identified source, facsimile not re-setting, every change on record.', body: I.standards(ctx) });
@@ -162,13 +184,15 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   cpSync(join(ROOT, 'src/styles'), join(outDir, 'styles'), { recursive: true });
   // Provider bridge scripts ship only when that provider is enabled.
   cpSync(join(ROOT, 'src/js'), join(outDir, 'js'), { recursive: true, filter: (f) => !/track-umami\.js$/.test(f) || analytics.provider === 'umami' });
-  cpSync(join(ROOT, 'src/assets/fonts'), join(outDir, 'assets/fonts'), { recursive: true, filter: (s) => !s.endsWith('.txt') || s.includes('OFL') });
+  cpSync(join(ROOT, 'src/assets/fonts'), join(outDir, 'assets/fonts'), { recursive: true, filter: (s) => !/\.(woff2|txt)$/.test(s) || /EB-Garamond-OFL\.txt$/.test(s) || /eb-garamond-latin(-ext)?-(400-normal|400-italic|500-normal)\.woff2$/.test(s) });
   cpSync(join(ROOT, 'src/assets/preview'), join(outDir, 'assets/preview'), { recursive: true });
   cpSync(join(ROOT, 'src/assets/cover'), join(outDir, 'assets/cover'), { recursive: true });
   for (const b of books) for (const img of b.editionImages || []) {
     mkdirSync(join(outDir, 'assets/edition'), { recursive: true });
+    if (img.meta.parts) continue; // shown as two crops (editionExtras), the side-by-side original is not shipped
     cpSync(img.from, join(outDir, 'assets', img.src));
   }
+  for (const b of books) for (const f of b.editionExtras || []) cpSync(join(ROOT, 'src/assets/edition', f), join(outDir, 'assets/edition', f));
   for (const b of books) for (const ph of b.photos || []) {
     mkdirSync(join(outDir, 'assets/photos'), { recursive: true });
     cpSync(ph.from, join(outDir, 'assets', ph.src));

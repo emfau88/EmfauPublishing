@@ -1,5 +1,33 @@
 # Testbericht — Agent 01
 
+## V2 (05.12.2026, Claude Fable 5.2)
+
+| Befehl | Ergebnis |
+|---|---|
+| `npm test` | **37 bestanden**, 0 Fehler, 1 übersprungen (alter Test für vorläufige Preise, trifft seit dem Live-Status nicht mehr zu) |
+| `npm run test:e2e` | **60 Seitenprüfungen (12 Routen × 360/390/768/1024/1440 px), 0 Fehler**, keine axe-Befunde (WCAG 2.0/2.1 A und AA) |
+
+Neu geprüft: Galerie wechselt die Ansicht; Bestellleiste ist an der Kaufbox verborgen und danach sichtbar, mit Preis; Preis auf der Landingpage und Hauptaktion der Startseite liegen im ersten Bildschirm (390 × 844 und Desktop × 900); Katalog sagt nicht mehr „in preparation“; Cover-Mock-up trägt auf allen drei Seiten den Digital-Hinweis; leere Fotoplätze nur im Preview-Build; unbenutzte Schriften werden nicht ausgeliefert.
+
+Im Test gefunden und behoben: sanftes Scrollen (`scroll-behavior`) ließ nachgeladene Bilder im Testlauf aus und wurde entfernt; versteckte Galerie-Bilder luden nie (Galerie lädt die Seite jetzt erst beim Antippen); Linkname der Hero-Abbildung wich vom Bildtext ab; seitlich scrollbare Fotoplatz-Leiste war nicht per Tastatur erreichbar.
+
+### Seitengewicht und Ladezeit, V1 gegen V2
+`npm run perf`, Chromium, 390 × 844, kalter Cache, lokaler Server ohne Kompression. Vergleichswerte zwischen zwei Builds, keine Felddaten. Kein Lighthouse.
+
+| Seite | V1 ganze Seite | V2 ganze Seite | V2 bis zum ersten Bildschirm | LCP V1 / V2 | CLS |
+|---|---|---|---|---|---|
+| Startseite | 199 kB, 10 Anfragen | 335 kB, 13 Anfragen | 335 kB | 72 / 104 ms | 0 / 0 |
+| Produktseite | 893 kB, 17 Anfragen | 558 kB, 18 Anfragen | 409 kB | 60 / 64 ms | 0 / 0 |
+| Landingpage | 362 kB, 12 Anfragen | 419 kB, 15 Anfragen | 419 kB | 52 / 64 ms | 0 / 0 |
+
+Einordnung: Die Produktseite ist 37 % leichter (kleinere Seitenbilder, Galerie lädt nach, zwei Schriften weniger). Startseite (+136 kB) und Landingpage (+57 kB) sind schwerer, weil sie jetzt Titelblatt, Tafeln und Vorher/Nachher zeigen, die V1 dort nicht hatte. Die LCP-Werte auf localhost sagen wenig über echte Netze; kein Layout-Sprung in beiden Fassungen.
+
+Nicht abgedeckt: nur Chromium, kein Safari, kein echtes Telefon, kein Screenreader von Hand, Cloudflare-Schritte nicht selbst ausgeführt, Lulu-Link nicht angeklickt (auf der Seite noch gesperrt).
+
+---
+
+## Stand V1 (r2), unverändert
+
 Datum: 05.12.2026 (r2 nachgeführt) · Umgebung: Cloud-Container, Node 22.23.5, Playwright Chromium (vorinstalliert), axe-core 4.14.1.
 
 ## Ausgeführte Befehle und Ergebnisse
