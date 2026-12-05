@@ -1,0 +1,457 @@
+{
+  "summary": {
+    "date": "2026-12-05T16:58:06.942Z",
+    "routes": 11,
+    "viewports": [
+      360,
+      390,
+      768,
+      1440
+    ],
+    "checks": 44,
+    "failures": 0,
+    "axeMinor": []
+  },
+  "results": [
+    {
+      "width": 360,
+      "route": "/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/books/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/books/key-of-solomon-1889/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/about/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/edition-standards/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/ordering/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/contact/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/legal/imprint/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/legal/privacy/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/legal/terms/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 360,
+      "route": "/internal/brand/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/books/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/books/key-of-solomon-1889/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/about/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/edition-standards/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/ordering/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/contact/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/legal/imprint/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/legal/privacy/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/legal/terms/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 390,
+      "route": "/internal/brand/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/books/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/books/key-of-solomon-1889/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/about/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/edition-standards/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/ordering/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/contact/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/legal/imprint/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/legal/privacy/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/legal/terms/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 768,
+      "route": "/internal/brand/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/books/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/books/key-of-solomon-1889/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/about/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/edition-standards/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/ordering/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/contact/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/legal/imprint/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/legal/privacy/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/legal/terms/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    },
+    {
+      "width": 1440,
+      "route": "/internal/brand/",
+      "status": 200,
+      "overflow": 0,
+      "consoleErrors": [],
+      "external": [],
+      "axe": [],
+      "imagesNotLoaded": []
+    }
+  ]
+}
