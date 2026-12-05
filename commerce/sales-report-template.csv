@@ -1,0 +1,4 @@
+month,channel,currency,units,list_price,print_cost,lulu_revenue_reported,refunds_units,payout_date,payout_amount,payout_currency,page_visits,cart_adds,notes
+2026-12,lulu_bookstore,USD,0,39.95,19.06,0.00,0,,,,,,
+2026-12,lulu_bookstore,EUR,0,34.95,15.75,0.00,0,,,,,,
+2026-12,lulu_bookstore,GBP,0,29.99,15.83,0.00,0,,,,,,

@@ -1,8 +1,17 @@
 # HANDOFF — Agent 02 (Publishing Operations & Commerce)
 
-- **Datum / Revision:** 05.12.2026 · r1
-- **Status:** NEEDS OWNER APPROVAL (Druckspezifikation für Agent 03 verwendbar; Preis, Kanal, Steuerfragen und Repo-Sichtbarkeit brauchen Eigentümerentscheidungen)
+- **Datum / Revision:** 05.12.2026 · r4 (live)
+- **Status:** LIVE (Lulu Bookstore, Premium B&W). Offen: physischer Proof, Listing-Korrekturen, Steuerberater
 - **Arbeitsbereich:** `commerce/`, `local-artifacts/commerce/`
+
+## Update r4 — 05.12.2026, 22:30 UTC (LIVE)
+
+- **Buch live** im Lulu Bookstore, Projekt je456k7, **Premium B&W**, 39,95 USD / 34,95 EUR / 29,99 GBP / 59,95 AUD / 54,95 CAD. Der Verkaufsstart **ohne physischen Proof** ist eine Eigentümerentscheidung und keine bestandene QC.
+- `print-spec.json` r4: Paket PRE, live, Lulu-Kompression auf 300 PPI. `sales-config.json` r3: live, Produkt-URL, PRE-Kosten, von Lulu bestätigte Erlöse in allen fünf Währungen, Kundenpreise. `cost-model.csv` neu erzeugt; die PRE-Zeilen treffen Lulus Erlöswerte exakt.
+- Neu: `launch-live.md` (Linkprüfung, Listing-Mängel, Kundenpreise, Richtlinie, Steuerformulare, Impressum), `sales-reporting.md` und `sales-report-template.csv`.
+- Offen: physischer Proof, Erlösrisiko durch USt-Abzug (erste EU-Abrechnung prüfen), Listing-Korrekturen L1 und L2.
+
+---
 
 ## Update r3 — 05.12.2026, 19:30 UTC
 

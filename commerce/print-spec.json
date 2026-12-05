@@ -1,8 +1,8 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r3",
-  "status": "provisional",
-  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2.2 (Agent 03, PR #4, Innenteil SHA-256 bdaa496f...b0d43c) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) ausstehendem Lulu-Upload-Validator. r3: Cover-Template 160 S. aus Lulus oeffentlichem Generator beschafft.",
+  "revision": "2026-12-05.r4",
+  "status": "live",
+  "status_note": "r2: Seitenzahl 160 aus book/product-facts.json r2.2 (Agent 03, PR #4, Innenteil SHA-256 bdaa496f...b0d43c) uebernommen. Format, Bindung, Papier, Seitengroesse, Bleed, Raender, PDF-Regeln unveraendert verbindlich. 'provisional' nur noch wegen (a) Standard vs Premium B&W (Eigentuemerentscheidung nach Probedruck) und (b) ausstehendem Lulu-Upload-Validator. r3: Cover-Template 160 S. aus Lulus oeffentlichem Generator beschafft. r4: LIVE seit 05.12.2026 mit Premium B&W (Eigentuemerentscheidung, ohne physischen Proof). Lulu hat beim Upload den Innenteil komprimiert und einzelne Bilder auf 300 PPI reduziert; die hochgeladene Datei ist also nicht bitgleich mit dem gedruckten Ergebnis.",
   "checked_at": "2026-12-05T19:30:00Z",
   "sources": [
     "https://www.lulu.com/pricing (Live-Kalkulator, Abruf 05.12.2026, GraphQL api.lulu.com podPackages/manufacturingCost)",
@@ -12,8 +12,7 @@
     "https://help.lulu.com/en/support/solutions/articles/64000282777-upload-your-cover-file",
     "https://www.lulu.com/products"
   ],
-  "lulu_pod_package_id": "0700X1000.BW.STD.CW.060UC444.MXX",
-  "lulu_pod_package_id_alternative_premium": "0700X1000.BW.PRE.CW.060UC444.MXX",
+  "lulu_pod_package_id": "0700X1000.BW.PRE.CW.060UC444.MXX",
   "trim_width_in": 7.0,
   "trim_height_in": 10.0,
   "trim_mm": [
@@ -23,7 +22,7 @@
   "binding": "hardcover_casewrap (Lulu 'Case Wrap', bedruckter Einband; Linen Wrap ist fuer 7x10 NICHT verfuegbar)",
   "cover_finish": "matte",
   "paper": "60# uncoated cream (Lulu code 060UC444)",
-  "ink": "black_and_white_standard (Alternative premium_black_and_white; Entscheidung nach Probedruck). Vollfarbe ist bei 7x10 Casewrap NUR auf weissem Papier moeglich, nicht auf Creme.",
+  "ink": "premium_black_and_white (live seit 05.12.2026). Vollfarbe ist bei 7x10 Casewrap NUR auf weissem Papier moeglich, nicht auf Creme.",
   "interior_page_size": {
     "with_bleed_in": [
       7.25,
@@ -177,5 +176,9 @@
     "bytes": 12564422,
     "source": "Agent 03, product-facts PR #8",
     "note": "Gestaltung aus Cover-Kit des Eigentuemers; kein Barcodefeld (keine ISBN). Bei spaeterer ISBN wuerde Lulus Barcode die Quellen-/Verlagszeile ueberdecken -> Cover anpassen."
-  }
+  },
+  "lulu_pod_package_id_alternative_standard": "0700X1000.BW.STD.CW.060UC444.MXX",
+  "lulu_project_id": "je456k7",
+  "lulu_processing_note": "Lulu-Kompression, Bilder auf 300 PPI reduziert (Angabe Eigentuemer 05.12.2026)",
+  "physical_proof_status": "pending"
 }
