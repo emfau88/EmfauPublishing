@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -54,9 +55,12 @@ class Ctx:
     def __init__(self, cfg_path: Path):
         self.cfg_path = cfg_path.resolve()
         self.cfg = load_config(self.cfg_path)
-        base = self.cfg_path.parent
-        P = self.cfg["paths"]
-        self.p = {k: (base / v).resolve() if not Path(v).is_absolute() else Path(v) for k, v in P.items()}
+        P = dict(self.cfg["paths"])
+        env = os.environ.get("EMFAU_PROJECT_ROOT")
+        root = Path(env) if env else (self.cfg_path.parent / P.pop("root", ".")).resolve()
+        P.pop("root", None)
+        self.root = root
+        self.p = {k: Path(v) if Path(v).is_absolute() else (root / v) for k, v in P.items()}
         self.work = self.p["work"]
         self.work.mkdir(parents=True, exist_ok=True)
 
@@ -71,7 +75,9 @@ class Ctx:
 
 # ---------------------------------------------------------------- inventory
 def cmd_inventory(ctx: Ctx, a):
-    src = {k: v for k, v in ctx.p.items() if k not in ("work",) and v.exists() and k != "repo_book"}
+    src = {k: v for k, v in ctx.p.items() if k not in ("work", "sequence") and v.exists()}
+    for extra in sorted((ctx.root / "inputs").glob("*.pdf")) + sorted((ctx.root / "inputs" / "found").glob("*.pdf")):
+        src.setdefault(extra.name, extra)
     res = write_inventory(src, ctx.work / "inventory.json")
     for k, v in res.items():
         if "page_count" in v:
