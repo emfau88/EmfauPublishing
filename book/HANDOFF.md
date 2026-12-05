@@ -1,6 +1,6 @@
 # HANDOFF — Agent 03 (Restaurierung & Druckproduktion)
 
-**Status: PARTIAL.** Innenteil r2.2 (= bestätigte Basis r2 + Limitierungsklarstellung r2.1 + Review-Korrekturen der Tafelränder r2.2), SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, lokaler Preflight PASS. Cover nach Lulu-Template 160 S. gebaut (`cover-print-ready.pdf`, sha `b9136742…77c5`). Keine Produktionsfreigabe: Lulu-Validator und Probedruck fehlen.
+**Status: PARTIAL.** Innenteil r2.2 (= bestätigte Basis r2 + Limitierungsklarstellung r2.1 + Review-Korrekturen der Tafelränder r2.2), SHA-256 `bdaa496fb84aae5bbf76cb44e30dbebe57fef2adb427511c8e9e18c9b9b0d43c`, lokaler Preflight PASS. Cover nach Lulu-Template 160 S. gebaut (`cover-print-ready.pdf`, sha `32f6dfb8…399a`). Keine Produktionsfreigabe: Lulu-Validator und Probedruck fehlen.
 
 ## Eingaben
 Wellcome-IIIF-Vollauflösung b24884431 (166 Canvases) als Master; alte Druckfassung (109,5 MB) nur zum Audit; Lulu-Spezifikation `commerce/print-spec.json` r1.
