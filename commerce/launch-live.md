@@ -2,11 +2,13 @@
 
 Update 05.12. 22:15: Eigentümerexemplar bestellt (QC ausstehend), „Explicit Content: No“ bleibt, Marke Emfau Editions bevorzugt (Prüfung offen).
 
+Update 06.12.: Listing revidiert (Lulu-Version 4, General Access). L1 und L2 sind im Listing umgesetzt, der Link unten ist die neue URL. Die alte URL mit doppeltem Namen lädt noch.
+
 Status: **LIVE** im Lulu Bookstore (General Access), Projekt `je456k7`, Premium B&W. Der Verkauf startete ohne physischen Proof. Das war eine Eigentümerentscheidung und ist **keine bestandene Qualitätskontrolle**.
 
 ## 1. Öffentlicher Link (verifiziert)
 
-https://www.lulu.com/shop/s-liddell-macgregor-mathers-and-s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html
+https://www.lulu.com/shop/s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html
 
 - Die Seite lädt und zeigt Preis, 160 S., Executive, Case Wrap, „No Known Copyright (Public Domain)“ und „Usually printed in 3–5 business days“. Die Lulu-Suche nach „Emfau Works“ findet das Buch.
 - Der Preis wird nach Standort angezeigt: aus Deutschland EUR 34,95, sonst USD 39,95.

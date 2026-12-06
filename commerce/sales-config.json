@@ -1,11 +1,11 @@
 {
   "product_id": "key-of-solomon-1889",
-  "revision": "2026-12-05.r3.2",
+  "revision": "2026-12-06.r3.3",
   "status": "live",
-  "checked_at": "2026-12-05T22:20:00Z",
+  "checked_at": "2026-12-05T23:59:00Z",
   "product_facts_revision": "2026-12-05.r2.2-live",
   "channel": "lulu_bookstore",
-  "channel_note": "LIVE seit 05.12.2026 im Lulu Bookstore (General Access), Projekt je456k7. Lulu Direct ausgewaehlt, aber kein Shop verbunden. Global Distribution aus (Public Domain unzulaessig).",
+  "channel_note": "LIVE seit 05.12.2026 im Lulu Bookstore (General Access), Projekt je456k7. Lulu Direct nicht ausgewaehlt (Stand 06.12.2026). Global Distribution aus (Public Domain unzulaessig).",
   "price_amount": {
     "USD": 39.95,
     "EUR": 34.95,
@@ -93,7 +93,7 @@
   "shipping_note": "Lulu-API dispatcherShippingMethods, 05.12.2026, 1 Ex., 160 S., Premium-Paket. Warenkorb zeigt \"Shipping & Taxes: Calculated at checkout\"; Checkout erst mit Adresse, daher nicht durchgefuehrt. Oeffentlich nur als \"Versand ab ..., berechnet von Lulu\" verwenden.",
   "seller_role_status": "Lulu Press, Inc. kassiert und fuehrt USt/Sales Tax ab (Hilfe-Artikel Sales Tax and VAT). Formale Seller-of-record-Rolle nicht ausdruecklich bestaetigt.",
   "rights_status": "text public domain (1889, translator d. 1918 - audit to confirm); scan Wellcome Collection Public Domain Mark (verified 2026-12-05)",
-  "lulu_product_url": "https://www.lulu.com/shop/s-liddell-macgregor-mathers-and-s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html",
+  "lulu_product_url": "https://www.lulu.com/shop/s-liddell-macgregor-mathers/the-key-of-solomon-the-king/hardcover/product-je456k7.html",
   "checkout_enabled": false,
   "public_fields_allowlist": [
     "product_id",
@@ -106,8 +106,6 @@
     "Physische QC des bestellten Exemplars",
     "USt-Abzug vor 80/20 (erste EU-Abrechnung pruefen)",
     "Echter Checkout-Endpreis (Eigentuemer: Warenkorb bis vor Zahlung)",
-    "Lulu-URL nach Mathers-Korrektur (nur 'Translated by') neu verifizieren",
-    "Listing-Text: 'All fifteen plates' durch freigegebene Formulierung ersetzen",
     "Steuerliche Einordnung (Steuerberater)"
   ],
   "sources": [
@@ -123,7 +121,7 @@
     "GB": "34.03 GBP (29.99 + 4.04; Buecher 0 % VAT)",
     "status": "aus Listenpreis + API-Versand, nicht im echten Checkout bestaetigt"
   },
-  "lulu_product_url_note": "Verifiziert 05.12.2026 (HTTP 200, Preis, 160 S., Public Domain). Slug enthaelt den Namen doppelt; nach Korrektur der Mitwirkenden kann sich die URL aendern -> neu pruefen. Stabiler Teil: product-je456k7.",
+  "lulu_product_url_note": "Verifiziert 06.12.2026 nach Revision (Lulu-Version 4, General Access): Seite laedt, EUR 34.95, 160 S., Public Domain, Mitwirkende nur 'Translated by', Tafel-Aussage in freigegebener Formulierung. Die alte URL mit doppeltem Namen laedt noch und zeigte am 06.12. den alten Text. Stabiler Teil: product-je456k7.",
   "physical_proof_status": "ordered: Eigentuemerexemplar ueber Lulu-Projektverwaltung zum Herstellungspreis bestellt (05.12.2026). QC ausstehend; keine bezahlte Werbung vor dokumentierter Abnahme.",
   "imprint_status": "Emfau Editions bevorzugt (Eigentuemer 05.12.2026), vorbehaltlich Marken-/Kennzeichenpruefung; Unternehmen Emfau Works. Lulu-Verlagsangabe aktuell Emfau Works.",
   "approved_marketing_plate_claim": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
