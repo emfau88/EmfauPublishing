@@ -171,7 +171,7 @@
   "faq": [
     {
       "q": "The scan is free online. Why would I buy this?",
-      "a": "If you only want to read the text, the free scan or an inexpensive paperback will do, and we say so plainly. This edition is for readers who want the 1889 book as a physical hardcover: clean, legible pages and plates, from a documented source, with every change to the pages on record."
+      "a": "The scan is where this edition begins, and it stays free for anyone to read on a screen. This is the book itself: a 7 × 10 in hardcover with clean, legible pages and plates, made from a named first-edition copy, with every change to the pages on record. It is for readers who want the 1889 edition on paper, to study and to keep."
     },
     {
       "q": "What exactly was restored?",
@@ -262,7 +262,7 @@
       "alt": "Plate XV from the restored edition: a table of mystical alphabets set against Hebrew letters."
     }
   ],
-  "editionImagesCredit": "Source of the original pages: Wellcome Collection, London (b24884431), Public Domain Mark. Images of this edition: digital renderings of the print files, not photographs of a printed copy.",
+  "editionImagesCredit": "Original pages: Wellcome Collection, London (b24884431), Public Domain Mark. The pages of this edition are shown from its print files.",
   "claimPlates": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
   "productSafety": {
     "printer": "Lulu Press, Inc., Durham, North Carolina, USA (print on demand)",
@@ -274,17 +274,18 @@
     },
     "notes": "A printed hardcover book. No known safety hazards; not intended for young children. Each copy carries the printer’s packing slip with manufacturer details."
   },
-  "pitch": "The most influential of the Solomonic grimoires in the form that made it famous: Mathers’ first English edition of 1889, reproduced page by page and bound as a hardcover to keep.",
+  "pitch": "The most influential of the Solomonic grimoires in the edition that made it famous: Mathers’ London printing of 1889, reproduced page by page, every pentacle and Hebrew letter as it was printed, and bound as a hardcover to keep.",
   "whyHeadline": "The 1889 book itself, <em>not a retyping.</em>",
   "whyText": [
-    "Reprints of this text vary widely. Many are paperbacks set from a re-typed text or printed from unprocessed scans, and few say which copy they were made from.",
-    "This edition takes the opposite route: one identified first-edition copy, every page reproduced as it was printed, and every change we made on record."
+    "You already know what this book is. The question is which copy of it belongs on your shelf.",
+    "Most reprints are paperbacks set from a re-typed text or printed straight from a raw scan, and few say which original they were made from. In a book whose plates are its heart, that matters.",
+    "This edition starts from one identified copy of the 1889 first edition. Every page is reproduced as it was printed, the pentacles and the Hebrew are left exactly as they stand in the original, and every change we made is on record."
   ],
-  "whyAside": "If you only need the text, a free scan or an inexpensive paperback will do. This edition is for readers who want the 1889 book on the shelf.",
+  "whyAside": "Made for readers who study the plates, work from the page and want the 1889 book in their hands, not a file on a screen.",
   "reasons": [
     {
       "title": "The original pages",
-      "text": "A page-by-page facsimile of the London first edition of 1889: Mathers’ introduction, notes, figures and plates as they were printed. Nothing re-typed, nothing modernised."
+      "text": "A page-by-page facsimile of the London first edition of 1889: Mathers’ introduction, his notes, the figures and all fifteen plates, as they were printed. Nothing re-typed, nothing modernised."
     },
     {
       "title": "The plates, reproduced, not redrawn",
@@ -292,11 +293,11 @@
     },
     {
       "title": "A source you can check",
-      "text": "Reproduced from the copy held by Wellcome Collection in London. The catalogue record is linked below, and every intervention is listed."
+      "text": "Reproduced from the first-edition copy held by Wellcome Collection in London. The catalogue record is linked below, and every intervention is listed."
     },
     {
       "title": "A hardcover made to keep",
-      "text": "{format}, {pages} pages, {printing} printing on cream paper, in a matte case wrap. Printed one copy at a time."
+      "text": "{format}, {pages} pages, {printing} printing on cream paper, in a matte black case wrap that carries a pentacle from Plate IX. Printed one copy at a time."
     }
   ],
   "motif": {

@@ -80,11 +80,11 @@ export function ordering(ctx, books, shipping) {
   <h2>Shipping costs</h2>
   ${ship}
   <h2>Taxes</h2>
-  <p>Lulu calculates and collects any sales tax or VAT and shows the total before you pay. According to Lulu’s help pages, prices shown to customers in the European Union and the United Kingdom include VAT, and sales tax in the United States is added at checkout depending on the destination. We have not yet confirmed this with an order of our own.</p>
+  <p>Lulu calculates and collects any sales tax or VAT and shows the total before you pay. According to Lulu’s help pages, prices shown to customers in the European Union and the United Kingdom include VAT, and sales tax in the United States is added at checkout depending on the destination.</p>
   <h2>Problems with an order</h2>
   <p>If a copy arrives damaged or misprinted, contact Lulu’s support through your order. You are also welcome to write to us at ${contactLine(ctx.config)} and we will help.</p>
   <h2>Why not order here directly?</h2>
-  <p>Running our own checkout would add cost and complexity without making the book better. Lulu already prints, ships and handles payments in many countries. If that changes, this page will say so.</p>`, 'Printed to order, delivered by Lulu.');
+  <p>Our work is the edition. Lulu already prints, ships and handles payments in many countries, so your order goes straight to the people who print and ship it.</p>`, 'Printed to order, delivered by Lulu.');
 }
 
 export function contact(ctx) {
