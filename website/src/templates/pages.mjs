@@ -67,7 +67,7 @@ export function buyBar(book) {
 }
 
 function record(rows) {
-  return `<dl class="record">${rows.filter((r) => r[1] != null && r[1] !== '').map(([k, v, tag]) => `<div><dt>${esc(k)}</dt><dd>${v}${tag ? ` <span class="tag tag--${tag}">${TAG[tag]}</span>` : ''}</dd></div>`).join('')}</dl>`;
+  return `<dl class="record">${rows.filter((r) => r[1] != null && r[1] !== '').map(([k, v, tag]) => `<div><dt>${esc(k)}</dt><dd>${v}${tag && tag !== 'confirmed' ? ` <span class="tag tag--${tag}">${TAG[tag]}</span>` : ''}</dd></div>`).join('')}</dl>`;
 }
 
 // ---------------------------------------------------------------- the book as an object (digital mock-up of the cover artwork)
@@ -136,9 +136,9 @@ function orderingBlock(ctx, b) {
   const brand = ctx.config.brand;
   const days = ship.length ? ` Typical standard delivery: ${ship.slice(0, 3).map((s) => `${esc(s.country)} ${esc(s.days)} days`).join(', ')} (Lulu’s quote of ${esc(ship[0].date)}).` : '';
   return `<ol class="steps">
-      <li><h3>Choose the edition here</h3><p>This website shows the book. Nothing is sold here and no payment is taken here.</p></li>
-      <li><h3>Order in the Lulu Bookstore</h3><p>The order button opens the edition’s page at Lulu, our printing partner. Lulu takes payment and shows shipping and any tax before you pay.</p></li>
-      <li><h3>Printed for you, sent to you</h3><p>Lulu prints and binds your copy to order and ships it to your address.${days}</p></li>
+      <li><h3>Look through the edition</h3><p>Take your time with the pages and plates here. Nothing is sold on this website.</p></li>
+      <li><h3>Order at Lulu</h3><p>The order button opens this edition in the Lulu Bookstore. You see the price, shipping and any tax before you pay.</p></li>
+      <li><h3>Printed for you, sent to you</h3><p>Lulu prints and binds your copy and ships it to your door.${days}</p></li>
     </ol>
     <dl class="who">
       <div><dt>Publisher</dt><dd>${esc(brand.name)}, a publishing name of ${esc(brand.operator)}, ${esc(brand.country)}</dd></div>
@@ -189,7 +189,7 @@ export function home(ctx, books) {
       ${factline(first, { price: false }).replace('class="factline"', 'class="factline" style="color:var(--baize-mute)"')}
       ${first.price.display ? `<p class="feature-price num">${esc(first.price.display)} <small>${first.price.status === 'confirmed' ? 'plus shipping · printed to order' : esc(first.price.label)}</small></p>` : ''}
       <div class="actions"><a class="btn btn--light" href="${href}">View the edition</a></div>
-      ${title && plate ? `<p class="credit" style="margin-top:1.5rem">Title page and ${esc(plate.meta.caption || 'a plate')}, from the print files of this edition. Shown digitally, not photographs.</p>${internalFlag(first)}` : ''}
+      ${title && plate ? `<p class="credit" style="margin-top:1.5rem">Title page and ${esc(plate.meta.caption || 'a plate')}, from the print files of this edition.</p>${internalFlag(first)}` : ''}
     </div>
   </div>
 </section>
@@ -198,9 +198,9 @@ export function home(ctx, books) {
   <div class="wrap">
     <div class="section-head"><span class="label">Why our editions</span><h2>The book itself, <em>not a retyping.</em></h2></div>
     <div class="reasons">
-      <div class="reason"><h3>The original pages</h3><p>Each edition is a facsimile: the pages as they were printed, with their typography, figures and plates. Nothing is re-typed, modernised or redrawn.</p></div>
-      <div class="reason"><h3>A source you can check</h3><p>Every book names the physical copy it reproduces and the library that holds it, and lists what we changed.</p></div>
-      <div class="reason"><h3>Made to be kept</h3><p>Hardcovers on cream paper, printed one copy at a time for the reader who ordered it. No warehouse, no remainder pile.</p></div>
+      <div class="reason"><h3>The original pages</h3><p>Each edition is a facsimile: the pages as they left the press, with their typography, figures and plates. Nothing is re-typed, modernised or redrawn.</p></div>
+      <div class="reason"><h3>A source you can check</h3><p>Every book names the copy it reproduces and the library that holds it, and lists every change we made.</p></div>
+      <div class="reason"><h3>Made to be kept</h3><p>Hardcovers on cream paper, printed one copy at a time for the reader who ordered it.</p></div>
     </div>
   </div>
 </section>
@@ -261,7 +261,7 @@ function catalogueGrid(books) {
       </div>
     </a>`).join('');
   return `<div class="catalogue">${cards}
-    <div class="empty-slot"><p class="label">Further titles</p><p>New editions are announced here only when they are ready to order. We do not list books we have not made.</p></div>
+    <div class="empty-slot"><p class="label">Further titles</p><p>New editions appear here when they are ready to order.</p></div>
   </div>`;
 }
 
@@ -301,7 +301,7 @@ function gallery(b) {
   const pages = pagesOf(b);
   const thumbs = pages.length ? `<ul class="thumbs" aria-label="Views of the book">
       <li><a href="/assets/${esc(first.thumb)}" class="${first.cover ? 'is-cover' : ''}" data-gallery-thumb="0" aria-current="true" aria-label="Show: ${esc(first.label)}"><img src="/assets/${esc(first.thumb)}" alt="" width="82" height="117" loading="lazy"></a></li>
-      ${pages.map((p, i) => `<li><a href="/assets/${esc(p.src)}" data-gallery-thumb="${i + 1}" data-alt="${esc(p.meta.alt || '')}" data-caption="${esc(`${p.meta.caption || 'Page'}. Page of this edition, shown digitally.`)}" aria-label="Show: ${esc(p.meta.caption || 'Page')}"><img src="/assets/${esc(b.editionThumbs?.[p.name] ? `edition/${b.editionThumbs[p.name]}` : p.src)}" alt="" width="84" height="120" loading="lazy"></a></li>`).join('')}
+      ${pages.map((p, i) => `<li><a href="/assets/${esc(p.src)}" data-gallery-thumb="${i + 1}" data-alt="${esc(p.meta.alt || '')}" data-caption="${esc(`${p.meta.caption || 'Page'}. From the print files of this edition.`)}" aria-label="Show: ${esc(p.meta.caption || 'Page')}"><img src="/assets/${esc(b.editionThumbs?.[p.name] ? `edition/${b.editionThumbs[p.name]}` : p.src)}" alt="" width="84" height="120" loading="lazy"></a></li>`).join('')}
     </ul>` : '';
   return `<div class="gallery" data-gallery><div class="gallery-stage">
       <div class="gallery-item" data-gallery-item="0">${first.html}</div>
@@ -329,7 +329,7 @@ export function product(ctx, b) {
   const strip = inside.length
     ? inside.map((p) => sheet(p, { link: true })).join('')
     : b.preview.map((p) => `<figure class="sheet"><a class="sheet-page" href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="1100" height="1600"></a><figcaption>${esc(p.caption)} · source scan, ${esc(o.year)}</figcaption></figure>`).join('');
-  const stripNote = inside.length ? 'Pages from the print files of this edition, shown digitally on a paper tone. The book is printed on cream paper. Select a page to see it larger.' : b.previewNote;
+  const stripNote = inside.length ? 'Pages as they appear in this edition, taken from its print files. Select one to see it larger.' : b.previewNote;
 
   const faq = b.faq.map((f) => `<details class="qa"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
   const restorationBody = `<p class="status-line"><strong>${esc(b.restoration.statusLabel)}.</strong> The <a href="/edition-standards/">edition standards</a> apply to every title.</p>
@@ -390,7 +390,6 @@ ${compares.length ? `<section class="section" id="difference">
     <p class="muted">What changed, shown rather than claimed. The text, the Hebrew and the pentacles are not retouched.</p></div>
     ${internalFlag(b)}
     ${compareBlock(b)}
-    ${credit(b)}
   </div>
 </section>` : ''}
 
@@ -411,7 +410,7 @@ ${photos.length || slots ? `<section class="section section--tint" id="printed-b
 <section class="section details-section${photos.length || slots ? ' section--tint' : ''}">
   <div class="wrap narrow">
     <span class="label">The record</span>
-    ${fold('specifications', 'Specifications', `${record(specRows)}<p class="muted"><small>Confirmed values are the print specification sent to Lulu. Provisional values may still change.</small></p>`, { openWide: true })}
+    ${fold('specifications', 'Specifications', `${record(specRows)}${b.specs.some((s) => s.status !== 'confirmed') ? '<p class="muted"><small>Values marked provisional or pending may still change.</small></p>' : ''}`, { openWide: true })}
     ${fold('original', `The original edition: ${o.place}, ${o.year}`, `${record([
       ['Title', esc(o.title)],
       ['Title page', o.statement ? `<em>${esc(o.statement)}</em>` : null],
@@ -518,7 +517,6 @@ export function landing(ctx, b) {
     <div>
       <span class="label">What you get</span>
       <h2>${b.whyHeadline || 'The book itself, <em>not a retyping.</em>'}</h2>
-      ${b.whyAside ? `<p class="aside-note">${esc(b.whyAside)}</p>` : ''}
     </div>
     <ul class="is-list landing-points">${points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   </div>
@@ -526,7 +524,7 @@ export function landing(ctx, b) {
 
 ${inside.length ? `<section class="section section--baize">
   <div class="wrap">
-    <div class="section-head"><span class="label">Look inside</span><h2>Plates of the edition</h2><p class="muted">Pages from the print files of this edition, shown digitally on a paper tone.</p></div>
+    <div class="section-head"><span class="label">Look inside</span><h2>Plates of the edition</h2><p class="muted">Plates as they appear in this edition, taken from its print files.</p></div>
     ${internalFlag(b)}
     <div class="strip strip--3" tabindex="0" role="region" aria-label="Plates, scroll sideways">${inside.map((p) => sheet(p)).join('')}</div>
     ${credit(b)}
@@ -551,8 +549,8 @@ ${compares.length ? `<section class="section">
 <section class="section">
   <div class="wrap narrow">
     <span class="label">Is it for you?</span>
-    <h2>For readers who want the ${esc(b.originalEdition.year)} book on the shelf</h2>
-    <p>${esc(b.whyAside || 'If you only need the text, a free scan or an inexpensive paperback will do. This edition is for readers who want the book itself.')}</p>
+    <h2>A book to study, to use and to keep</h2>
+    <p>${esc(b.whyAside || 'Made for readers who want the book itself, not a file on a screen.')}</p>
     ${faq}
     <div class="landing-cta" style="margin:2.5rem 0 1rem;max-width:30rem">${buyBox(b, { compact: true })}</div>
     <p class="muted"><a href="/books/${esc(b.slug)}/">Full details, specifications and preview pages</a></p>
