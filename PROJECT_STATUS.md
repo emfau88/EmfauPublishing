@@ -1,25 +1,30 @@
 # Projektstatus Emfau Publishing
 
-Stand: 06.12.2026, 00:30 Uhr (MEZ). **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert.
+Stand: 08.12.2026. **Phase: Markteinführung.** Die Produktion ist abgeschlossen und pausiert. Seit dem 06.12.2026 arbeitet ein einzelner Agent (Claude Code) am Repository; die früheren Agenten 01 bis 03 sind abgelöst.
 
 ## Kurzfassung
 
-- **Das Buch ist live:** Lulu Bookstore, General Access, Projekt-ID `je456k7`, Premium B&W. Der Produktlink-Kandidat steht in `commerce/sales-config.json`. Nach der Korrektur des doppelten Mathers-Eintrags (nur „Translated by“) muss er neu verifiziert werden.
+- **Das Buch ist live:** Lulu Bookstore, General Access, Projekt-ID `je456k7`, Premium B&W. Das Listing ist seit dem 06.12.2026 korrigiert (Lulu-Version 4): Mathers steht nur noch als „Translated by“, die Tafel-Aussage in der freigegebenen Formulierung. Der neue Produktlink ist geprüft und steht in `commerce/sales-config.json` (r3.3). Die alte Adresse mit doppeltem Namen lud am 06.12. noch mit altem Text.
 - **Probeexemplar bestellt** (05.12.2026, Lulu-Projektverwaltung, zum Herstellungspreis). **Die physische Qualitätskontrolle steht aus.** Verkaufsstart davor ist eine bewusste Eigentümerentscheidung. Bis zur dokumentierten Abnahme gibt es keine bezahlte Werbung und keine Behauptung einer bestandenen QK.
 - **Verlagsmarke:** Emfau Editions ist bevorzugt, **vorbehaltlich** Namens- und Markenprüfung (DPMA, Unternehmenskennzeichen, EMFAU-Betrieb Rostock, international; Klassen 16, 35, 40, 41, später 9). Die Marke ist **nicht** als rechtlich sicher zu bezeichnen. Claim: „Preserving the past. Publishing for the present.“ Domains: emfaueditions.com (Haupt), emfau.com (optional). Keine Registrierung ohne Freigabe. Rechtlicher Träger bleibt Emfau Works, im gedruckten Buch steht Emfau Works. Rushlight ist verworfen.
 - **Tafel-Aussage im Marketing (verbindlich bis zur Plate-I-Prüfung):** „Historical plates, pentacles and illustrations reproduced from the original 1889 edition.“ Alle 15 Tafeln sind vorhanden. Offen ist nur ein Randbereich von Plate I.
-- **Revisionen:** Druckdateien Innenteil r2.2 (`bdaa496f…`) und Cover (`8aef4c36…`). Datenstand `product-facts.json` `2026-12-05.r2.2-live`, `print-spec.json` r4, `sales-config.json` r3.2 (verweist auf r2.2-live).
+- **Revisionen:** Druckdateien Innenteil r2.2 (`bdaa496f…`) und Cover (`8aef4c36…`). Datenstand `product-facts.json` `2026-12-05.r2.2-live`, `print-spec.json` r4, `sales-config.json` r3.3 (verweist auf r2.2-live).
 
-## Website V2 (06.12.2026)
+## Website (Stand 08.12.2026)
 
-- **V2 ist die akzeptierte Gestaltungsgrundlage** (PR 18, Squash `6f2ba0b`). Die Design-Entwicklung ist vorerst abgeschlossen, es gibt keinen weiteren umfassenden Durchgang und keine zusätzlichen Design-Agenten. Baseline V1 `952258a` (Branch `website-baseline-v1`) bleibt zum Vergleich und für eine Rücknahme erhalten.
+- **Grundlage ist V2** (PR 18, Squash `6f2ba0b`). Baseline V1 `952258a` (Branch `website-baseline-v1`) bleibt zum Vergleich und für eine Rücknahme erhalten.
+- **Zwei Überarbeitungen im Auftrag des Eigentümers** (07. und 08.12.2026):
+  - Ton (PR 22): Die Texte sprechen Leser an, die das Buch kennen. Doppelte Hinweise und das Etikett „Confirmed“ an den Spezifikationen sind entfernt. Cover-Hinweis und Limitierungshinweis sind unverändert.
+  - Optik (PR 23): Tafel IX groß direkt unter dem Kaufbereich, Detail Fig. 40 mit dem Druckmaß dieser Ausgabe, Vorher/Nachher vor „Why this edition“, Einband auf Tuchgrün. Einzelheiten in `website/design-system.md`.
+- **Die Website ist nirgends online.** Es gibt kein Hosting, keine Domain und kein Deployment. Ansehen lässt sie sich lokal (`npm run build`, dann `npm run serve:public` in `website/`).
 - **Der Kaufbutton bleibt gesperrt:** `checkout_enabled: false` und keine Freigabe in `website/release/approvals.json`. Die Entscheidung liegt beim Eigentümer.
-- **Cloudflare-Entwicklungsvorschau:** vorbereitet unter dem neutralen Projektnamen `edition-preview-2612`, mit Zugriffsschutz und noindex. Die Einrichtung macht der Eigentümer nach `website/cloudflare-setup.md`. Noch nicht live.
+- **Hosting ist offen.** Vorbereitet ist Cloudflare Pages (`website/cloudflare-setup.md`, kostenlos, Domain etwa 11 € pro Jahr). Der Eigentümer prüft kostenlose Wege und hat nach GitHub Pages gefragt. Dafür fehlen ein Build-Schritt per GitHub Actions und ein Basispfad im Build, weil alle Links der Seite mit `/` beginnen.
+- **Vor einer Veröffentlichung fehlen:** Kontakt-E-Mail, Impressumsdaten, geprüfte Rechtstexte (Platzhalter in eckigen Klammern sind sichtbar), Klärung des Namens.
 - **Manuelle Geräte- und Browsertests stehen aus:** `website/manual-test-checklist.md`, inklusive der Frage, ob die fixierte mobile Bestellleiste Inhalte verdeckt.
-- **Markenname** bleibt zentral austauschbar (`website/site.config.json`). Das Namensrisiko EMFAU GmbH ist offen und wird separat geklärt. **Keine Domainregistrierung, keine Markenanmeldung, keine bezahlte Werbung** vor der physischen QK und der Klärung der rechtlichen Fragen.
+- **Markenname** bleibt zentral austauschbar (`website/site.config.json`). Das Namensrisiko EMFAU GmbH ist offen. **Keine Domainregistrierung, keine Markenanmeldung, keine bezahlte Werbung** vor der physischen QK und der Klärung der rechtlichen Fragen.
 - Physische Prüfliste ergänzt um die Scanstreifen auf Tafel II und IX (PR 19).
 
-Tests auf `main` (`6f2ba0b`): Website 37/37, E2E 60/60 (12 Routen × 5 Viewports), Buch 12/12. Der Squash-Merge ändert nur `website/`, `README.md` und den Website-Testbericht. Buch und Cover sind unverändert.
+Tests auf `main` (`ab17fc2`, 08.12.2026): Website 38 Tests, 35 bestanden, 3 übersprungen (sie erwarten den Pfad `/mnt/project-files` der früheren Agentenumgebung); E2E 60/60 (12 Routen × 5 Viewports). Die Buch-Tests wurden nicht erneut ausgeführt (zuletzt 12/12 auf `6f2ba0b`); Buch und Cover sind seitdem unverändert.
 
 ## Bestätigte Produktdaten (Eigentümer, 05.12.2026)
 
@@ -33,8 +38,8 @@ Tests auf `main` (`6f2ba0b`): Website 37/37, E2E 60/60 (12 Routen × 5 Viewports
 | Rechte / ISBN | No Known Copyright (Public Domain) / keine |
 | Verlagsangabe in Buch und auf Cover | Emfau Works |
 | BISAC | Body, Mind & Spirit / Magick Studies · Occultism · Mysticism |
-| Audience / Explicit | General/Trade, Adult / No (Eigentümerentscheidung, Abgleich mit Lulu-Richtlinien offen) |
-| Vertrieb | Lulu Bookstore an, General Access an, Lulu Direct vorgemerkt (kein Shop verbunden), Global Distribution aus |
+| Audience / Explicit | General/Trade, Adult / No (Eigentümerentscheidung, am 06.12.2026 bestätigt) |
+| Vertrieb | Lulu Bookstore an, General Access an, Lulu Direct nicht ausgewählt, Global Distribution aus |
 
 ## Preise und Erlöse (von Lulu bestätigt, Premium B&W)
 
@@ -59,29 +64,34 @@ Stand vor PR 7, teilweise mit PR 7 erledigt; Rest in Website V2: Überschrift �
 ## Risiken, die ich nicht kleinreden will
 
 1. **Verkauf vor Abnahme des Probeexemplars.** Das Exemplar ist bestellt. Bis es geprüft ist, betrifft jeder Druckfehler jede verkaufte Kopie. Keine Werbung bis zur Abnahme.
-2. **Inhaltskennzeichnung „Explicit: No“** bleibt vorerst (Eigentümerentscheidung). Das Restrisiko einer anderen Einstufung durch Lulu bei den Tieropfer-Passagen bleibt bestehen.
+2. **Inhaltskennzeichnung „Explicit: No“** bleibt (Eigentümerentscheidung, am 06.12.2026 bestätigt). Dass das Projekt nach der Revision kurz auf „Private Access“ stand, lag an Lulus Ablauf: Jede neue Version startet privat. Eine Inhaltssperre war es nicht. Das Restrisiko einer anderen Einstufung durch Lulu bei den Tieropfer-Passagen bleibt bestehen.
 3. **Keine Steuerformulare bei Lulu.** Ob Lulu deshalb Auszahlungen zurückhält oder Quellensteuer einbehält, ist ungeprüft. Agent 02 klärt das anhand der Lulu-Primärquellen, Du entscheidest mit Steuerberater.
-4. **Altseite** emfau88.github.io/keyofsolomon mit Whop-Checkout: zuletzt am Vormittag des 05.12. live gesehen. Zwei Verkaufsstellen mit unterschiedlichen Versprechen sind ein Rechts- und Vertrauensrisiko.
+4. **Altseite** emfau88.github.io/keyofsolomon: seit dem 06.12.2026 offline (GitHub Pages im Repo `emfau88/keyofsolomon` abgeschaltet, keine Dateien geändert; rückgängig über Settings → Pages, Quelle `main`). **Offen:** Der Whop-Plan war am 06.12. unter seiner direkten Adresse weiter erreichbar. Deaktivieren kann ihn nur der Eigentümer im Whop-Dashboard.
 5. **Verlagsname im Buch** ist „Emfau Works“, die Marke soll „Emfau Editions“ werden. Das ist vertretbar, weil Emfau Works der Träger ist. Auf der Website sollte „Emfau Editions, ein Imprint von Emfau Works“ stehen.
-6. **Repository ist öffentlich.** Du stellst es auf privat: GitHub → Repo → Settings → General → ganz unten „Danger Zone“ → „Change repository visibility“ → Private.
+6. **Repository ist öffentlich.** Die Entscheidung über die Sichtbarkeit liegt beim Eigentümer und ist offen: GitHub → Repo → Settings → General → ganz unten „Danger Zone“ → „Change repository visibility“. Achtung: Ein privates Repo kann im kostenlosen GitHub-Tarif keine GitHub-Pages-Seite ausliefern.
 
 ## Zuständigkeiten (laut Eigentümer, 05.12.2026)
 
+Die Tabelle beschreibt die Themenbereiche. Seit dem 06.12.2026 bearbeitet sie ein einzelner Agent.
+
 | Bereich | Aufgaben |
 |---|---|
-| 02 Commerce | Erledigt: Live-Daten Premium, Preise, Reporting-Vorlage (`commerce/sales-reporting.md`). Offen: URL nach Mathers-Korrektur neu verifizieren, echter Checkout-Endpreis inkl. Versand und Steuern, USt-Abzug in der ersten Abrechnung, Steuerfragen, GPSR- und Händlerpflichten. |
+| 02 Commerce | Erledigt: Live-Daten Premium, Preise, Reporting-Vorlage (`commerce/sales-reporting.md`). URL nach Mathers-Korrektur verifiziert (PR 21). Offen: echter Checkout-Endpreis inkl. Versand und Steuern, USt-Abzug in der ersten Abrechnung, Steuerfragen, GPSR- und Händlerpflichten. |
 | 01 Website & Marke | Markenprüfung Emfau Editions (DPMA, Unternehmenskennzeichen, Rostock, international), PR 7 korrigieren (siehe oben), Cloudflare-Deployment und Domain-Anleitung, SEO, Social-Vorschauen, datenschutzgerechte Klickmessung zu Lulu, Impressum und Datenschutz. Bestehenden Auftritt weiterverwenden, keine Neugestaltung. |
 | 03 Buch | Abgeschlossen (PR 11: Produktionsnachweis `book/production-record.md`, Prüfliste physisches Exemplar). Nur bei Befunden am Probeexemplar wieder aktiv. |
 
 ## Deine Entscheidungen und Schritte
 
-1. Mathers-Eintrag bei Lulu korrigieren (nur „Translated by“), danach verifiziert Agent 02 die URL neu.
-2. Probeexemplar nach Eintreffen mit `book/physical-proof-checklist.md` abnehmen.
-3. Repo auf privat stellen (Anleitung oben). Standard-Branch auf `main` umstellen (Settings → General → Default branch). Beides ist von hier aus gesperrt.
-4. Markenprüfung abwarten, dann Emfau Editions bestätigen und Domain registrieren (kostenpflichtig, nur mit Deiner Freigabe).
-5. PR 7 (Website) nach den Korrekturen freigeben, Website-Veröffentlichung auf Cloudflare freigeben.
-6. Altseite und Whop außer Betrieb nehmen, sobald geklärt ist, dass keine Bestellungen oder Kundenansprüche offen sind.
-7. Steuerformular bei Lulu mit Steuerberater klären.
+Erledigt seit dem 06.12.2026: Mathers-Eintrag bei Lulu korrigiert, URL neu verifiziert (PR 21), Standard-Branch `main`, Branches aufgeräumt, Altseite offline, Website-Texte und Optik überarbeitet (PR 22, 23).
+
+1. Whop-Plan im Whop-Dashboard deaktivieren, sobald geklärt ist, dass keine Bestellungen oder Kundenansprüche offen sind.
+2. Probeexemplar nach Eintreffen mit `book/physical-proof-checklist.md` abnehmen. Daran hängen Werbung und echte Produktfotos.
+3. Hosting-Weg für die Website entscheiden (Cloudflare Pages oder GitHub Pages) und die Seite auf Telefon und Rechner durchgehen (`website/manual-test-checklist.md`).
+4. Namensfrage klären (EMFAU GmbH, Markenprüfung). Davor keine Domain und keine Markenanmeldung.
+5. Kontakt-E-Mail und Impressumsdaten festlegen, Rechtstexte prüfen lassen.
+6. Kaufbutton freigeben: `checkout_enabled: true` in `commerce/sales-config.json` und Freigabe in `website/release/approvals.json`.
+7. Steuerformular bei Lulu und die Umsatzsteuerfrage mit dem Steuerberater klären (`commerce/legal-tax-checklist.md`).
+8. Sichtbarkeit des Repositories entscheiden.
 
 ## Verbindliche Einschränkungen
 
@@ -89,7 +99,7 @@ Keine weiteren Bücher. Keine unnötigen Agentenläufe. Kein eigener Checkout (k
 
 ## Git-Stand
 
-**`main` ist Standard-Branch und verbindliche Entwicklungsgrundlage** (umgestellt am 05.12.2026). Gemergte Branches löscht GitHub automatisch. Keine weiteren Branch-Bereinigungen, solange Agenten aktiv am Repository arbeiten.
+**`main` ist Standard-Branch und verbindliche Entwicklungsgrundlage** (umgestellt am 05.12.2026). Gemergte Branches löscht GitHub automatisch. Die zehn Alt-Branches sind am 05.12.2026 gelöscht worden. Offene PRs: keine (Stand 08.12.2026).
 
 | Branch | Zweck |
 |---|---|
@@ -110,6 +120,10 @@ Vollsicherung aller 13 Branches vor der Aufräumung: `emfau/backup/emfaupublishi
 | #14 | Commerce: Lulu Publishing Playbook | gemergt (`ea0d160`) |
 | #18 | Website V2 (Squash) | gemergt (`6f2ba0b`) |
 | #19 | Prüfliste: Scanstreifen Tafel II/IX | gemergt (`3e2f409`) |
+| #17, #20 | Statusdokument | gemergt (#20: `a6ddd15`) |
+| #21 | Commerce: Lulu-URL nach Listing-Revision, `sales-config.json` r3.3 | gemergt (`6592a8f`) |
+| #22 | Website: Ton der Produkttexte | gemergt (`8e2c0ec`) |
+| #23 | Website: Tafeln nach vorn, Einband auf dunklem Grund, Detail aus Tafel IX | gemergt (`ab17fc2`) |
 
 ### Website-Baseline V1
 
