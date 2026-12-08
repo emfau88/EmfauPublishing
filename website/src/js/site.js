@@ -28,7 +28,7 @@
 
   // Page-type events wait for window load so a provider script (deferred) is ready.
   window.addEventListener('load', function () {
-    if (/^\/books\/[^/]+\/$/.test(location.pathname)) track('book_detail_view', { path: location.pathname });
+    if (/\/books\/[^/]+\/$/.test(location.pathname)) track('book_detail_view', { path: location.pathname });
     var landing = document.querySelector('[data-landing]');
     if (landing) track('landing_view', withCampaign({ product: landing.getAttribute('data-landing') }));
   });

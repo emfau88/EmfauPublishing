@@ -35,3 +35,14 @@ Laufende Kosten realistisch: **ca. 11–13 € pro Jahr** (nur Domain).
 ## Rollback
 
 Cloudflare Pages behält jedes Deployment; Rollback per Klick auf ein früheres Deployment. Kauf-CTA zusätzlich sofort abschaltbar über `release/approvals.json` (`purchase_link_approved: false`) + neuer Build.
+
+## Vorschau auf GitHub Pages (seit 08.12.2026)
+
+Der Eigentümer wollte die Seite ohne weiteres Konto ansehen können. Dafür läuft eine Vorschau unter `https://emfau88.github.io/EmfauPublishing/`.
+
+- **Ablauf:** `.github/workflows/pages-preview.yml` führt nach jedem Merge in `main` die Unit-Tests aus, baut `website/dist` und veröffentlicht den Ordner. Manuell: Actions → „Website preview (GitHub Pages)“ → „Run workflow“.
+- **Basispfad:** Die Seite liegt unter `/EmfauPublishing/`. Der Build setzt den Pfad mit `EMFAU_BASE_PATH` vor alle Adressen, die mit `/` beginnen. Ohne die Variable bleibt der Build unverändert (Cloudflare, eigene Domain). Lokal nachstellen: `EMFAU_BASE_PATH=EmfauPublishing npm run build`, dann mit derselben Variable `npm run serve:public`.
+- **Was dort nicht gilt:** GitHub Pages wertet `_headers` nicht aus. Die CSP und `X-Robots-Tag` fehlen also, `noindex` kommt nur aus dem Meta-Tag jeder Seite. `robots.txt` liegt unter dem Projektpfad und wird von Suchmaschinen nicht gelesen.
+- **Kein Zugriffsschutz:** Jeder mit der Adresse sieht die Seite, samt vorläufigem Markennamen und den Platzhaltern in den Rechtstexten.
+- **Grenze:** Das ist eine Vorschau. Für den Verkaufsstart gilt die Tabelle oben; GitHubs Bedingungen schließen Seiten aus, die vor allem dem Online-Geschäft dienen.
+- **Abschalten:** Settings → Pages → „Unpublish site“, oder den Workflow deaktivieren.
