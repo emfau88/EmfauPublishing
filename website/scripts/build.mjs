@@ -9,6 +9,8 @@
 //
 // Hand-off files are read from paths in site.config.json (relative to website/),
 // overridable with EMFAU_COMMERCE_DIR / EMFAU_BOOK_DIR.
+// EMFAU_BASE_PATH=/name builds for a host that serves the site below the domain root
+// (GitHub Pages project site). Unset: root deployment, output unchanged.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, basename } from 'node:path';
@@ -38,6 +40,25 @@ export function loadHandoffs(config, env = process.env) {
     productFacts: readJson(factsPath),
     paths: { salesPath, factsPath },
   };
+}
+
+// Path prefix for hosts that serve the site below the domain root. '' means root.
+export function normaliseBasePath(value) {
+  const s = String(value || '').trim().replace(/^\/+|\/+$/g, '');
+  if (!s) return '';
+  if (!/^[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*$/.test(s)) throw new Error(`EMFAU_BASE_PATH invalid: ${value}`);
+  return `/${s}`;
+}
+
+// Templates write root-relative addresses (/assets/..., /books/...). For a prefixed deployment
+// every such address in the finished page gets the prefix: link and image attributes, srcset lists, JSON-LD images.
+export function withBasePath(html, basePath) {
+  if (!basePath) return html;
+  const one = (u) => u.replace(/^(\s*)\/(?!\/)/, `$1${basePath}/`);
+  return html
+    .replace(/\b(href|src|content|poster)="\/(?!\/)/g, `$1="${basePath}/`)
+    .replace(/\b(srcset|imagesrcset)="([^"]*)"/g, (m, attr, list) => `${attr}="${list.split(',').map(one).join(',')}"`)
+    .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, json, z) => a + json.replace(/"\/assets\//g, `"${basePath}/assets/`) + z);
 }
 
 export function loadBooks({ fixtures = false } = {}) {
@@ -70,9 +91,11 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   }
   // Contact email may also come from the environment so no personal address sits in git.
   if (env.EMFAU_CONTACT_EMAIL) config.contact = { ...config.contact, email: env.EMFAU_CONTACT_EMAIL };
+  const basePath = normaliseBasePath(env.EMFAU_BASE_PATH);
   const ctx = { config, mode, analytics, imprint };
   const log = [...analytics.warnings.map((w) => `analytics: ${w}`)];
   log.push(`analytics: ${analytics.enabled ? analytics.provider : 'off'}`);
+  if (basePath) log.push(`base path: ${basePath}`);
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
@@ -176,9 +199,9 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   for (const p of pages) {
     const dir = join(outDir, p.path);
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'index.html'), p.html);
+    writeFileSync(join(dir, 'index.html'), withBasePath(p.html, basePath));
   }
-  writeFileSync(join(outDir, '404.html'), layout(ctx, { path: '/404', title: 'Page not found', description: 'Page not found.', body: I.notFound(), noindex: true }));
+  writeFileSync(join(outDir, '404.html'), withBasePath(layout(ctx, { path: '/404', title: 'Page not found', description: 'Page not found.', body: I.notFound(), noindex: true }), basePath));
 
   // Static assets: copy only what the site needs (no legacy, no PDFs).
   cpSync(join(ROOT, 'src/styles'), join(outDir, 'styles'), { recursive: true });
@@ -213,7 +236,7 @@ export function build({ preview = false, fixtures = false, out, env = process.en
   // Cloudflare Pages / Netlify compatible security headers.
   writeFileSync(join(outDir, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src ${['\'self\'', ...analytics.csp.script].join(' ')}; connect-src ${['\'self\'', ...analytics.csp.connect].join(' ')}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${config.site.launchReady ? '' : '  X-Robots-Tag: noindex, nofollow\n'}`);
 
-  return { outDir, pages: pages.map((p) => p.path), books, log, paths };
+  return { outDir, pages: pages.map((p) => p.path), books, log, paths, basePath };
 }
 
 // CLI

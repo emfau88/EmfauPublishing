@@ -16,9 +16,9 @@ Stand: 08.12.2026. **Phase: Markteinführung.** Die Produktion ist abgeschlossen
 - **Zwei Überarbeitungen im Auftrag des Eigentümers** (07. und 08.12.2026):
   - Ton (PR 22): Die Texte sprechen Leser an, die das Buch kennen. Doppelte Hinweise und das Etikett „Confirmed“ an den Spezifikationen sind entfernt. Cover-Hinweis und Limitierungshinweis sind unverändert.
   - Optik (PR 23): Tafel IX groß direkt unter dem Kaufbereich, Detail Fig. 40 mit dem Druckmaß dieser Ausgabe, Vorher/Nachher vor „Why this edition“, Einband auf Tuchgrün. Einzelheiten in `website/design-system.md`.
-- **Die Website ist nirgends online.** Es gibt kein Hosting, keine Domain und kein Deployment. Ansehen lässt sie sich lokal (`npm run build`, dann `npm run serve:public` in `website/`).
+- **Vorschau auf GitHub Pages** (seit 08.12.2026, Freigabe des Eigentümers): `https://emfau88.github.io/EmfauPublishing/`. Die Adresse ist öffentlich erreichbar, jede Seite trägt `noindex`, der Kaufbutton bleibt gesperrt. Der Workflow `.github/workflows/pages-preview.yml` baut nach jedem Merge in `main` neu. Abschalten: Settings → Pages → „Unpublish site“. Das ist eine Vorschau, kein Launch: keine Domain, keine Werbung, keine Verlinkung von außen.
 - **Der Kaufbutton bleibt gesperrt:** `checkout_enabled: false` und keine Freigabe in `website/release/approvals.json`. Die Entscheidung liegt beim Eigentümer.
-- **Hosting ist offen.** Vorbereitet ist Cloudflare Pages (`website/cloudflare-setup.md`, kostenlos, Domain etwa 11 € pro Jahr). Der Eigentümer prüft kostenlose Wege und hat nach GitHub Pages gefragt. Dafür fehlen ein Build-Schritt per GitHub Actions und ein Basispfad im Build, weil alle Links der Seite mit `/` beginnen.
+- **Hosting für den Launch ist offen.** Vorbereitet ist Cloudflare Pages (`website/cloudflare-setup.md`, kostenlos, Domain etwa 11 € pro Jahr). GitHub Pages trägt die Vorschau; für eine Verkaufsseite sind GitHubs Bedingungen eine Grauzone (`website/hosting-options.md`).
 - **Vor einer Veröffentlichung fehlen:** Kontakt-E-Mail, Impressumsdaten, geprüfte Rechtstexte (Platzhalter in eckigen Klammern sind sichtbar), Klärung des Namens.
 - **Manuelle Geräte- und Browsertests stehen aus:** `website/manual-test-checklist.md`, inklusive der Frage, ob die fixierte mobile Bestellleiste Inhalte verdeckt.
 - **Markenname** bleibt zentral austauschbar (`website/site.config.json`). Das Namensrisiko EMFAU GmbH ist offen. **Keine Domainregistrierung, keine Markenanmeldung, keine bezahlte Werbung** vor der physischen QK und der Klärung der rechtlichen Fragen.
@@ -68,7 +68,7 @@ Stand vor PR 7, teilweise mit PR 7 erledigt; Rest in Website V2: Überschrift �
 3. **Keine Steuerformulare bei Lulu.** Ob Lulu deshalb Auszahlungen zurückhält oder Quellensteuer einbehält, ist ungeprüft. Agent 02 klärt das anhand der Lulu-Primärquellen, Du entscheidest mit Steuerberater.
 4. **Altseite** emfau88.github.io/keyofsolomon: seit dem 06.12.2026 offline (GitHub Pages im Repo `emfau88/keyofsolomon` abgeschaltet, keine Dateien geändert; rückgängig über Settings → Pages, Quelle `main`). **Offen:** Der Whop-Plan war am 06.12. unter seiner direkten Adresse weiter erreichbar. Deaktivieren kann ihn nur der Eigentümer im Whop-Dashboard.
 5. **Verlagsname im Buch** ist „Emfau Works“, die Marke soll „Emfau Editions“ werden. Das ist vertretbar, weil Emfau Works der Träger ist. Auf der Website sollte „Emfau Editions, ein Imprint von Emfau Works“ stehen.
-6. **Repository ist öffentlich.** Die Entscheidung über die Sichtbarkeit liegt beim Eigentümer und ist offen: GitHub → Repo → Settings → General → ganz unten „Danger Zone“ → „Change repository visibility“. Achtung: Ein privates Repo kann im kostenlosen GitHub-Tarif keine GitHub-Pages-Seite ausliefern.
+6. **Repository ist öffentlich.** Die Entscheidung über die Sichtbarkeit liegt beim Eigentümer und ist offen: GitHub → Repo → Settings → General → ganz unten „Danger Zone“ → „Change repository visibility“. Achtung: Ein privates Repo kann im kostenlosen GitHub-Tarif keine GitHub-Pages-Seite ausliefern; die Vorschau ginge dann offline.
 
 ## Zuständigkeiten (laut Eigentümer, 05.12.2026)
 
@@ -86,7 +86,7 @@ Erledigt seit dem 06.12.2026: Mathers-Eintrag bei Lulu korrigiert, URL neu verif
 
 1. Whop-Plan im Whop-Dashboard deaktivieren, sobald geklärt ist, dass keine Bestellungen oder Kundenansprüche offen sind.
 2. Probeexemplar nach Eintreffen mit `book/physical-proof-checklist.md` abnehmen. Daran hängen Werbung und echte Produktfotos.
-3. Hosting-Weg für die Website entscheiden (Cloudflare Pages oder GitHub Pages) und die Seite auf Telefon und Rechner durchgehen (`website/manual-test-checklist.md`).
+3. Die Vorschau auf Telefon und Rechner durchgehen (`website/manual-test-checklist.md`) und den Hosting-Weg für den Launch entscheiden.
 4. Namensfrage klären (EMFAU GmbH, Markenprüfung). Davor keine Domain und keine Markenanmeldung.
 5. Kontakt-E-Mail und Impressumsdaten festlegen, Rechtstexte prüfen lassen.
 6. Kaufbutton freigeben: `checkout_enabled: true` in `commerce/sales-config.json` und Freigabe in `website/release/approvals.json`.

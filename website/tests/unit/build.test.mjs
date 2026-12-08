@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync, mkdirS
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { build } from '../../scripts/build.mjs';
+import { build, normaliseBasePath, withBasePath } from '../../scripts/build.mjs';
 
 function walk(dir) {
   return readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -155,4 +155,40 @@ test('website matches the confirmed product data (book/product-facts.json r2.x) 
   assert.ok(!/\blimited edition\b/i.test(html.replace(/Limited edition of 500 numbered copies \(1889 printing only\)/g, '')), 'no limited-edition claim for the new product');
   assert.ok(!/near original size|original page size/i.test(html), 'no original-size claim');
 
+});
+
+test('base path: every root-relative address gets the prefix and still points at a built file', () => {
+  const out = mkdtempSync(join(tmpdir(), 'base-'));
+  const r = build({ out, env: { EMFAU_BASE_PATH: '/EmfauPublishing/' } });
+  assert.equal(r.basePath, '/EmfauPublishing');
+  const pages = walk(out).filter((f) => f.endsWith('.html'));
+  assert.ok(pages.length >= 11);
+  let checked = 0;
+  for (const f of pages) {
+    const html = readFileSync(f, 'utf8');
+    const urls = [...html.matchAll(/\b(?:href|src|content|poster)="(\/[^"]*)"/g)].map((m) => m[1]);
+    for (const m of html.matchAll(/\b(?:srcset|imagesrcset)="([^"]*)"/g)) urls.push(...m[1].split(',').map((x) => x.trim().split(/\s+/)[0]));
+    for (const u of urls.filter((x) => x.startsWith('/') && !x.startsWith('//'))) {
+      assert.ok(u === '/EmfauPublishing/' || u.startsWith('/EmfauPublishing/'), `${f}: ${u} lacks the base path`);
+      const rel = decodeURIComponent(u.slice('/EmfauPublishing'.length).split(/[?#]/)[0]);
+      const target = join(out, rel);
+      assert.ok(existsSync(target) && (!statSync(target).isDirectory() || existsSync(join(target, 'index.html'))), `${f}: ${u} points at nothing`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 200, `only ${checked} addresses checked`);
+});
+
+test('base path: unset means an unchanged root build; invalid values are refused', () => {
+  assert.equal(normaliseBasePath(undefined), '');
+  assert.equal(normaliseBasePath('/'), '');
+  assert.equal(normaliseBasePath('repo'), '/repo');
+  assert.throws(() => normaliseBasePath('/a b'));
+  assert.throws(() => normaliseBasePath('/x"><script>'));
+  const html = '<a href="/books/"><img src="/assets/a.webp" srcset="/assets/a.webp 540w, /assets/b.webp 1088w"></a><a href="https://example.org/">x</a><a href="#main">y</a>';
+  assert.equal(withBasePath(html, ''), html);
+  assert.equal(withBasePath(html, '/r'), '<a href="/r/books/"><img src="/r/assets/a.webp" srcset="/r/assets/a.webp 540w, /r/assets/b.webp 1088w"></a><a href="https://example.org/">x</a><a href="#main">y</a>');
+  const r = build({ out: mkdtempSync(join(tmpdir(), 'root-')), env: emptyEnv });
+  assert.equal(r.basePath, '');
+  assert.ok(readFileSync(join(r.outDir, 'index.html'), 'utf8').includes('href="/styles/main.css"'));
 });

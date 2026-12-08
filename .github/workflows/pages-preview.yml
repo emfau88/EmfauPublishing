@@ -1,0 +1,62 @@
+name: Website preview (GitHub Pages)
+
+# Builds the public website (website/dist) and publishes it as a preview at
+# https://emfau88.github.io/EmfauPublishing/.
+# The build decides what is shown: every page stays noindex and the order button stays
+# locked until website/site.config.json, commerce/sales-config.json and
+# website/release/approvals.json say otherwise. Nothing here changes those gates.
+# To take the preview offline: Settings -> Pages -> Unpublish site, or disable this workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'commerce/sales-config.json'
+      - 'book/product-facts.json'
+      - '.github/workflows/pages-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Install
+        working-directory: website
+        run: npm ci
+      - name: Unit tests
+        working-directory: website
+        run: npm test
+      - name: Build for the Pages address
+        working-directory: website
+        env:
+          EMFAU_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
