@@ -51,9 +51,7 @@
   "print_spec_revision": "2026-12-05.r4",
   "unresolved": [
     "Physischer Probedruck: bestellt 05.12.2026 (Lulu-Projektverwaltung), Prüfung ausstehend (physical-proof-checklist.md)",
-    "Plate I linker Kreis nicht gegen zweites Exemplar geprüft (I-008, gering)",
-    "Physischer Probedruck: bestellt 05.12.2026 (Lulu-Projektverwaltung), Prüfung ausstehend (physical-proof-checklist.md)",
-    "Lulu-Produktlink: Kandidat in commerce/sales-config.json; nach Mathers-Korrektur (nur Translated by) neu verifizieren (Agent 02)"
+    "Plate I linker Kreis nicht gegen zweites Exemplar geprüft (I-008, gering)"
   ],
   "preview_sha256": "92598dff546594d57666f911a027145ba22a4f10dc8be809255881515d5b5c2a",
   "revision_note": "r2: Satzspiegel korrigiert, Text 9,1 % größer (Reproduktion wieder in Originalgröße der alten Fassung, Papierhöhe 9,38 in), Bundsteg weiterhin 1,0 in; Vorbesitzer-Signatur und Bleistiftnummer auf Titel jetzt vollständig im Bild. r2.1 (Eigentümerentscheidung 05.12.): Signatur und Limitierungsblatt bleiben; Editionshinweis S. 2 stellt klar, dass die Limitierung nur die Ausgabe von 1889 betrifft. Innenteil sonst bildidentisch zu r2. r2.2 (externes Review 05.12.): Restschatten und Papierkanten-Linien auf den Tafeln reduziert (nur Randband, Schnittschutz), Nachweisbericht print-verification-report.md. Text, Seitenfolge, Seitenzahl unverändert.",
@@ -95,11 +93,11 @@
     "distribution": {
       "lulu_bookstore": true,
       "general_access": true,
-      "lulu_direct": "vorgemerkt, kein Shop verbunden",
+      "lulu_direct": "nicht ausgewählt (Stand 06.12.2026, Lulu-Version 4)",
       "global_distribution": false
     },
     "public_product_url": null,
-    "public_product_url_note": "Kandidat und Verifikationsstand in commerce/sales-config.json (lulu_product_url); URL kann sich nach Korrektur der Mitwirkenden ändern, stabiler Teil product-je456k7.",
+    "public_product_url_note": "Verifizierte URL steht in commerce/sales-config.json (lulu_product_url, r3.3): am 06.12.2026 nach der Listing-Revision geprüft (Lulu-Version 4, Mitwirkende nur 'Translated by'). Stabiler Teil product-je456k7.",
     "lulu_generated_files": [
       "je456k7_DRAFT_print_interior.pdf",
       "je456k7_DRAFT_print_cover.pdf"
