@@ -262,7 +262,7 @@
       "alt": "Plate XV from the restored edition: a table of mystical alphabets set against Hebrew letters."
     }
   ],
-  "editionImagesCredit": "Original pages: Wellcome Collection, London (b24884431), Public Domain Mark. The pages of this edition are shown from its print files.",
+  "editionImagesCredit": "Original pages: Wellcome Collection, London (b24884431), Public Domain Mark. The pages of this edition are shown from its print files on a digital paper tone; the book is printed on cream paper.",
   "claimPlates": "Historical plates, pentacles and illustrations reproduced from the original 1889 edition.",
   "productSafety": {
     "printer": "Lulu Press, Inc., Durham, North Carolina, USA (print on demand)",
@@ -302,6 +302,9 @@
   ],
   "motif": {
     "small": "plate-09-fig-40-480.webp",
+    "plate": "plate-09.webp",
+    "alt": "Detail of Plate IX: a circular pentacle with a five-pointed star and Hebrew lettering around the rim and between the points.",
+    "caption": "Plate IX, Fig. 40, from the print files. In this edition it is printed about 2¾ in (7 cm) across.",
     "note": "Plate IX, Fig. 40, rendered from the print files (crop only). The same figure is the cover motif."
   },
   "shortTitle": "The Key of Solomon"

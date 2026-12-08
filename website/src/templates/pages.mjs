@@ -92,8 +92,8 @@ export function photoFigure(p, { priority = false, cls = 'photo' } = {}) {
 }
 
 // A page of the edition, shown as a sheet of cream paper.
-function sheet(img, { link = false, caption = true, eager = false } = {}) {
-  const src = img.small ? `src="/assets/${esc(img.small)}" srcset="/assets/${esc(img.small)} 640w, /assets/${esc(img.src)} 1101w" sizes="(min-width: 64rem) 16rem, 70vw"` : `src="/assets/${esc(img.src)}"`;
+function sheet(img, { link = false, caption = true, eager = false, sizes = '(min-width: 64rem) 16rem, 70vw' } = {}) {
+  const src = img.small ? `src="/assets/${esc(img.small)}" srcset="/assets/${esc(img.small)} 640w, /assets/${esc(img.src)} 1101w" sizes="${sizes}"` : `src="/assets/${esc(img.src)}"`;
   const inner = `<img ${src} alt="${esc(img.meta.alt || '')}" width="1101" height="1573"${eager ? '' : ' loading="lazy"'}>`;
   return `<figure class="sheet">${link ? `<a class="sheet-page" href="/assets/${esc(img.src)}">${inner}</a>` : `<span class="sheet-page">${inner}</span>`}${caption && img.meta.caption ? `<figcaption>${esc(img.meta.caption)}</figcaption>` : ''}</figure>`;
 }
@@ -113,6 +113,17 @@ const comparesOf = (b) => (b.editionImages || []).filter((i) => i.meta.kind === 
 const internalFlag = (b) => (b.editionPreview && !b.editionPreview.approved && (b.editionImages || []).length
   ? '<p class="internal-flag" role="note">Internal preview: images from the restored interior are not yet approved for publication and appear only in the local preview build.</p>' : '');
 const credit = (b) => ((b.editionImages || []).length && b.editionImagesCredit ? `<p class="credit">${esc(b.editionImagesCredit)}</p>` : '');
+
+// The plate that carries the cover motif, shown large, and a close detail of one of its figures.
+function featuredPlate(b) {
+  const plates = pagesOf(b).filter((i) => i.meta.kind === 'plate');
+  return plates.find((i) => i.name === b.motif?.plate) || plates[0] || null;
+}
+function detailFigure(b) {
+  const m = b.motif;
+  if (!m?.small || !(b.editionExtras || []).includes(m.small)) return '';
+  return `<figure class="detail"><span class="sheet-page"><img src="/assets/edition/${esc(m.small)}" alt="${esc(m.alt || '')}" width="480" height="480" loading="lazy"></span>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`;
+}
 
 // Before / after: the library scan next to the same page in this edition.
 function compareBlock(b, { limit = 2 } = {}) {
@@ -179,22 +190,22 @@ export function home(ctx, books) {
   </div>
 </section>
 
-<section class="section section--baize" id="first-edition">
+<section class="section" id="first-edition">
   <div class="wrap feature">
     ${title && plate ? `<div class="fan">${sheet(title, { caption: false })}${sheet(plate, { caption: false })}</div>` : `<div>${mainVisual(first, { caption: false })}</div>`}
     <div>
       <span class="label">Our first edition · ${esc(first.originalEdition.place)}, ${esc(first.originalEdition.year)}</span>
       <h2>${esc(first.title)}</h2>
       <p class="lede">${esc(first.pitch || first.shortDescription)}</p>
-      ${factline(first, { price: false }).replace('class="factline"', 'class="factline" style="color:var(--baize-mute)"')}
+      ${factline(first, { price: false })}
       ${first.price.display ? `<p class="feature-price num">${esc(first.price.display)} <small>${first.price.status === 'confirmed' ? 'plus shipping · printed to order' : esc(first.price.label)}</small></p>` : ''}
-      <div class="actions"><a class="btn btn--light" href="${href}">View the edition</a></div>
+      <div class="actions"><a class="btn" href="${href}">View the edition</a></div>
       ${title && plate ? `<p class="credit" style="margin-top:1.5rem">Title page and ${esc(plate.meta.caption || 'a plate')}, from the print files of this edition.</p>${internalFlag(first)}` : ''}
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tint">
   <div class="wrap">
     <div class="section-head"><span class="label">Why our editions</span><h2>The book itself, <em>not a retyping.</em></h2></div>
     <div class="reasons">
@@ -205,7 +216,7 @@ export function home(ctx, books) {
   </div>
 </section>
 
-${compares.length ? `<section class="section section--tint">
+${compares.length ? `<section class="section">
   <div class="wrap split">
     <div>
       <span class="label">Restoration</span>
@@ -218,14 +229,14 @@ ${compares.length ? `<section class="section section--tint">
   </div>
 </section>` : ''}
 
-<section class="section">
+<section class="section section--tint">
   <div class="wrap">
     <div class="section-head"><span class="label">Ordering</span><h2>Printed for you, delivered by Lulu</h2><p class="muted">We make the editions. Lulu, a print-on-demand company, prints each copy, takes payment and ships it.</p></div>
     ${orderingBlock(ctx, first)}
   </div>
 </section>
 
-<section class="section section--tint">
+<section class="section">
   <div class="wrap promise">
     <div>
       <span class="label">The list</span>
@@ -326,8 +337,10 @@ export function product(ctx, b) {
   const photos = b.galleryPhotos || [];
   const slots = photoSlots(ctx, b);
 
+  const feature = featuredPlate(b);
+  const rest = inside.filter((p) => p !== feature);
   const strip = inside.length
-    ? inside.map((p) => sheet(p, { link: true })).join('')
+    ? rest.map((p) => sheet(p, { link: true })).join('')
     : b.preview.map((p) => `<figure class="sheet"><a class="sheet-page" href="/assets/${esc(p.src)}"><img src="/assets/${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="1100" height="1600"></a><figcaption>${esc(p.caption)} · source scan, ${esc(o.year)}</figcaption></figure>`).join('');
   const stripNote = inside.length ? 'Pages as they appear in this edition, taken from its print files. Select one to see it larger.' : b.previewNote;
 
@@ -362,24 +375,22 @@ export function product(ctx, b) {
   </div>
 </section>
 
-${reasons ? `<section class="section section--tint" id="why">
-  <div class="wrap why">
-    <div>
-      <span class="label">Why this edition</span>
-      <h2>${b.whyHeadline || 'The book itself, <em>not a retyping.</em>'}</h2>
-      ${(b.whyText || []).map((t) => `<p class="muted">${esc(t)}</p>`).join('')}
-      ${b.whyAside ? `<p class="aside-note">${esc(b.whyAside)}</p>` : ''}
-    </div>
-    <ul class="checks">${reasons}</ul>
-  </div>
-</section>` : ''}
-
 <section class="section section--baize" id="preview">
   <div class="wrap">
-    <div class="section-head"><span class="label">Look inside</span><h2>${inside.length ? 'Pages and plates of the edition' : 'Preview pages'}</h2><p class="muted">${esc(stripNote)}</p></div>
+    ${feature ? `<div class="plate-feature">
+      <div class="pf-head">
+        <span class="label">Look inside</span>
+        <h2>The plates, <em>as they were printed.</em></h2>
+        <p class="muted">${esc(b.claimPlates || '')} Scan damage is cleaned; no line, letter or seal is redrawn.</p>
+      </div>
+      <div class="pf-plate">${sheet(feature, { link: true, sizes: '(min-width: 56rem) 34rem, 88vw' })}</div>
+      <div class="pf-detail">${detailFigure(b)}</div>
+    </div>
     ${compares.length ? '' : internalFlag(b)}
-    <div class="strip" tabindex="0" role="region" aria-label="Preview pages, scroll sideways">${strip}</div>
-    ${b.claimPlates && inside.length ? `<p class="muted" style="margin-top:2rem">${esc(b.claimPlates)}</p>` : ''}
+    ${rest.length ? `<div class="section-head section-head--sub"><h3>More pages of the edition</h3><p class="muted">${esc(stripNote)}</p></div>
+    <div class="strip strip--${rest.length}" tabindex="0" role="region" aria-label="Preview pages, scroll sideways">${strip}</div>` : ''}` : `<div class="section-head"><span class="label">Look inside</span><h2>Preview pages</h2><p class="muted">${esc(stripNote)}</p></div>
+    ${compares.length ? '' : internalFlag(b)}
+    <div class="strip" tabindex="0" role="region" aria-label="Preview pages, scroll sideways">${strip}</div>`}
     ${credit(b)}
   </div>
 </section>
@@ -400,14 +411,26 @@ ${photos.length || slots ? `<section class="section section--tint" id="printed-b
   </div>
 </section>` : ''}
 
-<section class="section${photos.length || slots ? '' : ' section--tint'}" id="ordering">
+${reasons ? `<section class="section${photos.length || slots ? '' : ' section--tint'}" id="why">
+  <div class="wrap why">
+    <div>
+      <span class="label">Why this edition</span>
+      <h2>${b.whyHeadline || 'The book itself, <em>not a retyping.</em>'}</h2>
+      ${(b.whyText || []).map((t) => `<p class="muted">${esc(t)}</p>`).join('')}
+      ${b.whyAside ? `<p class="aside-note">${esc(b.whyAside)}</p>` : ''}
+    </div>
+    <ul class="checks">${reasons}</ul>
+  </div>
+</section>` : ''}
+
+<section class="section${photos.length || slots ? ' section--tint' : ''}" id="ordering">
   <div class="wrap">
     <div class="section-head"><span class="label">How to order</span><h2>Printed for you, delivered by Lulu</h2></div>
     ${orderingBlock(ctx, b)}
   </div>
 </section>
 
-<section class="section details-section${photos.length || slots ? ' section--tint' : ''}">
+<section class="section details-section${photos.length || slots ? '' : ' section--tint'}">
   <div class="wrap narrow">
     <span class="label">The record</span>
     ${fold('specifications', 'Specifications', `${record(specRows)}${b.specs.some((s) => s.status !== 'confirmed') ? '<p class="muted"><small>Values marked provisional or pending may still change.</small></p>' : ''}`, { openWide: true })}
@@ -435,7 +458,7 @@ ${photos.length || slots ? `<section class="section section--tint" id="printed-b
   </div>
 </section>
 
-<section class="section${photos.length || slots ? '' : ' section--tint'}">
+<section class="section${photos.length || slots ? ' section--tint' : ''}">
   <div class="wrap closing">
     ${b.cover && !b.heroPhoto ? coverFigure(b, { caption: false, alt: false, small: true }) : '<span></span>'}
     <div>
@@ -512,19 +535,12 @@ export function landing(ctx, b) {
   </div>
 </section>
 
-<section class="section section--tint">
-  <div class="wrap why">
-    <div>
-      <span class="label">What you get</span>
-      <h2>${b.whyHeadline || 'The book itself, <em>not a retyping.</em>'}</h2>
-    </div>
-    <ul class="is-list landing-points">${points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  </div>
-</section>
-
 ${inside.length ? `<section class="section section--baize">
   <div class="wrap">
-    <div class="section-head"><span class="label">Look inside</span><h2>Plates of the edition</h2><p class="muted">Plates as they appear in this edition, taken from its print files.</p></div>
+    <div class="plate-head">
+      <div class="section-head"><span class="label">Look inside</span><h2>The plates, <em>as they were printed.</em></h2><p class="muted">${esc(b.claimPlates || 'Plates as they appear in this edition.')} Scan damage is cleaned; no line, letter or seal is redrawn.</p></div>
+      ${detailFigure(b)}
+    </div>
     ${internalFlag(b)}
     <div class="strip strip--3" tabindex="0" role="region" aria-label="Plates, scroll sideways">${inside.map((p) => sheet(p)).join('')}</div>
     ${credit(b)}
@@ -540,13 +556,23 @@ ${compares.length ? `<section class="section">
 </section>` : ''}
 
 <section class="section section--tint">
+  <div class="wrap why">
+    <div>
+      <span class="label">What you get</span>
+      <h2>${b.whyHeadline || 'The book itself, <em>not a retyping.</em>'}</h2>
+    </div>
+    <ul class="is-list landing-points">${points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <div class="section-head"><span class="label">How to order</span><h2>Printed for you, delivered by Lulu</h2></div>
     ${orderingBlock(ctx, b)}
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tint">
   <div class="wrap narrow">
     <span class="label">Is it for you?</span>
     <h2>A book to study, to use and to keep</h2>
