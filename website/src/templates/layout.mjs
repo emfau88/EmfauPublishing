@@ -10,7 +10,7 @@ export const NAV = [
 ];
 const FOOTER_NAV = [...NAV, { href: '/contact/', label: 'Contact' }];
 
-export function layout(ctx, { path, title, description, body, ogImage, ogImageAlt, jsonLd, noindex = false, bare = false, after = '', preloadImage = null }) {
+export function layout(ctx, { path, title, description, body, ogImage, ogImageAlt, jsonLd, noindex = false, bare = false, after = '', preloadImage = null, styles = [], bodyClass = '', themeColor = '#f6f1e7' }) {
   const { config, mode } = ctx;
   const brand = config.brand;
   const fullTitle = path === '/' ? `${brand.name} — ${brand.tagline}` : `${title} — ${brand.name}`;
@@ -38,11 +38,11 @@ export function layout(ctx, { path, title, description, body, ogImage, ogImageAl
 <meta name="description" content="${esc(description)}">
 ${robots}
 ${canonical}
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="${esc(themeColor)}">
 <link rel="icon" href="/assets/brand/${esc(brand.concept)}/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${preloadImage ? `<link rel="preload" as="image" href="${esc(preloadImage.href)}"${preloadImage.srcset ? ` imagesrcset="${esc(preloadImage.srcset)}" imagesizes="${esc(preloadImage.sizes)}"` : ''} fetchpriority="high">` : ''}
-<link rel="stylesheet" href="/styles/main.css">
+<link rel="stylesheet" href="/styles/main.css">${styles.map((s) => `\n<link rel="stylesheet" href="${esc(s)}">`).join('')}
 <meta property="og:type" content="${path.startsWith('/books/') && path !== '/books/' ? 'book' : 'website'}">
 <meta property="og:site_name" content="${esc(brand.name)}">
 <meta property="og:title" content="${esc(title || brand.name)}">
@@ -53,7 +53,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${ctx.analytics?.head || ''}
 <script src="/js/site.js" defer></script>
 </head>
-<body${after ? ' class="has-buybar"' : ''} data-analytics="${ctx.analytics?.enabled ? 'on' : 'off'}">
+<body${[after ? 'has-buybar' : '', bodyClass].filter(Boolean).length ? ` class="${esc([after ? 'has-buybar' : '', bodyClass].filter(Boolean).join(' '))}"` : ''} data-analytics="${ctx.analytics?.enabled ? 'on' : 'off'}">
 <a class="skip" href="#main">Skip to content</a>
 ${notice}
 <header class="site-header">

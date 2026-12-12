@@ -1,0 +1,136 @@
+/* Campaign landing page, dark variant (/go/<slug>/dark/). Loaded only on that page, after main.css.
+   It re-colours the shared components by overriding the tokens of main.css on body.theme-dark;
+   everything prefixed dk- exists only on this page. Removing this file and its route restores the previous state. */
+
+body.theme-dark{
+  --paper:#0b0a08; --paper-2:#11100d; --paper-3:#1b1914;
+  --ink:#f3eee3; --ink-2:#cdc4b4; --ink-3:#a59c8c;
+  --rule:#2c281f; --rule-strong:#5c523f;
+  --rubric:#d6ad62; --rubric-ink:#f0d79b; --rubric-soft:#241d10;
+  --baize:#080806; --baize-2:#14120e; --baize-ink:#efe9dc; --baize-mute:#aaa296; --baize-rule:#2c281f;
+  --night:#050504;
+  --focus:#9cc4ff;
+  --gold:#d6ad62; --gold-2:#f0d79b; --line:rgba(214,173,98,.24);
+  background:var(--paper);color:var(--ink);
+}
+.theme-dark ::selection{background:#5a4a2a;color:#fff}
+.theme-dark .notice{border-bottom:1px solid var(--line)}
+.theme-dark .site-header{border-bottom-color:var(--line)}
+/* the signet is drawn in ink on paper: turn it light, keep its gold */
+.theme-dark .brand img{filter:invert(1) hue-rotate(180deg)}
+.theme-dark .site-footer{border-top:1px solid var(--line)}
+
+/* buttons: gold with dark lettering */
+.theme-dark .btn{background:linear-gradient(#e4be78,#c99845);border-color:#c99845;color:#17130d}
+.theme-dark .btn:hover{background:linear-gradient(#f0d08e,#d6a650);border-color:#d6a650;color:#17130d}
+.theme-dark .btn--ghost,.theme-dark .buybar .btn--ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.theme-dark .btn--ghost:hover,.theme-dark .buybar .btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:#17130d}
+.theme-dark .btn[aria-disabled="true"],.theme-dark .btn:disabled,
+.theme-dark .btn[aria-disabled="true"]:hover,.theme-dark .btn:disabled:hover{background:transparent;color:var(--ink-3);border-color:var(--rule-strong)}
+
+/* price and the one action */
+.theme-dark .buy{background:#11100d;border-color:var(--line);border-top:3px solid var(--gold)}
+.theme-dark .buy-price{color:#f7ddb0}
+.theme-dark .buybar{background:rgba(8,8,6,.96);color:var(--ink);border-top:1px solid var(--line)}
+.theme-dark .buybar-price{color:var(--ink-2)}
+
+/* pages of the edition stay cream sheets on the dark ground */
+.theme-dark .sheet-page{box-shadow:0 30px 60px -30px #000}
+.theme-dark .ba-tag{background:#f3eee3;color:#17130d}
+.theme-dark .ba-tag--after{background:var(--gold);color:#17130d}
+.theme-dark .limitation{color:var(--ink-3)}
+
+/* ------------------------------------------------------------------- hero */
+.dk-hero{position:relative;overflow:hidden;padding-block:var(--s3) var(--s5)}
+.dk-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 55% at 78% 40%,rgba(214,173,98,.17),transparent 70%),linear-gradient(90deg,#070705,#0e0d0a 56%,#080806);pointer-events:none}
+.dk-hero .wrap{position:relative}
+.dk-hero-grid{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"v t" "b b" "c c" "f f";gap:var(--s3);align-items:center}
+.dk-v{grid-area:v}.dk-t{grid-area:t}.dk-c{grid-area:c}.dk-f{grid-area:f}.dk-b{grid-area:b;min-width:0}
+.dk-t .label{font-size:.7rem;letter-spacing:.13em}
+.dk-title{font-size:clamp(1.9rem,7.6vw,2.9rem);line-height:1;letter-spacing:-.02em;margin:.5rem 0 0}
+.dk-title .sub{display:block;font-style:italic;font-size:.5em;line-height:1.22;letter-spacing:0;color:var(--gold-2);margin-top:.6rem}
+.dk-v .book-obj>img{box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.dk-v .book-stage::before{content:"";position:absolute;inset:-14% -22%;background:radial-gradient(closest-side,rgba(214,173,98,.2),transparent);z-index:0;pointer-events:none}
+.dk-v figcaption{color:var(--ink-3)}
+.dk-note{font-size:.85rem;color:var(--ink-3);margin:.6rem 0 0}
+.dk-c .lede{color:#ded4c3;max-width:38rem;margin:0}
+.dk-facts{list-style:none;margin:0;padding:0;max-width:none;display:grid;gap:.55rem 1.5rem;font-size:1.02rem;color:var(--ink-2)}
+.dk-facts li{margin:0;padding-left:1.35rem;position:relative}
+.dk-facts li::before{content:"";position:absolute;left:.12rem;top:.55em;width:.42rem;height:.42rem;border:1px solid var(--gold);transform:rotate(45deg)}
+@media (min-width:36rem){.dk-facts{grid-template-columns:1fr 1fr}}
+@media (max-width:55.99rem){.dk-v .book-stage{--bw:clamp(6.5rem,29vw,10rem)}.dk-v .book{gap:0}.dk-v figcaption{display:none}}
+@media (min-width:56rem){
+  .dk-hero{padding-block:var(--s4) var(--s6)}
+  .dk-hero-grid{grid-template-columns:1.08fr .92fr;grid-template-areas:"t v" "c v" "b v" "f v";grid-template-rows:auto auto auto 1fr;gap:var(--s3) var(--s6);align-items:start}
+  .dk-v{align-self:center;display:grid;place-items:center;padding-block:var(--s3)}
+  .dk-t .label{font-size:.8rem;letter-spacing:.17em}
+  .dk-title{font-size:clamp(3.2rem,5.2vw,4.8rem);line-height:.95;margin-top:.8rem}
+  .dk-title .sub{font-size:.4em;margin-top:1.1rem;max-width:34rem}
+  .dk-b{max-width:34rem}
+  .dk-note{display:none}
+}
+
+/* ---------------------------------------------------------------- strips */
+.dk-mantra{border-block:1px solid var(--line);background:#0d0d0a}
+.dk-strip{border-bottom:1px solid var(--line);background:#080806}
+.dk-mantra ul,.dk-strip ul{list-style:none;margin-block:0;padding:1rem 0;max-width:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem 0;font:500 .8rem/1.4 var(--serif);font-feature-settings:"lnum";letter-spacing:.2em;text-transform:uppercase;color:#cabda6}
+.dk-strip ul{padding:.75rem 0;font-size:.72rem;letter-spacing:.12em;color:var(--ink-3)}
+.dk-mantra li,.dk-strip li{margin:0;display:flex;align-items:center}
+.dk-mantra li+li::before,.dk-strip li+li::before{content:"◆";color:var(--gold);font-size:.55em;margin-inline:1.1rem;letter-spacing:0}
+.dk-strip li+li::before{content:"•";font-size:1em;margin-inline:.8rem}
+@media (max-width:30rem){.dk-mantra ul{font-size:.66rem;letter-spacing:.12em}.dk-mantra li+li::before{margin-inline:.55rem}.dk-strip ul{flex-direction:column;align-items:center}.dk-strip li+li::before{display:none}}
+
+/* ----------------------------------------------------- the book as object */
+.dk-hold-visual .fan{max-width:34rem;margin-inline:auto}
+.dk-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.5rem;margin:var(--s3) 0 0;padding:0;max-width:34rem}
+.dk-specs div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid var(--line);padding-top:.75rem}
+.dk-specs dd{margin:0;font-size:1.3rem;line-height:1.2;color:#f2ddb6;font-feature-settings:"lnum"}
+.dk-specs dt{font:500 .7rem/1.5 var(--serif);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-top:.2rem}
+
+/* ------------------------------------------------ inside: a sheet of paper */
+.dk-paper{
+  --paper:#efe5d3; --paper-2:#e5d7bd; --paper-3:#dccdb0;
+  --ink:#1a1712; --ink-2:#4d4539; --ink-3:#5f5547;
+  --rule:#cdbf9f; --rule-strong:#9d8c68;
+  --rubric:#6f4e19; --rubric-ink:#573b10;
+  --focus:#1f4f8f;
+  background:linear-gradient(#efe5d3,#e5d7bd);color:var(--ink);
+}
+.theme-dark .dk-paper .sheet-page{box-shadow:var(--shadow-sheet)}
+.dk-paper .section-head{max-width:44rem}
+.dk-paper .section-head p{margin-top:.4rem}
+
+/* ----------------------------------------------------------------- history */
+.dk-quote{margin:0;padding:0}
+.dk-quote p{font-size:clamp(1.9rem,4.2vw,3.3rem);line-height:1.08;letter-spacing:-.01em;color:#f1e1c2;margin:0;max-width:none;text-wrap:balance}
+.dk-quote footer{font:500 .78rem/1.4 var(--serif);font-feature-settings:"lnum";letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-top:1px solid var(--line);padding-top:.9rem;margin-top:1.4rem}
+.dk-history .limitation{border-left:2px solid var(--gold);padding-left:1rem;color:var(--ink-2)}
+.dk-history .sources{margin-top:var(--s3)}
+
+/* ------------------------------------------------------------- comparison */
+.dk-compare{display:grid;gap:var(--s4)}
+@media (min-width:64rem){.dk-compare{grid-template-columns:.8fr 1.2fr;gap:var(--s6);align-items:start}}
+.dk-table{border:1px solid var(--line);background:#0d0d0a;font-size:1.02rem;line-height:1.4}
+.dk-table th,.dk-table td{padding:.95rem 1.05rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.dk-table tbody tr:last-child th,.dk-table tbody tr:last-child td{border-bottom:0}
+.dk-table thead th{background:#14120e;color:var(--gold-2);font-size:.72rem}
+.dk-table tbody th{font:500 1.05rem/1.35 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink);width:28%}
+.dk-table td.here{color:#ecd49e}
+.dk-table td.check{color:var(--ink-2)}
+.dk-compare-note{font-size:.9rem;line-height:1.5;color:var(--ink-3);margin:1rem 0 0;max-width:none}
+@media (max-width:43.99rem){
+  .dk-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .dk-table,.dk-table tbody,.dk-table tr,.dk-table tbody th,.dk-table td{display:block;width:auto}
+  .dk-table tr{padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .dk-table tbody tr:last-child{border-bottom:0}
+  .dk-table tbody th,.dk-table td{border:0;padding:.3rem 1rem}
+  .dk-table tbody th{font-size:1.2rem}
+  .dk-table td::before{content:attr(data-label);display:block;font:500 .68rem/1.5 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+}
+
+/* ------------------------------------------------------------ closing call */
+.dk-final{text-align:center;background:radial-gradient(circle at 50% 42%,rgba(214,173,98,.1),transparent 36%),var(--paper)}
+.dk-final h2{max-width:48rem;margin-inline:auto}
+.dk-final p{margin-inline:auto}
+.dk-final-buy{max-width:30rem;margin:var(--s4) auto var(--s2);text-align:left}
+.dk-more{font-size:1rem}

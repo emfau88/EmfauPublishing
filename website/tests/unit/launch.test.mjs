@@ -36,6 +36,34 @@ test('campaign landing page: exists, noindex, no main nav, purchase still locked
   assert.ok(!read(r, 'sitemap.xml').includes('/go/'), 'landing page not in sitemap');
 });
 
+test('dark campaign page: an additional page next to the light one, same locks, own stylesheet', () => {
+  const c = cfg(); c.site = { ...c.site, launchReady: true, baseUrl: 'https://example.test' };
+  const r = build({ out: out(), env: emptyEnv, configOverride: c });
+  const dark = read(r, 'go/key-of-solomon-1889/dark/index.html');
+  const light = read(r, 'go/key-of-solomon-1889/index.html');
+  // the light page is untouched by the dark one
+  assert.ok(light.includes('data-landing="key-of-solomon-1889"') && !light.includes('landing-dark.css') && !light.includes('theme-dark'));
+  assert.ok(!read(r, 'index.html').includes('landing-dark.css'), 'the dark stylesheet is loaded on the dark page only');
+  // same rules as the light campaign page
+  assert.ok(dark.includes('noindex'));
+  assert.ok(!dark.includes('aria-label="Main"'), 'no main navigation');
+  assert.ok(dark.includes('data-landing="key-of-solomon-1889"') && dark.includes('data-variant="dark"'));
+  assert.ok(dark.includes('href="/styles/landing-dark.css"') && dark.includes('theme-dark'));
+  assert.ok(existsSync(join(r.outDir, 'styles/landing-dark.css')));
+  assert.ok(dark.includes('aria-disabled="true"'), 'purchase stays locked');
+  assert.ok(!/href="https:\/\/(www\.)?lulu\.com/.test(dark));
+  assert.ok(dark.includes('refers solely to the original edition of 1889'));
+  assert.ok(dark.includes('Not a photograph of a printed copy'), 'cover mock-up labelled as digital');
+  assert.ok(dark.includes('/legal/imprint/'), 'legal links stay on the page');
+  assert.ok(!read(r, 'sitemap.xml').includes('/go/'), 'not in the sitemap');
+  // honest wording: none of the claims of the earlier one-page site
+  for (const bad of [/free (u\.s\. )?shipping/i, /launch price/i, /near original size/i, /bestsell/i]) {
+    assert.ok(!bad.test(dark), `forbidden wording on the dark page: ${bad}`);
+  }
+  // no brand name hard-coded in the template
+  assert.ok(!/emfau/i.test(readFileSync(new URL('../../src/templates/landing-dark.mjs', import.meta.url), 'utf8')));
+});
+
 test('no claim of a passed physical inspection anywhere in the public build; no print PDFs', () => {
   const r = build({ out: out(), env: { EMFAU_COMMERCE_DIR: '/mnt/project-files/emfau/commerce', EMFAU_BOOK_DIR: '/nonexistent' } });
   const files = walk(r.outDir);
@@ -117,6 +145,8 @@ test('Agent 02 live hand-off (status "live") + matching facts + owner approval e
   writeFileSync(join(tmp, 'approvals.json'), JSON.stringify({ 'key-of-solomon-1889': { purchase_link_approved: true, approved_by: 'TEST', approved_at: '2026-12-05', sales_config_revision: 'S-live', product_facts_revision: 'F-live' } }));
   const open = build({ out: out(), env, approvalsPath: join(tmp, 'approvals.json') });
   assert.equal(open.books[0].purchase.enabled, true);
+  assert.ok(read(open, 'go/key-of-solomon-1889/dark/index.html').includes(`href="${url}"`), 'dark page carries the released Lulu link');
+  assert.ok(!read(locked, 'go/key-of-solomon-1889/dark/index.html').includes(url), 'dark page: no Lulu link without approval');
   const html = read(open, 'go/key-of-solomon-1889/index.html');
   assert.ok(html.includes(`href="${url}"`) && html.includes('data-track="outbound_lulu"'));
 });
@@ -138,7 +168,7 @@ test('V2: no stale "in preparation" wording once the title is on sale; digital c
   assert.ok(!/in preparation/i.test(cat), 'catalogue must not say "in preparation" for a title that is on sale');
   assert.ok(cat.includes('One title, printed to order.'));
   assert.ok(!read(r, 'ordering/index.html').includes('No title can be ordered yet'));
-  for (const p of ['index.html', 'books/key-of-solomon-1889/index.html', 'go/key-of-solomon-1889/index.html']) {
+  for (const p of ['index.html', 'books/key-of-solomon-1889/index.html', 'go/key-of-solomon-1889/index.html', 'go/key-of-solomon-1889/dark/index.html']) {
     assert.ok(read(r, p).includes('Not a photograph of a printed copy'), `${p}: cover mock-up must be labelled as digital`);
     assert.ok(!/near original size|limited edition of|bestsell/i.test(read(r, p).replace(/Limited edition of 500 numbered copies \(1889 printing only\)/g, '')), `${p}: forbidden claim`);
   }
