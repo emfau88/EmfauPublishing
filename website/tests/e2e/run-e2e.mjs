@@ -100,7 +100,7 @@ try {
     if (gal.shown.join() !== 'page' || gal.current !== '2' || gal.path !== '/books/key-of-solomon-1889/') fail(`${width} gallery switch ${JSON.stringify(gal)}`);
 
     // Order bar: hidden while the buy box is in view, shown once it is scrolled away. Price is on it.
-    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/']) {
+    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/', '/go/key-of-solomon-1889/dark/']) {
       await page.goto(BASE + route, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.getElementById('buy').scrollIntoView({ block: 'center' }));
       await page.waitForTimeout(350);
@@ -112,7 +112,7 @@ try {
     }
 
     // The order bar must not cover content: small enough, never over a buy box, page end and focused elements stay clear of it.
-    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/']) {
+    for (const route of ['/books/key-of-solomon-1889/', '/go/key-of-solomon-1889/', '/go/key-of-solomon-1889/dark/']) {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
       await page.goto(BASE + route, { waitUntil: 'networkidle' });
       const vh = width < 600 ? 844 : 900;
@@ -150,14 +150,16 @@ try {
         if (f.on && !f.inBar && f.bottom - f.top < vh / 2 && f.bottom > f.barTop + 1 && f.top < f.barTop + 200) { hiddenFocus++; console.log(`    focus behind bar: "${f.label}"`); }
       }
       if (hiddenFocus) fail(`${width} ${route} ${hiddenFocus} of ${count} focused elements hidden behind order bar`);
-      if (width === 390) { await page.evaluate(() => window.scrollTo(0, 2600)); await page.waitForTimeout(400); await page.screenshot({ path: join(SHOTS, `orderbar-${route.startsWith('/go') ? 'landing' : 'product'}-390.jpg`), type: 'jpeg', quality: 78 }); }
+      if (width === 390) { await page.evaluate(() => window.scrollTo(0, 2600)); await page.waitForTimeout(400); await page.screenshot({ path: join(SHOTS, `orderbar-${route.endsWith('/dark/') ? 'landing-dark' : route.startsWith('/go') ? 'landing' : 'product'}-390.jpg`), type: 'jpeg', quality: 78 }); }
     }
 
     // First screen: the campaign page shows the price without scrolling; home shows its main action.
     await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
-    await page.goto(BASE + '/go/key-of-solomon-1889/', { waitUntil: 'networkidle' });
-    const priceBottom = await page.evaluate(() => document.querySelector('#buy .buy-price').getBoundingClientRect().bottom);
-    if (priceBottom > (width < 600 ? 844 : 900)) fail(`${width} landing: price below the first screen (${Math.round(priceBottom)}px)`);
+    for (const route of ['/go/key-of-solomon-1889/', '/go/key-of-solomon-1889/dark/']) {
+      await page.goto(BASE + route, { waitUntil: 'networkidle' });
+      const priceBottom = await page.evaluate(() => document.querySelector('#buy .buy-price').getBoundingClientRect().bottom);
+      if (priceBottom > (width < 600 ? 844 : 900)) fail(`${width} ${route}: price below the first screen (${Math.round(priceBottom)}px)`);
+    }
     await page.goto(BASE + '/', { waitUntil: 'networkidle' });
     const ctaBottom = await page.evaluate(() => document.querySelector('.hero .btn').getBoundingClientRect().bottom);
     if (ctaBottom > (width < 600 ? 844 : 900)) fail(`${width} home: main action below the first screen (${Math.round(ctaBottom)}px)`);
