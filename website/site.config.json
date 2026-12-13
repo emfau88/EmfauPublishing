@@ -1,5 +1,5 @@
 {
-  "$comment": "Central site configuration. The brand name is provisional (owner decision pending; Rushlight shelved 05.12.2026, favourites Emfau Editions / Press / Publishing). Change brand.* here; no template hard-codes the name.",
+  "$comment": "Central site configuration. Brand name decided by the owner on 13.12.2026: Emfau Editions (see brand-decision.md; no legal clearance). Change brand.* here; no template hard-codes the name.",
   "brand": {
     "concept": "emfau",
     "name": "Emfau Editions",
@@ -9,7 +9,7 @@
     "description": "An independent press reproducing significant historical books as carefully documented physical editions.",
     "operator": "Emfau Works",
     "country": "Germany",
-    "status": "provisional"
+    "status": "decided"
   },
   "contact": {
     "email": null,

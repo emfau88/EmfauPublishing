@@ -151,3 +151,28 @@ Weiterhin keine rechtliche Freigabe. Abfragen über den Browser auf dem Rechner 
 - USA und international: nach diesen beiden Abfragen kein identisches Zeichen.
 
 **Empfohlene Reihenfolge:** (1) Eigentümer klärt, ob eine Verbindung zur EMFAU GmbH besteht. (2) Wenn nicht: vor Domainkauf und Markenanmeldung eine anwaltliche Ersteinschätzung zur Branchennähe einholen. (3) Bis dahin bleibt der Name im Build austauschbar (`site.config.json`).
+
+
+## Entscheidung des Eigentümers (13.12.2026)
+
+**Der Verlag heißt Emfau Editions.** Auf dem Cover und im Impressum bleibt Emfau Works als Träger. Am Build ändert sich nichts.
+
+Angaben des Eigentümers (12. und 13.12.2026):
+- Keine Verbindung zur EMFAU GmbH, Rostock.
+- Emfau Works ist ein Einzelunternehmen mit Schwerpunkt Softwareentwicklung, kein Textildruck.
+
+Einordnung (Einschätzung, keine Rechtsberatung, keine anwaltliche Prüfung):
+- Der Zusatz „Works“ gegenüber „GmbH“ unterscheidet rechtlich kaum; verglichen wird der prägende Teil „Emfau“.
+- Entscheidend ist der Branchenabstand. Software und Textildruck liegen weit auseinander. Buchverlag und Textildruck liegen ebenfalls deutlich auseinander; Nähe entsteht nur über „Druck“, „Versand“ und „Werbung“ im Unternehmensgegenstand der GmbH. Es bleibt ein Restrisiko, das der Eigentümer bewusst in Kauf nimmt.
+
+Vorsichtsregeln, solange keine anwaltliche Einschätzung vorliegt:
+1. Keine Textilien und kein Merchandise unter dem Namen Emfau anbieten.
+2. Keine Markenanmeldung „Emfau“.
+3. Hauptadresse emfaueditions.com (emfau.de ist vergeben).
+
+Domainstand laut Verisign-RDAP am 13.12.2026: emfaueditions.com, emfau.com und emfaupress.com nicht registriert. Den Kauf macht der Eigentümer selbst.
+
+Geprüfte und nicht gewählte Alternativen (Registersuchen vom 12.12.2026):
+- **Platemark Editions:** keine Treffer für „platemark“ bei USPTO, EUIPO, WIPO Global Brand Database und DPMAregister; platemarkeditions.com und platemarkpress.com nicht registriert. Nicht geprüft: „plate mark“ in zwei Wörtern. Bleibt die Ausweichlösung, falls der Name doch gewechselt werden muss.
+- **Exemplar Editions:** verworfen. USPTO führt eine eingetragene Marke EXEMPLAR in Klasse 16 und viele weitere eingetragene EXEMPLAR-Marken.
+- **Fair Copy Editions:** schwächer, es gibt eine wissenschaftliche Transkriptionssoftware namens FairCopy.
