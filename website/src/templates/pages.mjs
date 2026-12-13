@@ -91,6 +91,17 @@ export function photoFigure(p, { priority = false, cls = 'photo' } = {}) {
     </figure>`;
 }
 
+// ---------------------------------------------------------------- digital illustrations (placeholders until photographs exist)
+// Generated pictures of the book as an object. They are never shown as photographs: every one carries a visible tag
+// and the fixed note from the content file, and they disappear as soon as an approved photograph of a printed copy exists.
+export const illustrationsOf = (b) => ((b.photos || []).some((p) => !p.internal) ? [] : (b.illustrations || []));
+export function illustrationFigure(b, i, { sizes = '(min-width: 56rem) 40rem, 92vw' } = {}) {
+  return `<figure class="illus">
+      <span class="illus-frame"><span class="illus-tag">Digital illustration</span><img src="/assets/illustration/${esc(i.file)}"${i.small ? ` srcset="/assets/illustration/${esc(i.small)} ${i.smallWidth}w, /assets/illustration/${esc(i.file)} ${i.width}w" sizes="${sizes}"` : ''} alt="${esc(i.alt)}" width="${i.width}" height="${i.height}" loading="lazy"></span>
+      <figcaption>${esc(b.illustrationNote)}</figcaption>
+    </figure>`;
+}
+
 // A page of the edition, shown as a sheet of cream paper.
 export function sheet(img, { link = false, caption = true, eager = false, sizes = '(min-width: 64rem) 16rem, 70vw' } = {}) {
   const src = img.small ? `src="/assets/${esc(img.small)}" srcset="/assets/${esc(img.small)} 640w, /assets/${esc(img.src)} 1101w" sizes="${sizes}"` : `src="/assets/${esc(img.src)}"`;
@@ -176,30 +187,54 @@ export function home(ctx, books) {
   const plate = pages.find((i) => i.meta.kind === 'plate' && /15/.test(i.name)) || pages.find((i) => i.meta.kind === 'plate');
   const compares = comparesOf(first);
   const href = `/books/${esc(first.slug)}/`;
+  const glance = first.campaign ? `/go/${esc(first.slug)}/dark/` : null;
+  const illus = illustrationsOf(first);
+  const priceLine = first.price.display ? `<p class="feature-price num">${esc(first.price.display)} <small>${first.price.status === 'confirmed' ? 'plus shipping · printed to order' : esc(first.price.label)}</small></p>` : '';
+  // The home page leads with the book: what it is, what it costs, one action. The press introduces itself right below.
   return `
-<section class="hero">
+<section class="hero hero--book">
   ${first.motif && first.editionPreview ? `<img class="hero-art" src="/assets/edition/${esc(first.motif.small)}" alt="" width="480" height="480">` : ''}
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="label label--rubric">Restored facsimile editions</span>
-      <h1>${esc(t1)}${t2 ? ` <em>${esc(t2)}</em>` : ''}</h1>
-      <p class="lede">We restore landmark historical books page by page from documented originals and print them as hardcovers made to be read, shelved and kept.</p>
-      <div class="actions"><a class="btn" href="${href}">See ${esc(first.shortTitle || first.title)}</a> <a class="textlink" href="/edition-standards/">How we restore a book</a></div>
+      <span class="label label--rubric">${esc(first.editionLine)}</span>
+      <h1>${esc(first.title)}</h1>
+      <p class="lede">${esc(first.campaign?.tagline || first.shortDescription)}</p>
+      ${factline(first, { price: false })}
+      ${priceLine}
+      <div class="actions"><a class="btn" href="${href}">View the edition</a>${glance ? ` <a class="textlink" href="${glance}">The edition at a glance</a>` : ''}</div>
     </div>
     <div class="hero-visual"><a href="${href}" style="text-decoration:none">${mainVisual(first, { priority: true })}</a></div>
   </div>
 </section>
 
-<section class="section" id="first-edition">
+<section class="press-band">
+  <div class="wrap">
+    <p class="press-line">${esc(t1)}${t2 ? ` <em>${esc(t2)}</em>` : ''}</p>
+    <div>
+      <p>${esc(brand.name)} restores landmark historical books page by page from documented originals and prints them as hardcovers made to be read, shelved and kept.</p>
+      <p><a class="textlink" href="/edition-standards/">How we restore a book</a></p>
+    </div>
+  </div>
+</section>
+
+${illus.length ? `<section class="section" id="in-the-hand">
+  <div class="wrap">
+    <div class="section-head"><span class="label">The book as an object</span><h2>Made for the shelf and the desk, <em>not the browser tab.</em></h2>
+    <p class="muted">${esc(shortFormat(first) || 'A')} hardcover with a matte black case wrap and cream, uncoated paper. Each copy is printed and bound for the reader who ordered it.</p></div>
+    <div class="illus-grid illus-grid--${illus.length > 1 ? 'pair' : 'one'}">${illus.slice(0, 2).map((i) => illustrationFigure(first, i)).join('')}</div>
+    <p class="credit">The pictures above are digital illustrations generated from the cover artwork, not photographs. Photographs of a printed copy will take their place.</p>
+  </div>
+</section>` : ''}
+
+<section class="section${illus.length ? ' section--tint' : ''}" id="first-edition">
   <div class="wrap feature">
     ${title && plate ? `<div class="fan">${sheet(title, { caption: false })}${sheet(plate, { caption: false })}</div>` : `<div>${mainVisual(first, { caption: false })}</div>`}
     <div>
-      <span class="label">Our first edition · ${esc(first.originalEdition.place)}, ${esc(first.originalEdition.year)}</span>
-      <h2>${esc(first.title)}</h2>
+      <span class="label">Inside the edition · ${esc(first.originalEdition.place)}, ${esc(first.originalEdition.year)}</span>
+      <h2>The ${esc(first.originalEdition.year)} pages, <em>as they were printed.</em></h2>
       <p class="lede">${esc(first.pitch || first.shortDescription)}</p>
-      ${factline(first, { price: false })}
-      ${first.price.display ? `<p class="feature-price num">${esc(first.price.display)} <small>${first.price.status === 'confirmed' ? 'plus shipping · printed to order' : esc(first.price.label)}</small></p>` : ''}
-      <div class="actions"><a class="btn" href="${href}">View the edition</a></div>
+      ${first.claimPlates ? `<p class="muted">${esc(first.claimPlates)}</p>` : ''}
+      <div class="actions"><a class="btn btn--ghost" href="${href}#preview">See the pages and plates</a></div>
       ${title && plate ? `<p class="credit" style="margin-top:1.5rem">Title page and ${esc(plate.meta.caption || 'a plate')}, from the print files of this edition.</p>${internalFlag(first)}` : ''}
     </div>
   </div>
@@ -254,6 +289,19 @@ ${compares.length ? `<section class="section">
         <li>Show generated images as photographs of a book.</li>
         <li>Re-type, modernise or redraw a historical page.</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint home-close">
+  <div class="wrap closing">
+    ${first.cover && !first.heroPhoto ? coverFigure(first, { caption: false, alt: false, small: true }) : '<span></span>'}
+    <div>
+      <span class="label">${esc(first.editionLine)}</span>
+      <h2>${esc(first.title)}</h2>
+      ${factline(first, { price: false })}
+      ${priceLine}
+      <div class="actions"><a class="btn" href="${href}">View the edition</a> <a class="textlink" href="/ordering/">How ordering works</a></div>
     </div>
   </div>
 </section>`;

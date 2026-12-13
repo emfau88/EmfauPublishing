@@ -103,3 +103,30 @@ test('no unapproved photo file is tracked in git (repository is public)', () => 
     assert.ok(s && isApproved(s), `${f} is committed but not an approved slot`);
   }
 });
+
+test('digital illustrations: always tagged and captioned as illustrations, never in the photo system, gone once a real photo is approved', () => {
+  const r = build({ out: mkdtempSync(join(tmpdir(), 'il-')) });
+  const home = readFileSync(join(r.outDir, 'index.html'), 'utf8');
+  const dark = readFileSync(join(r.outDir, `go/${ID}/dark/index.html`), 'utf8');
+  for (const [name, html] of [['home', home], ['dark campaign page', dark]]) {
+    const shown = (html.match(/<img src="\/assets\/illustration\//g) || []).length;
+    assert.ok(shown > 0, `${name}: shows an illustration`);
+    assert.equal((html.match(/class="illus-tag">Digital illustration</g) || []).length, shown, `${name}: every illustration carries the visible tag`);
+    assert.equal((html.match(/<figcaption>Digital illustration of the edition\. Not a photograph of a printed copy\.<\/figcaption>/g) || []).length, shown, `${name}: every illustration carries the caption`);
+    assert.ok(!/Photograph of the printed/.test(html), `${name}: nothing is called a photograph`);
+    for (const m of html.matchAll(/\/assets\/illustration\/([a-z0-9-]+\.webp)/g)) assert.ok(existsSync(join(r.outDir, 'assets/illustration', m[1])), `${m[1]} is shipped`);
+  }
+  assert.ok(home.includes('Show generated images as photographs of a book.'), 'the promise on the home page stands');
+  assert.ok(!existsSync(join(r.outDir, 'assets/photos')), 'illustrations do not go through the photo system');
+  // source files: registered, and only the ones the content file names
+  const named = JSON.parse(readFileSync(join(ROOT, 'content/books', `${ID}.json`), 'utf8')).illustrations.flatMap((i) => [i.file, i.small]).sort();
+  assert.deepEqual(readdirSync(join(ROOT, 'src/assets/illustration')).sort(), named);
+  const register = readFileSync(join(ROOT, 'assets-register.md'), 'utf8');
+  for (const f of named.filter((n) => !/-\d+\.webp$/.test(n))) assert.ok(register.includes(f.replace(/\.webp$/, '')), `${f} is in the asset register`);
+
+  // one approved photograph of a printed copy: the illustrations are gone everywhere
+  const env = { EMFAU_PHOTOS_DIR: setup([slot({ id: 'hero', role: 'hero', file: 'hero.png', ...OK }), slot({ id: 'open', file: 'open.png', ...OK })]) };
+  const real = build({ out: mkdtempSync(join(tmpdir(), 'ir-')), env });
+  for (const p of ['index.html', `go/${ID}/dark/index.html`, `books/${ID}/index.html`]) assert.ok(!/assets\/illustration\/|illus-tag|Digital illustration/.test(readFileSync(join(real.outDir, p), 'utf8')), `${p}: no illustration next to real photographs`);
+  assert.ok(!existsSync(join(real.outDir, 'assets/illustration')));
+});

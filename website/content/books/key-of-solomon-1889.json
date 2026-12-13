@@ -369,5 +369,26 @@
     ],
     "compareNote": "Other editions may meet some or all of these points. This is a checklist, not a verdict on any particular book.",
     "closingHeadline": "Put the 1889 edition <em>back on the shelf.</em>"
-  }
+  },
+  "illustrationNote": "Digital illustration of the edition. Not a photograph of a printed copy.",
+  "illustrations": [
+    {
+      "id": "desk",
+      "file": "key-of-solomon-1889-desk.webp",
+      "small": "key-of-solomon-1889-desk-768.webp",
+      "width": 1536,
+      "height": 1024,
+      "smallWidth": 768,
+      "alt": "Illustration: the closed hardcover lying on a wooden desk beside a pencil and a blank sheet of paper. Black cover with a gold double frame, the title and a pentacle."
+    },
+    {
+      "id": "hand",
+      "file": "key-of-solomon-1889-hand.webp",
+      "small": "key-of-solomon-1889-hand-540.webp",
+      "width": 1000,
+      "height": 1250,
+      "smallWidth": 540,
+      "alt": "Illustration: a hand holding the closed hardcover upright, front cover facing the viewer."
+    }
+  ]
 }
