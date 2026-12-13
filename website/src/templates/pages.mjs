@@ -12,8 +12,8 @@ const STATUS_TEXT = {
 
 const TAG = { provisional: 'Provisional', pending: 'Pending', confirmed: 'Confirmed' };
 
-const spec = (b, key) => b.specs.find((x) => x.key === key)?.value || null;
-const shortFormat = (b) => (spec(b, 'format') || '').replace(/\s*\(.*\)$/, '') || null;
+export const spec = (b, key) => b.specs.find((x) => x.key === key)?.value || null;
+export const shortFormat = (b) => (spec(b, 'format') || '').replace(/\s*\(.*\)$/, '') || null;
 
 function statusPill(book) {
   const cls = book.availability === 'available' ? ' status--available' : '';
@@ -92,7 +92,7 @@ export function photoFigure(p, { priority = false, cls = 'photo' } = {}) {
 }
 
 // A page of the edition, shown as a sheet of cream paper.
-function sheet(img, { link = false, caption = true, eager = false, sizes = '(min-width: 64rem) 16rem, 70vw' } = {}) {
+export function sheet(img, { link = false, caption = true, eager = false, sizes = '(min-width: 64rem) 16rem, 70vw' } = {}) {
   const src = img.small ? `src="/assets/${esc(img.small)}" srcset="/assets/${esc(img.small)} 640w, /assets/${esc(img.src)} 1101w" sizes="${sizes}"` : `src="/assets/${esc(img.src)}"`;
   const inner = `<img ${src} alt="${esc(img.meta.alt || '')}" width="1101" height="1573"${eager ? '' : ' loading="lazy"'}>`;
   return `<figure class="sheet">${link ? `<a class="sheet-page" href="/assets/${esc(img.src)}">${inner}</a>` : `<span class="sheet-page">${inner}</span>`}${caption && img.meta.caption ? `<figcaption>${esc(img.meta.caption)}</figcaption>` : ''}</figure>`;
@@ -102,31 +102,31 @@ function plainVisual(b, { priority = false } = {}) {
   return `<figure class="sheet"><span class="sheet-page"><img src="/assets/${esc(b.heroImage)}" alt="${esc(b.heroImageAlt)}" width="1083" height="1600"${priority ? ' fetchpriority="high"' : ' loading="lazy"'}></span><figcaption>${esc(b.coverNote)}</figcaption></figure>`;
 }
 
-function mainVisual(b, opts = {}) {
+export function mainVisual(b, opts = {}) {
   if (b.heroPhoto) return photoFigure(b.heroPhoto, { priority: opts.priority });
   if (b.cover) return coverFigure(b, opts);
   return plainVisual(b, opts);
 }
 
-const pagesOf = (b) => (b.editionImages || []).filter((i) => i.meta.kind === 'page' || i.meta.kind === 'plate');
-const comparesOf = (b) => (b.editionImages || []).filter((i) => i.meta.kind === 'compare');
-const internalFlag = (b) => (b.editionPreview && !b.editionPreview.approved && (b.editionImages || []).length
+export const pagesOf = (b) => (b.editionImages || []).filter((i) => i.meta.kind === 'page' || i.meta.kind === 'plate');
+export const comparesOf = (b) => (b.editionImages || []).filter((i) => i.meta.kind === 'compare');
+export const internalFlag = (b) => (b.editionPreview && !b.editionPreview.approved && (b.editionImages || []).length
   ? '<p class="internal-flag" role="note">Internal preview: images from the restored interior are not yet approved for publication and appear only in the local preview build.</p>' : '');
-const credit = (b) => ((b.editionImages || []).length && b.editionImagesCredit ? `<p class="credit">${esc(b.editionImagesCredit)}</p>` : '');
+export const credit = (b) => ((b.editionImages || []).length && b.editionImagesCredit ? `<p class="credit">${esc(b.editionImagesCredit)}</p>` : '');
 
 // The plate that carries the cover motif, shown large, and a close detail of one of its figures.
 function featuredPlate(b) {
   const plates = pagesOf(b).filter((i) => i.meta.kind === 'plate');
   return plates.find((i) => i.name === b.motif?.plate) || plates[0] || null;
 }
-function detailFigure(b) {
+export function detailFigure(b) {
   const m = b.motif;
   if (!m?.small || !(b.editionExtras || []).includes(m.small)) return '';
   return `<figure class="detail"><span class="sheet-page"><img src="/assets/edition/${esc(m.small)}" alt="${esc(m.alt || '')}" width="480" height="480" loading="lazy"></span>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`;
 }
 
 // Before / after: the library scan next to the same page in this edition.
-function compareBlock(b, { limit = 2 } = {}) {
+export function compareBlock(b, { limit = 2 } = {}) {
   const list = comparesOf(b).slice(0, limit);
   if (!list.length) return '';
   return `<div class="ba">${list.map((c) => {

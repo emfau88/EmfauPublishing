@@ -307,5 +307,67 @@
     "caption": "Plate IX, Fig. 40, from the print files. In this edition it is printed about 2¾ in (7 cm) across.",
     "note": "Plate IX, Fig. 40, rendered from the print files (crop only). The same figure is the cover motif."
   },
-  "shortTitle": "The Key of Solomon"
+  "shortTitle": "The Key of Solomon",
+  "campaign": {
+    "tagline": "The historic grimoire, restored page by page as a hardcover to keep.",
+    "mantra": [
+      "Not rewritten",
+      "Not modernised",
+      "Restored"
+    ],
+    "facts": [
+      "Mathers’ 1889 text, page for page",
+      "Historical plates and pentacles, never redrawn",
+      "{format} hardcover on cream paper",
+      "Printed and bound to order"
+    ],
+    "holdLabel": "Made to be owned",
+    "holdHeadline": "History you can <em>hold in your hands.</em>",
+    "holdText": "A {format} hardcover built around the London edition of 1889: the original pages, the original plates and a matte black case wrap that carries a pentacle from Plate IX. It is made for the shelf and the desk, not the browser tab. Each copy is printed and bound to order.",
+    "insideLabel": "Inside the edition",
+    "insideHeadline": "Real history, <em>not invented decoration.</em>",
+    "insideText": [
+      "The interior is built from one identified copy of the 1889 printing. The text, the typography, the figures and the plates are the historical ones. Nothing is replaced by redrawn or generated artwork.",
+      "The principle is simple: clean the scan, not the history. Stains, shadows and library marks are reduced. The letters, the Hebrew and the geometry of the pentacles stay exactly as printed."
+    ],
+    "historyLabel": "The 1889 Redway edition",
+    "historyHeadline": "A scarce first printing, <em>made readable again.</em>",
+    "historyText": [
+      "In 1889 S. Liddell MacGregor Mathers published the first English translation, edited from manuscripts in the British Museum and printed in London by George Redway in 500 numbered copies.",
+      "This edition does not pretend to be one of them. It is a modern facsimile made from a documented copy of that printing, produced one copy at a time."
+    ],
+    "quoteSource": "From the title page, London, 1889",
+    "compareLabel": "Before you buy any reprint",
+    "compareHeadline": "Know which edition <em>you are getting.</em>",
+    "compareIntro": "Reprints of this book differ more than their listings suggest. A low-cost edition can be perfectly adequate for reading the text. If the plates and the original pages matter to you, these are the points worth checking.",
+    "compareRows": [
+      {
+        "what": "Which original was used?",
+        "here": "The London first edition, George Redway, 1889. The source copy is named and linked.",
+        "check": "Is a source edition named at all, and which copy?"
+      },
+      {
+        "what": "Original pages or re-typed text?",
+        "here": "A facsimile: the 1889 pages as they were printed.",
+        "check": "Re-typed and OCR editions lose the original typography and can introduce errors."
+      },
+      {
+        "what": "The plates",
+        "here": "Reproduced from the original plates. Cleaned, never redrawn.",
+        "check": "Are the plates the original ones, redrawn, or left out?"
+      },
+      {
+        "what": "What was changed?",
+        "here": "Every intervention is on record and listed on the book page.",
+        "check": "Is any restoration work documented?"
+      },
+      {
+        "what": "Binding and paper",
+        "here": "{format} hardcover on cream, uncoated paper.",
+        "check": "Check trim size, binding and paper. Many reprints are smaller paperbacks."
+      }
+    ],
+    "compareNote": "Other editions may meet some or all of these points. This is a checklist, not a verdict on any particular book.",
+    "closingHeadline": "Put the 1889 edition <em>back on the shelf.</em>"
+  }
 }

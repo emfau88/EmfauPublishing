@@ -19,6 +19,7 @@ import { layout } from '../src/templates/layout.mjs';
 import * as P from '../src/templates/pages.mjs';
 import * as I from '../src/templates/info.mjs';
 import { brandPage } from '../src/templates/brand.mjs';
+import { landingDark } from '../src/templates/landing-dark.mjs';
 import { buildPublicBook } from '../lib/public-data.mjs';
 import { loadPhotoManifest, resolvePhotos } from '../lib/photos.mjs';
 import { analyticsSetup } from '../lib/analytics.mjs';
@@ -184,6 +185,25 @@ export function build({ preview = false, fixtures = false, out, env = process.en
       bare: true,
       after: ' ',
       preloadImage: coverPreload(b),
+    });
+  }
+
+  // Dark variant of the campaign page (/go/<slug>/dark/): an additional page with its own stylesheet.
+  // The light page above stays as it is, so either one can be used or dropped without touching the other.
+  for (const b of books.filter((x) => !x.fixture && x.campaign)) {
+    add(`/go/${b.slug}/dark/`, {
+      title: `${b.title}: ${b.editionLine}`,
+      description: b.shortDescription,
+      body: landingDark(ctx, b),
+      ogImage: b.ogImagePath,
+      ogImageAlt: b.cover?.alt,
+      noindex: true,
+      bare: true,
+      after: ' ',
+      preloadImage: coverPreload(b),
+      styles: ['/styles/landing-dark.css'],
+      bodyClass: 'theme-dark',
+      themeColor: '#0b0a08',
     });
   }
 
