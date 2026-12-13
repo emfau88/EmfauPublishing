@@ -137,4 +137,5 @@ body.theme-dark{
 
 /* digital illustration in the "made to be owned" section */
 .dk-hold-visual .illus{max-width:28rem;margin-inline:auto}
+.dk-hold-more{margin-top:var(--s5)}
 .theme-dark .illus-frame{background:#14120e;box-shadow:0 30px 60px -30px #000}

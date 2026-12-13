@@ -436,14 +436,12 @@ th{font:500 .76rem/1.4 var(--serif);letter-spacing:.13em;text-transform:uppercas
 @media (min-width:56rem){.press-band{padding-block:var(--s5)}.press-band .wrap{grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}}
 .home-close .closing h2{margin:.5rem 0 var(--s2)}
 
-/* digital illustrations: placeholders, always tagged and captioned */
+/* digital illustrations: placeholders, each with one small mark in its corner */
 .illus{margin:0;min-width:0}
 .illus-frame{position:relative;display:block;background:var(--paper-3);overflow:hidden}
 .illus-frame img{display:block;width:100%;height:auto}
-.illus-tag{position:absolute;left:.7rem;top:.7rem;z-index:1;background:rgba(20,18,14,.82);color:#f3eee3;font:500 .68rem/1 var(--serif);letter-spacing:.13em;text-transform:uppercase;padding:.42rem .6rem}
-.illus figcaption{font-size:.9rem;line-height:1.45;color:var(--ink-2);margin-top:.55rem}
-.illus-grid{display:grid;gap:var(--s3)}
-.illus-grid .credit{margin:0}
-@media (min-width:44rem){.illus-grid--pair{grid-template-columns:15fr 8fr;align-items:start}}
-@media (max-width:43.99rem){.illus-grid--pair .illus:nth-child(2){max-width:78%}}
-.illus-grid+.credit{margin-top:var(--s3)}
+.illus-tag{position:absolute;right:.4rem;bottom:.4rem;background:rgba(14,13,10,.68);color:rgba(255,255,255,.92);font:500 .6rem/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;padding:.26rem .4rem;border-radius:2px;pointer-events:none;white-space:nowrap}
+.illus-row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.illus-row .illus{flex:calc(var(--ar,1)*10) 1 0%}
+@media (max-width:43.99rem){.illus-row .illus--wide{flex-basis:100%}.illus-tag{font-size:.55rem;letter-spacing:.05em;padding:.24rem .3rem}}
+@media (min-width:44rem){.illus-row{flex-wrap:nowrap;gap:var(--s3)}}
