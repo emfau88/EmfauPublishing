@@ -370,7 +370,6 @@
     "compareNote": "Other editions may meet some or all of these points. This is a checklist, not a verdict on any particular book.",
     "closingHeadline": "Put the 1889 edition <em>back on the shelf.</em>"
   },
-  "illustrationNote": "Digital illustration of the edition. Not a photograph of a printed copy.",
   "illustrations": [
     {
       "id": "desk",
@@ -389,6 +388,20 @@
       "height": 1250,
       "smallWidth": 540,
       "alt": "Illustration: a hand holding the closed hardcover upright, front cover facing the viewer."
+    },
+    {
+      "id": "window",
+      "file": "key-of-solomon-1889-window.webp",
+      "width": 598,
+      "height": 940,
+      "alt": "Illustration: the closed hardcover lying on a dark wooden table by a window, a potted plant behind it."
+    },
+    {
+      "id": "detail",
+      "file": "key-of-solomon-1889-detail.webp",
+      "width": 780,
+      "height": 464,
+      "alt": "Illustration: the lower part of the front cover, with the cream page block visible along the bottom edge."
     }
   ]
 }

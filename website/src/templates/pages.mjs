@@ -92,14 +92,22 @@ export function photoFigure(p, { priority = false, cls = 'photo' } = {}) {
 }
 
 // ---------------------------------------------------------------- digital illustrations (placeholders until photographs exist)
-// Generated pictures of the book as an object. They are never shown as photographs: every one carries a visible tag
-// and the fixed note from the content file, and they disappear as soon as an approved photograph of a printed copy exists.
+// Generated pictures of the book as an object. They are never shown as photographs: every one carries a small
+// "Digital illustration" mark in its corner (one mark per picture, no second caption), its alt text says so too,
+// and they disappear as soon as an approved photograph of a printed copy exists.
 export const illustrationsOf = (b) => ((b.photos || []).some((p) => !p.internal) ? [] : (b.illustrations || []));
 export function illustrationFigure(b, i, { sizes = '(min-width: 56rem) 40rem, 92vw' } = {}) {
-  return `<figure class="illus">
-      <span class="illus-frame"><span class="illus-tag">Digital illustration</span><img src="/assets/illustration/${esc(i.file)}"${i.small ? ` srcset="/assets/illustration/${esc(i.small)} ${i.smallWidth}w, /assets/illustration/${esc(i.file)} ${i.width}w" sizes="${sizes}"` : ''} alt="${esc(i.alt)}" width="${i.width}" height="${i.height}" loading="lazy"></span>
-      <figcaption>${esc(b.illustrationNote)}</figcaption>
+  const ar = i.width / i.height;
+  return `<figure class="illus${ar > 1.2 ? ' illus--wide' : ''}" style="--ar:${ar.toFixed(3)}">
+      <span class="illus-frame"><img src="/assets/illustration/${esc(i.file)}"${i.small ? ` srcset="/assets/illustration/${esc(i.small)} ${i.smallWidth}w, /assets/illustration/${esc(i.file)} ${i.width}w" sizes="${sizes}"` : ''} alt="${esc(i.alt)}" width="${i.width}" height="${i.height}" loading="lazy"><span class="illus-tag">Digital illustration</span></span>
     </figure>`;
+}
+// Several illustrations in one row at a common height: each takes width in proportion to its shape.
+export function illustrationRow(b, ids) {
+  const all = illustrationsOf(b);
+  const list = ids ? ids.map((id) => all.find((i) => i.id === id)).filter(Boolean) : all;
+  if (!list.length) return '';
+  return `<div class="illus-row" role="group" aria-label="Digital illustrations of the edition">${list.map((i) => illustrationFigure(b, i, { sizes: '(min-width: 44rem) 36vw, 92vw' })).join('')}</div>`;
 }
 
 // A page of the edition, shown as a sheet of cream paper.
@@ -221,8 +229,7 @@ ${illus.length ? `<section class="section" id="in-the-hand">
   <div class="wrap">
     <div class="section-head"><span class="label">The book as an object</span><h2>Made for the shelf and the desk, <em>not the browser tab.</em></h2>
     <p class="muted">${esc(shortFormat(first) || 'A')} hardcover with a matte black case wrap and cream, uncoated paper. Each copy is printed and bound for the reader who ordered it.</p></div>
-    <div class="illus-grid illus-grid--${illus.length > 1 ? 'pair' : 'one'}">${illus.slice(0, 2).map((i) => illustrationFigure(first, i)).join('')}</div>
-    <p class="credit">The pictures above are digital illustrations generated from the cover artwork, not photographs. Photographs of a printed copy will take their place.</p>
+    ${illustrationRow(first, ['desk', 'hand', 'window'])}
   </div>
 </section>` : ''}
 
@@ -384,6 +391,8 @@ export function product(ctx, b) {
   const ship = ctx.shipping || [];
   const photos = b.galleryPhotos || [];
   const slots = photoSlots(ctx, b);
+  const illus = photos.length ? [] : illustrationsOf(b);
+  const hasObj = photos.length || slots || illus.length;
 
   const feature = featuredPlate(b);
   const rest = inside.filter((p) => p !== feature);
@@ -459,7 +468,14 @@ ${photos.length || slots ? `<section class="section section--tint" id="printed-b
   </div>
 </section>` : ''}
 
-${reasons ? `<section class="section${photos.length || slots ? '' : ' section--tint'}" id="why">
+${illus.length ? `<section class="section section--tint" id="object">
+  <div class="wrap">
+    <div class="section-head"><span class="label">The book as an object</span><h2>On the desk, <em>up close.</em></h2></div>
+    ${illustrationRow(b, ['desk', 'detail', 'hand', 'window'])}
+  </div>
+</section>` : ''}
+
+${reasons ? `<section class="section${hasObj ? '' : ' section--tint'}" id="why">
   <div class="wrap why">
     <div>
       <span class="label">Why this edition</span>
@@ -471,14 +487,14 @@ ${reasons ? `<section class="section${photos.length || slots ? '' : ' section--t
   </div>
 </section>` : ''}
 
-<section class="section${photos.length || slots ? ' section--tint' : ''}" id="ordering">
+<section class="section${hasObj ? ' section--tint' : ''}" id="ordering">
   <div class="wrap">
     <div class="section-head"><span class="label">How to order</span><h2>Printed for you, delivered by Lulu</h2></div>
     ${orderingBlock(ctx, b)}
   </div>
 </section>
 
-<section class="section details-section${photos.length || slots ? '' : ' section--tint'}">
+<section class="section details-section${hasObj ? '' : ' section--tint'}">
   <div class="wrap narrow">
     <span class="label">The record</span>
     ${fold('specifications', 'Specifications', `${record(specRows)}${b.specs.some((s) => s.status !== 'confirmed') ? '<p class="muted"><small>Values marked provisional or pending may still change.</small></p>' : ''}`, { openWide: true })}
@@ -506,7 +522,7 @@ ${reasons ? `<section class="section${photos.length || slots ? '' : ' section--t
   </div>
 </section>
 
-<section class="section${photos.length || slots ? ' section--tint' : ''}">
+<section class="section${hasObj ? ' section--tint' : ''}">
   <div class="wrap closing">
     ${b.cover && !b.heroPhoto ? coverFigure(b, { caption: false, alt: false, small: true }) : '<span></span>'}
     <div>

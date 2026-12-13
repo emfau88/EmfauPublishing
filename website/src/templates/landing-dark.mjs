@@ -1,5 +1,5 @@
 import { esc } from './layout.mjs';
-import { buyBox, buyBar, photoFigure, illustrationsOf, illustrationFigure, spec, shortFormat, sheet, mainVisual, pagesOf, comparesOf, compareBlock, detailFigure, internalFlag, credit } from './pages.mjs';
+import { buyBox, buyBar, photoFigure, illustrationsOf, illustrationFigure, illustrationRow, spec, shortFormat, sheet, mainVisual, pagesOf, comparesOf, compareBlock, detailFigure, internalFlag, credit } from './pages.mjs';
 
 // Campaign landing page, dark variant (/go/<slug>/dark/). One product, one action, always noindex.
 // It is an additional page: the light campaign page (/go/<slug>/, pages.mjs: landing) is not changed by it.
@@ -82,6 +82,7 @@ export function landingDark(ctx, b) {
       ${specGrid(b)}
     </div>
   </div>
+  ${illustrationRow(b, ['desk', 'window', 'detail']) ? `<div class="wrap dk-hold-more">${illustrationRow(b, ['desk', 'window', 'detail'])}</div>` : ''}
 </section>
 
 ${plates.length ? `<section class="section dk-paper" id="inside">
