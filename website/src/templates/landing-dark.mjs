@@ -1,5 +1,5 @@
 import { esc } from './layout.mjs';
-import { buyBox, buyBar, photoFigure, spec, shortFormat, sheet, mainVisual, pagesOf, comparesOf, compareBlock, detailFigure, internalFlag, credit } from './pages.mjs';
+import { buyBox, buyBar, photoFigure, illustrationsOf, illustrationFigure, spec, shortFormat, sheet, mainVisual, pagesOf, comparesOf, compareBlock, detailFigure, internalFlag, credit } from './pages.mjs';
 
 // Campaign landing page, dark variant (/go/<slug>/dark/). One product, one action, always noindex.
 // It is an additional page: the light campaign page (/go/<slug>/, pages.mjs: landing) is not changed by it.
@@ -10,9 +10,13 @@ const fill = (text, b) => String(text || '')
   .replace('{format}', shortFormat(b) || '')
   .replace('{pages}', spec(b, 'pages') || '');
 
-// The printed book as an object: a real photograph once one is approved, until then two pages from the print files.
+// The printed book as an object: a real photograph once one is approved; until then a labelled digital illustration,
+// or two pages from the print files.
 function holdVisual(b) {
   if (b.galleryPhotos?.length) return photoFigure(b.galleryPhotos[0]);
+  const ill = illustrationsOf(b);
+  const hand = ill.find((i) => i.id === 'hand') || ill[0];
+  if (hand) return illustrationFigure(b, hand, { sizes: '(min-width: 56rem) 28rem, 80vw' });
   const pages = pagesOf(b);
   const title = pages.find((i) => i.name === 'title-page.webp') || pages[0];
   const plate = pages.find((i) => i.meta.kind === 'plate' && i.name === b.motif?.plate) || pages.find((i) => i.meta.kind === 'plate');

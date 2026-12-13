@@ -138,6 +138,8 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     pb.photoSlotsOpen = (loadPhotoManifest(photosRoot, b.id)?.slots || []).filter((x) => !x.file && x.role !== 'og').map((x) => ({ id: x.id, shot: x.shot }));
     pb.heroPhoto = ph.photos.find((x) => x.role === 'hero') || null;
     pb.galleryPhotos = ph.photos.filter((x) => x.role === 'gallery');
+    // Digital illustrations are placeholders: dropped as soon as one approved photograph of a printed copy exists.
+    pb.illustrations = ph.photos.some((x) => !x.internal) ? [] : (b.illustrations || []);
     const og = ph.photos.find((x) => x.role === 'og' && !x.internal) || (pb.heroPhoto && !pb.heroPhoto.internal ? pb.heroPhoto : null);
     pb.ogImagePath = og ? `/assets/${og.src}` : b.cover?.og ? `/assets/${b.cover.og}` : `/assets/${b.heroImage}`;
     log.push(`[${b.id}] product photos: ${ph.photos.length}${ph.photos.some((x) => x.internal) ? ' (some NOT approved, preview build only)' : ''}`);
@@ -236,6 +238,11 @@ export function build({ preview = false, fixtures = false, out, env = process.en
     cpSync(img.from, join(outDir, 'assets', img.src));
   }
   for (const b of books) for (const f of b.editionExtras || []) cpSync(join(ROOT, 'src/assets/edition', f), join(outDir, 'assets/edition', f));
+  // Digital illustrations (placeholders, always labelled as such by the templates).
+  for (const b of books) for (const i of b.illustrations || []) for (const f of [i.file, i.small].filter(Boolean)) {
+    mkdirSync(join(outDir, 'assets/illustration'), { recursive: true });
+    cpSync(join(ROOT, 'src/assets/illustration', f), join(outDir, 'assets/illustration', f));
+  }
   for (const b of books) for (const ph of b.photos || []) {
     mkdirSync(join(outDir, 'assets/photos'), { recursive: true });
     cpSync(ph.from, join(outDir, 'assets', ph.src));

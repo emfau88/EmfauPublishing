@@ -64,6 +64,20 @@ test('dark campaign page: an additional page next to the light one, same locks, 
   assert.ok(!/emfau/i.test(readFileSync(new URL('../../src/templates/landing-dark.mjs', import.meta.url), 'utf8')));
 });
 
+test('home page leads with the book: title, price, one action, link to the campaign page; the press follows', () => {
+  const r = build({ out: out() });
+  const html = read(r, 'index.html');
+  const hero = html.slice(html.indexOf('<section class="hero'), html.indexOf('<section class="press-band"'));
+  assert.ok(hero.includes('<h1>The Key of Solomon the King</h1>'));
+  assert.ok(hero.includes('$39.95'), 'price on the first screen');
+  assert.ok(hero.includes('class="btn" href="/books/key-of-solomon-1889/"'), 'main action goes to the book page');
+  assert.ok(hero.includes('href="/go/key-of-solomon-1889/dark/"'), 'link to the campaign page');
+  assert.ok(hero.includes('Not a photograph of a printed copy'), 'cover mock-up labelled');
+  assert.ok(!/href="https:\/\/(www\.)?lulu\.com/.test(html), 'no shop link while the purchase is locked');
+  const c = cfg();
+  assert.ok(html.includes(c.brand.tagline.split('. ')[0]), 'the press tagline is still on the page');
+});
+
 test('no claim of a passed physical inspection anywhere in the public build; no print PDFs', () => {
   const r = build({ out: out(), env: { EMFAU_COMMERCE_DIR: '/mnt/project-files/emfau/commerce', EMFAU_BOOK_DIR: '/nonexistent' } });
   const files = walk(r.outDir);

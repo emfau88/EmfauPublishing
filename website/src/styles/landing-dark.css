@@ -134,3 +134,7 @@ body.theme-dark{
 .dk-final p{margin-inline:auto}
 .dk-final-buy{max-width:30rem;margin:var(--s4) auto var(--s2);text-align:left}
 .dk-more{font-size:1rem}
+
+/* digital illustration in the "made to be owned" section */
+.dk-hold-visual .illus{max-width:28rem;margin-inline:auto}
+.theme-dark .illus-frame{background:#14120e;box-shadow:0 30px 60px -30px #000}

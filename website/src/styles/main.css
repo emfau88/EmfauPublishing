@@ -416,3 +416,34 @@ th{font:500 .76rem/1.4 var(--serif);letter-spacing:.13em;text-transform:uppercas
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.notice,.site-header nav,.buy .btn,.buybar{display:none}}
+
+/* ------------------------------------------------------------------- home: book first, then the press */
+.hero--book h1{font-size:clamp(2.4rem,5vw,4.3rem);margin-bottom:var(--s2)}
+.hero .factline{color:#d5d9cd;margin-top:var(--s3)}
+.hero .factline li,.section--baize .factline li{border-right-color:rgba(255,255,255,.28)}
+.hero .feature-price{color:#fff}
+.hero .feature-price small{color:var(--baize-mute)}
+.section--baize .factline{color:#d5d9cd}
+.section--baize .feature-price{color:#fff}
+.section--baize .textlink{border-bottom-color:#e9c9b4}
+@media (max-width:55.99rem){.hero .factline{margin-top:var(--s2);font-size:.76rem}.hero .feature-price{font-size:1.8rem;margin-top:var(--s2)}}
+.press-band{border-bottom:1px solid var(--rule);padding-block:var(--s4)}
+.press-band .wrap{display:grid;gap:var(--s2)}
+.press-band p{margin:0 0 .8rem;max-width:40rem;color:var(--ink-2)}
+.press-band p:last-child{margin-bottom:0}
+.press-line{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.01em;color:var(--ink)!important}
+.press-line em{display:block;color:var(--rubric-ink)}
+@media (min-width:56rem){.press-band{padding-block:var(--s5)}.press-band .wrap{grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}}
+.home-close .closing h2{margin:.5rem 0 var(--s2)}
+
+/* digital illustrations: placeholders, always tagged and captioned */
+.illus{margin:0;min-width:0}
+.illus-frame{position:relative;display:block;background:var(--paper-3);overflow:hidden}
+.illus-frame img{display:block;width:100%;height:auto}
+.illus-tag{position:absolute;left:.7rem;top:.7rem;z-index:1;background:rgba(20,18,14,.82);color:#f3eee3;font:500 .68rem/1 var(--serif);letter-spacing:.13em;text-transform:uppercase;padding:.42rem .6rem}
+.illus figcaption{font-size:.9rem;line-height:1.45;color:var(--ink-2);margin-top:.55rem}
+.illus-grid{display:grid;gap:var(--s3)}
+.illus-grid .credit{margin:0}
+@media (min-width:44rem){.illus-grid--pair{grid-template-columns:15fr 8fr;align-items:start}}
+@media (max-width:43.99rem){.illus-grid--pair .illus:nth-child(2){max-width:78%}}
+.illus-grid+.credit{margin-top:var(--s3)}
